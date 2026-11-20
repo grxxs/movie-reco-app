@@ -6,6 +6,8 @@ import LinkButton from "../components/ui/linkbutton";
 import { FaCircleUser } from "react-icons/fa6";
 import { AscendingNumber } from "../components/list/ascending-number";
 import { listStatusString } from "../lib/definitions";
+import { RecommendationsHero } from "../components/list/recommendations-hero";
+import { RecommendationsPanel } from "../components/list/recommendations-panel";
 
 export default async function List() {
   const user = await getCurrentUser();
@@ -47,6 +49,9 @@ export default async function List() {
           </div>
         </div>
       </div>
+      <RecommendationsHero>
+        <RecommendationsPanel />
+      </RecommendationsHero>
       <div className="flex flex-col gap-3">
         {list.length > 0 ? (
           <UserList list={list} title={listStatusString.recent} href="recent" />

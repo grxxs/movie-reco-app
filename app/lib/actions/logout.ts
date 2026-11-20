@@ -8,11 +8,12 @@ export async function logout() {
   const supabase = await createClient();
   const { error } = await supabase.auth.signOut({ scope: "local" });
 
+  revalidatePath("/", "layout");
+
   if (!error) {
     redirect("/login");
   } else {
     console.error(error.message);
-    revalidatePath("/", "layout");
     redirect("/");
   }
 }

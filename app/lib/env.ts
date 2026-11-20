@@ -11,4 +11,6 @@ export const env = {
     process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
   ),
+  RECO_SERVICE_URL: checkEnv(process.env.RECO_SERVICE_URL, "RECO_SERVICE_URL"),
+  RECO_API_KEY: checkEnv(process.env.RECO_API_KEY, "RECO_API_KEY"),
 };

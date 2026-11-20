@@ -197,3 +197,33 @@ export const ChangeStatusFormSchema = z.object({
 export const DeleteTitleFormSchema = z.object({
   id: z.uuid(),
 });
+
+export const RecommendationsResponseSchema = z.object({
+  status: z.enum(["ok", "no_ratings"]),
+  recommendations: z.array(
+    z.object({
+      tmdb_id: z.number().int().positive(),
+      media_type: z.enum(MediaType),
+      title: z.string(),
+      poster_path: z.string().nullable(),
+      release_date: z.coerce.date().nullable(),
+      score: z.number(),
+    }),
+  ),
+});
+
+export type Recommendation = {
+  tmdbId: number;
+  mediaType: MediaType;
+  title: string;
+  posterPath: string | null;
+  releaseDate: Date | null;
+  score: number;
+};
+
+export type RecommendationsResult =
+  | { status: "ok"; recommendations: Recommendation[] }
+  | { status: "no_ratings" }
+  | { status: "error" };
+
+export type RecommendationsFormState = RecommendationsResult | null;

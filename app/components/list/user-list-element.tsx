@@ -8,7 +8,7 @@ export function UserListElement({ title }: { title: UserListElementType }) {
   return (
     <Link
       href={`/title/${typeTMDB}/${title.production.tmdbId}`}
-      className="w-[124px] flex flex-col items-center pb-3 rounded hover:shadow-xl"
+      className="group w-[124px] flex flex-col items-center gap-1 pb-3"
     >
       <Image
         src={
@@ -19,10 +19,10 @@ export function UserListElement({ title }: { title: UserListElementType }) {
         alt={title.production.title || "Plakat"}
         width={124}
         height={185}
-        className="shrink-0 self-start w-[124px] h-[185px] object-cover rounded-t"
+        className="shrink-0 self-start w-[124px] h-[185px] object-cover rounded transition duration-200 group-hover:brightness-90 group-hover:shadow-[0_6px_6px_-4px_rgba(0,0,0,0.35)]"
       />
       <div>
-        <p className="text-wrap text-xs line-clamp-2 min-h-8 text-center">
+        <p className="text-wrap text-xs line-clamp-2 min-h-8 text-center transition-colors duration-200 group-hover:text-blue-600">
           {title.production.title}
         </p>
       </div>

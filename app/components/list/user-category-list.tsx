@@ -19,7 +19,7 @@ export default async function UserCategoryList({
   }
   return (
     <div className="flex flex-col gap-1 w-1/2">
-      <div className="flex flex-row justify-between items-center w-full py-7 px-4 mb-3 rounded-lg shadow-lg/5 ">
+      <div className="flex flex-row justify-between items-center w-full py-7 px-4 mb-3 rounded-lg shadow-lg/15">
         <div className="flex flex-row items-center gap-2">
           <FaCircleUser className="text-4xl" />
           <Link href="/list" className="font-bold text-lg hover:opacity-75">
