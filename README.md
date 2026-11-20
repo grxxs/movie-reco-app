@@ -2,7 +2,7 @@
 
 Aplikacja webowa do tworzenia osobistej biblioteki obejrzanych filmów i seriali oraz do rekomendacji kolejnych tytułów algorytmem content-based filtering. Projekt realizowany w ramach pracy inżynierskiej (Politechnika Lubelska).
 
-> Status: implementacja w toku, gotowa jest biblioteka użytkownika, rekomendacje są następnym etapem. Roboczą nazwą projektu jest `movie-reco-app`.
+> Status: implementacja w toku. Gotowa jest biblioteka użytkownika, a rekomendacje działają lokalnie (serwis rekomendacji nie jest jeszcze wdrożony). Roboczą nazwą projektu jest `movie-reco-app`.
 
 ## Cel projektu
 
@@ -27,11 +27,13 @@ Zrobione:
 - dodawanie tytułów do listy wraz z zapisem produkcji, gatunków i słów kluczowych w bazie,
 - oceny w skali 1-5 (ocenienie tytułu oznacza go jako obejrzany i w razie potrzeby dodaje do listy),
 - biblioteka użytkownika: podgląd z sekcjami i licznikami (`/list`) oraz pełne widoki (`/list/{recent|planned|watching|watched|rated}`) ze zmianą oceny i statusu oraz usuwaniem tytułów,
-- wdrożenie na Vercelu.
+- wdrożenie na Vercelu,
+- serwis rekomendacji w Pythonie (FastAPI, katalog `reco-service/`) z algorytmem content-based w pierwszej wersji, chroniony kluczem API,
+- panel rekomendacji na `/list`: generowanie po kliknięciu, 5 tytułów z oznaczeniem miejsc 1-3, komunikaty przy braku ocen i niedostępności serwisu.
 
 Planowane:
 
-- serwis rekomendacji w Pythonie (FastAPI) i widok rekomendacji,
+- rozwój algorytmu rekomendacji i testy serwisu,
 - zmiana i usuwanie konta,
 - panel administratora,
 - responsywny interfejs,
@@ -46,12 +48,15 @@ Planowane:
 - Prisma ORM 7
 - TMDB API jako źródło danych o filmach i serialach
 - react-icons (ikony)
-
-Planowo: Python + FastAPI (serwis rekomendacji).
+- serwis rekomendacji: Python 3.10+, FastAPI, psycopg 3 (z pulą połączeń), Pydantic
 
 ## Uruchomienie lokalne
 
-1. Skopiuj `.env.example` do `.env.local` i uzupełnij wartości (opis poniżej).
+Do pełnego działania potrzebne są dwa procesy: aplikacja Next.js (port 3000) i serwis rekomendacji (port 8000), każdy w osobnym terminalu. Bez serwisu aplikacja działa, tylko panel rekomendacji pokazuje komunikat o błędzie.
+
+### Aplikacja Next.js
+
+1. Skopiuj `.env.example` do `.env` i uzupełnij wartości (opis poniżej).
 2. Zainstaluj zależności:
 
 ```bash
@@ -80,6 +85,43 @@ Podczas pracy nad schematem bazy używaj `npx prisma migrate dev --name <nazwa>`
 
 W trybie deweloperskim terminal wypisuje każde zapytanie `fetch` wykonane po stronie serwera (pełny adres, czas i stan cache), co pozwala sprawdzić, czy zapytanie do TMDB rzeczywiście zostało wysłane.
 
+### Serwis rekomendacji (`reco-service/`)
+
+Wymagany Python 3.10 lub nowszy. Wszystkie polecenia wykonuje się w katalogu `reco-service`.
+
+1. Utwórz środowisko wirtualne (jednorazowo):
+
+```bash
+   python -m venv .venv
+```
+
+2. Aktywuj je (w każdym nowym terminalu):
+
+   - Windows (PowerShell): `.\.venv\Scripts\Activate.ps1`
+   - Linux / macOS: `source .venv/bin/activate`
+
+   Jeśli PowerShell blokuje skrypt, jednorazowo: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
+
+3. Zainstaluj zależności (jednorazowo i po zmianie `requirements.txt`):
+
+```bash
+   pip install -r requirements.txt
+```
+
+4. Skopiuj `reco-service/.env.example` do `reco-service/.env` i uzupełnij `DIRECT_URL` oraz `API_KEY` (opis poniżej).
+
+5. Uruchom serwis:
+
+```bash
+   fastapi dev app/main.py
+```
+
+Serwis działa pod adresem http://127.0.0.1:8000 i przeładowuje się po zmianie plików. Dokumentacja endpointów (Swagger) jest pod http://127.0.0.1:8000/docs: przycisk "Authorize" przyjmuje klucz API, a `GET /recommendations/{user_id}` przyjmuje `id` użytkownika z tabeli `users`.
+
+Sprawdzenie, czy serwis działa: http://127.0.0.1:8000/health (proces) i http://127.0.0.1:8000/health/db (połączenie z bazą). Gdy baza jest niedostępna, serwis nie wystartuje.
+
+Na serwerze (np. Railway) serwis uruchamia się poleceniem `uvicorn app.main:app --host 0.0.0.0 --port $PORT` z katalogiem głównym `reco-service`.
+
 ## Konfiguracja Supabase
 
 1. **Authentication → Sign In / Providers:** logowanie e-mailem i hasłem musi być włączone. Na czas developmentu wyłączone jest "Confirm email": rejestracja od razu tworzy sesję i nie wymaga konfiguracji SMTP. Po włączeniu potwierdzania e-maila rejestracja nie loguje już automatycznie i trzeba dodać obsługę linku potwierdzającego.
@@ -95,6 +137,17 @@ W trybie deweloperskim terminal wypisuje każde zapytanie `fetch` wykonane po st
 | `DIRECT_URL`                           | Connection string do sesyjnego poolera (port 5432), używany wyłącznie przez Prisma CLI (migracje, generate). |
 | `NEXT_PUBLIC_SUPABASE_URL`             | Adres projektu Supabase (Project URL). Zmienna publiczna, trafia do przeglądarki.                            |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Klucz publishable Supabase. Zmienna publiczna, trafia do przeglądarki.                                       |
+| `RECO_SERVICE_URL`                     | Adres serwisu rekomendacji, lokalnie `http://127.0.0.1:8000`. Tylko po stronie serwera.                      |
+| `RECO_API_KEY`                         | Klucz do serwisu rekomendacji, ta sama wartość co `API_KEY` w `reco-service/.env`. Tylko po stronie serwera. |
+
+Serwis rekomendacji ma własny plik `reco-service/.env`:
+
+| Zmienna      | Opis                                                                                                 |
+| ------------ | ---------------------------------------------------------------------------------------------------- |
+| `DIRECT_URL` | Connection string do sesyjnego poolera Supabase (port 5432), bez parametrów po `?`. Serwis tylko czyta. |
+| `API_KEY`    | Wspólny sekret, którym Next.js przedstawia się serwisowi (nagłówek `X-API-Key`). Dowolny długi losowy tekst. |
+
+Losowy klucz można wygenerować poleceniem `python -c "import secrets; print(secrets.token_urlsafe(32))"`.
 
 Aplikacja sprawdza obecność wymaganych zmiennych przy starcie i kończy się błędem z nazwą brakującej zmiennej. Dotyczy to także `npm run build`, więc przy wdrożeniu zmienne muszą być ustawione przed zbudowaniem aplikacji.
 
@@ -120,6 +173,15 @@ Plików `.env*` (poza `.env.example`) nie dodajemy do repozytorium.
 - Status zapisuje się automatycznie 400 ms po wyborze, więc szybkie przełączanie daje jeden zapis.
 - Usunięcie tytułu z listy kasuje wpis użytkownika razem z oceną, a rekord w `productions` zostaje.
 - Każda akcja zmieniająca listę sprawdza sesję, waliduje dane (Zod) i ma identyfikator zalogowanego użytkownika w warunku zapytania, więc nie można zmienić cudzego wpisu.
+
+## Rekomendacje
+
+- Przepływ: kliknięcie "Generuj rekomendacje" na `/list` → akcja serwerowa ustala użytkownika z sesji → serwer Next.js wywołuje `GET /recommendations/{user_id}` w serwisie z nagłówkiem `X-API-Key` → serwis pobiera dane z bazy, liczy wynik i zwraca do 5 tytułów → Next.js waliduje odpowiedź (Zod) i pokazuje listę.
+- Przeglądarka nie zna adresu serwisu ani klucza, a akcja nie przyjmuje od klienta identyfikatora użytkownika.
+- Serwis (`reco-service/app/`): `auth.py` sprawdza klucz (`secrets.compare_digest`), `repositories/library.py` wykonuje zapytania SQL (oceny użytkownika, tytuły spoza jego listy, gatunki i słowa kluczowe), `services/recommender.py` zawiera algorytm jako czyste funkcje bez dostępu do bazy, `schemas.py` opisuje kształt odpowiedzi.
+- Algorytm (wersja 1): każda cecha (gatunek, słowo kluczowe) ocenionego tytułu dostaje tyle punktów, ile wynosi jego ocena, wynik kandydata to suma punktów jego cech, tytuły bez wspólnych cech odpadają, zwracanych jest 5 najlepszych. Algorytm jest deterministyczny i nie korzysta z uczenia maszynowego (wymóg warunków użycia TMDB).
+- Kandydatami są tytuły z tabeli `productions`, których użytkownik nie ma na liście.
+- Brak ocen nie jest błędem: serwis zwraca status `no_ratings`. Niedostępność serwisu (limit 10 s) daje komunikat w panelu, a reszta strony działa.
 
 ## Uwierzytelnianie
 
@@ -158,6 +220,17 @@ app/
   layout.tsx    wspólny układ strony
   page.tsx      strona główna
 prisma/         schemat bazy i migracje
+reco-service/   serwis rekomendacji (Python, FastAPI)
+  app/
+    main.py           aplikacja, pula połączeń, podpięcie routerów
+    config.py         zmienne środowiskowe serwisu
+    db.py             pula połączeń z bazą
+    auth.py           sprawdzanie klucza API
+    schemas.py        kształt odpowiedzi
+    routers/          endpointy: health.py, recommendations.py
+    repositories/     zapytania SQL (library.py)
+    services/         algorytm rekomendacji (recommender.py)
+  requirements.txt    zależności Pythona
 public/         pliki statyczne (m.in. obraz zastępczy plakatu)
 next.config.ts  konfiguracja Next.js (dozwolone hosty obrazów, logowanie zapytań)
 prisma7.config.ts   konfiguracja Prisma CLI
