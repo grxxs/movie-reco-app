@@ -9,9 +9,10 @@ class Recommendation(BaseModel):
     title: str
     poster_path: str | None
     release_date: datetime | None
-    score: int
+    score: float
 
 
 class RecommendationsResponse(BaseModel):
     status: Literal["ok", "no_ratings"]
+    low_data: bool
     recommendations: list[Recommendation]

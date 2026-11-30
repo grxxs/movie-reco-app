@@ -36,19 +36,16 @@ def get_candidates(user_id: UUID) -> list[dict]:
             return cur.fetchall()
 
 
-def get_features(production_ids: list[UUID]) -> list[dict]:
+def get_features() -> list[dict]:
     with pool.connection() as conn:
         with conn.cursor(row_factory=dict_row) as cur:
             cur.execute(
                 """
                 SELECT production_id, 'genre' AS kind, genre_id AS feature_id
                 FROM production_genres
-                WHERE production_id = ANY(%s)
                 UNION ALL
                 SELECT production_id, 'keyword' AS kind, keyword_id AS feature_id
                 FROM production_keywords
-                WHERE production_id = ANY(%s)
-                """,
-                (production_ids, production_ids),
+                """
             )
             return cur.fetchall()
