@@ -40,6 +40,7 @@ export async function fetchRecommendations(
 
     return {
       status: "ok",
+      lowData: validatedData.data.low_data,
       recommendations: validatedData.data.recommendations.map((r) => ({
         tmdbId: r.tmdb_id,
         mediaType: r.media_type,

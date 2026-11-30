@@ -200,6 +200,7 @@ export const DeleteTitleFormSchema = z.object({
 
 export const RecommendationsResponseSchema = z.object({
   status: z.enum(["ok", "no_ratings"]),
+  low_data: z.boolean(),
   recommendations: z.array(
     z.object({
       tmdb_id: z.number().int().positive(),
@@ -222,7 +223,7 @@ export type Recommendation = {
 };
 
 export type RecommendationsResult =
-  | { status: "ok"; recommendations: Recommendation[] }
+  | { status: "ok"; lowData: boolean; recommendations: Recommendation[] }
   | { status: "no_ratings" }
   | { status: "error" };
 

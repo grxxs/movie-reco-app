@@ -26,7 +26,7 @@ export function RecommendationsPanel() {
         </Button>
       </form>
 
-      <div className="min-h-[260px]">
+      <div className="min-h-[290px]">
         {pending ? (
           <RecommendationsLoading />
         ) : state === null ? (
@@ -35,7 +35,8 @@ export function RecommendationsPanel() {
           </p>
         ) : state.status === "no_ratings" ? (
           <p className="text-sm text-gray-500">
-            Oceń co najmniej jeden tytuł, aby otrzymać rekomendacje.
+            Oceń co najmniej jeden tytuł, który Ci się podobał (na 3 lub
+            więcej), aby otrzymać rekomendacje.
           </p>
         ) : state.status === "error" ? (
           <p className="text-sm text-red-600">
@@ -46,14 +47,22 @@ export function RecommendationsPanel() {
             Brak tytułów podobnych do ocenionych przez Ciebie.
           </p>
         ) : (
-          <div className="flex flex-row flex-wrap justify-center gap-4">
-            {state.recommendations.map((title, index) => (
-              <RecommendationElement
-                title={title}
-                rank={index + 1}
-                key={`${title.mediaType}-${title.tmdbId}`}
-              />
-            ))}
+          <div>
+            {state.lowData && (
+              <p className="text-sm text-amber-700 mb-3">
+                Masz mało ocen, rekomendacje mogą być niedokładne. Oceń więcej
+                tytułów, aby je poprawić.
+              </p>
+            )}
+            <div className="flex flex-row flex-wrap justify-center gap-4">
+              {state.recommendations.map((title, index) => (
+                <RecommendationElement
+                  title={title}
+                  rank={index + 1}
+                  key={`${title.mediaType}-${title.tmdbId}`}
+                />
+              ))}
+            </div>
           </div>
         )}
       </div>
