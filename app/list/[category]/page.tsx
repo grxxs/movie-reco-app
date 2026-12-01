@@ -1,20 +1,30 @@
-import { ListURLParamsSchema, listStatusString } from "@/app/lib/definitions";
+import {
+  ListURLParamsSchema,
+  ListPageSchema,
+  LIST_PAGE_SIZE,
+  listStatusString,
+} from "@/app/lib/definitions";
 import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/app/lib/database/get-current-user";
-import { getUserList } from "@/app/lib/database/get-productions";
+import { getUserList } from "@/app/lib/database/get-user-list";
+import { splitUserList } from "@/app/lib/format/format-helper";
 import UserCategoryList from "@/app/components/list/user-category-list";
 
 export default async function ListCategory({
   params,
+  searchParams,
 }: {
   params: Promise<{ category: string }>;
+  searchParams?: Promise<{ page?: string }>;
 }) {
   const { category } = await params;
+  const resolvedSearchParams = await searchParams;
   const validatedFields = ListURLParamsSchema.safeParse({
     category: category,
   });
+  const validatedPage = ListPageSchema.safeParse(resolvedSearchParams?.page);
 
-  if (!validatedFields.success) {
+  if (!validatedFields.success || !validatedPage.success) {
     notFound();
   }
 
@@ -24,46 +34,24 @@ export default async function ListCategory({
   }
 
   const list = await getUserList(user.id);
-  const watched = list.filter((title) => title.status === "WATCHED");
-  const watching = list.filter((title) => title.status === "WATCHING");
-  const planned = list.filter((title) => title.status === "PLANNED");
-  const highestRating = list
-    .filter((title) => title.rating !== null)
-    .toSorted((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+  const categoryList = splitUserList(list)[validatedFields.data.category];
 
-  switch (validatedFields.data.category) {
-    case "planned":
-      return (
-        <div className="flex flex-col items-center my-8">
-          <UserCategoryList list={planned} title={listStatusString.planned} />
-        </div>
-      );
-    case "watching":
-      return (
-        <div className="flex flex-col items-center my-8">
-          <UserCategoryList list={watching} title={listStatusString.watching} />
-        </div>
-      );
-    case "watched":
-      return (
-        <div className="flex flex-col items-center my-8">
-          <UserCategoryList list={watched} title={listStatusString.watched} />
-        </div>
-      );
-    case "recent":
-      return (
-        <div className="flex flex-col items-center my-8">
-          <UserCategoryList list={list} title={listStatusString.recent} />
-        </div>
-      );
-    case "rated":
-      return (
-        <div className="flex flex-col items-center my-8">
-          <UserCategoryList
-            list={highestRating}
-            title={listStatusString.rated}
-          />
-        </div>
-      );
-  }
+  const totalPages = Math.max(1, Math.ceil(categoryList.length / LIST_PAGE_SIZE));
+  const page = Math.min(validatedPage.data, totalPages);
+  const pageList = categoryList.slice(
+    (page - 1) * LIST_PAGE_SIZE,
+    page * LIST_PAGE_SIZE,
+  );
+
+  return (
+    <div className="flex flex-col items-center my-8 px-4">
+      <UserCategoryList
+        list={pageList}
+        title={listStatusString[validatedFields.data.category]}
+        category={validatedFields.data.category}
+        page={page}
+        totalPages={totalPages}
+      />
+    </div>
+  );
 }

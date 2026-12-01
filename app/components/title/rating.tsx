@@ -13,14 +13,14 @@ const sizes = {
   normal: {
     form: "gap-2 mt-4",
     star: "text-3xl mx-1.5",
-    submit: "text-md",
-    message: "-mt-1",
+    submit: "text-sm py-1.5",
+    message: "text-sm text-gray-600 empty:hidden",
   },
   small: {
     form: "gap-2",
     star: "text-lg mx-0.5",
-    submit: "text-xs",
-    message: "text-xs empty:hidden",
+    submit: "text-xs py-0.5",
+    message: "text-xs text-gray-600 empty:hidden",
   },
 };
 
@@ -75,7 +75,7 @@ export default function Rating({
       </div>
       <button
         type="submit"
-        className={`${styles.submit} w-full bg-yellow-500 rounded-2xl py-0.5 font-bold hover:bg-yellow-400 transition-colors duration-200 ease-in-out cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed`}
+        className={`${styles.submit} w-full rounded font-bold bg-blue-500 hover:bg-blue-700 text-white transition-colors duration-200 ease-in-out cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500`}
         disabled={selected === 0 || pending}
       >
         {pending ? "Zapisywanie..." : "Oceń"}

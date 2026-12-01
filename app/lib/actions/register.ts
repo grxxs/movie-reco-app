@@ -4,6 +4,7 @@ import { createClient } from "../supabase/server";
 import { RegisterFormSchema, RegisterFormState } from "../definitions";
 import { redirect } from "next/navigation";
 import { prisma } from "@/app/lib/prisma";
+import * as z from "zod";
 
 export async function register(
   state: RegisterFormState,
@@ -20,14 +21,19 @@ export async function register(
 
   if (!validatedFields.success) {
     return {
-      errors: validatedFields.error.flatten().fieldErrors,
+      errors: z.flattenError(validatedFields.error).fieldErrors,
       email: email,
       username: username,
     };
   }
 
-  const existing = await prisma.user.findUnique({
-    where: { username: validatedFields.data.username },
+  const existing = await prisma.user.findFirst({
+    where: {
+      username: {
+        equals: validatedFields.data.username,
+        mode: "insensitive",
+      },
+    },
   });
 
   if (existing) {

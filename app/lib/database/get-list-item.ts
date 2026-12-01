@@ -7,7 +7,7 @@ export async function getListItem(
   tmdbId: number,
   type: MediaType,
 ): Promise<ListItem> {
-  const isOnList = await prisma.listItem.findFirst({
+  const listItem = await prisma.listItem.findFirst({
     select: {
       status: true,
       rating: true,
@@ -20,8 +20,6 @@ export async function getListItem(
       },
     },
   });
-  if (isOnList !== null) {
-    return isOnList;
-  }
-  return null;
+
+  return listItem;
 }

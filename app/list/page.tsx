@@ -1,11 +1,12 @@
 import { getCurrentUser } from "../lib/database/get-current-user";
-import { getUserList } from "../lib/database/get-productions";
+import { getUserList } from "../lib/database/get-user-list";
 import { redirect } from "next/navigation";
 import { UserList } from "../components/list/user-list";
 import LinkButton from "../components/ui/linkbutton";
 import { FaCircleUser } from "react-icons/fa6";
 import { AscendingNumber } from "../components/list/ascending-number";
 import { listStatusString } from "../lib/definitions";
+import { splitUserList } from "../lib/format/format-helper";
 import { RecommendationsHero } from "../components/list/recommendations-hero";
 import { RecommendationsPanel } from "../components/list/recommendations-panel";
 
@@ -16,16 +17,16 @@ export default async function List() {
   }
 
   const list = await getUserList(user.id);
-  const watched = list.filter((title) => title.status === "WATCHED");
-  const watching = list.filter((title) => title.status === "WATCHING");
-  const planned = list.filter((title) => title.status === "PLANNED");
-  const highestRating = list
-    .filter((title) => title.rating !== null)
-    .toSorted((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+  const {
+    planned,
+    watching,
+    watched,
+    rated: highestRating,
+  } = splitUserList(list);
 
   return (
-    <div className="flex flex-col items-center my-8">
-      <div className="flex flex-row justify-between items-center w-1/2 py-6 px-4 mb-3 rounded-lg shadow-lg/5 ">
+    <div className="flex flex-col items-center my-8 px-4">
+      <div className="flex flex-col sm:flex-row gap-3 justify-between items-center w-full max-w-3xl py-6 px-4 mb-3 rounded-lg shadow-lg/5">
         <div className="flex flex-row items-center gap-2">
           <FaCircleUser className="text-4xl" />
           <p className="font-bold text-lg">{user.username}</p>
@@ -65,7 +66,7 @@ export default async function List() {
             </p>
             <LinkButton
               href="/"
-              className="text-lg bg-yellow-300 py-1.5 px-9 border-transparent hover:bg-yellow-400 transition-colors duration-200 ease-in-out"
+              className="text-lg py-1.5 px-9 border-transparent bg-blue-500 hover:bg-blue-700 text-white"
             >
               Przeglądaj
             </LinkButton>

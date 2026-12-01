@@ -1,7 +1,7 @@
 import { Recommendation } from "@/app/lib/definitions";
 import Link from "next/link";
 import Image from "next/image";
-import { getType, getTypeTMDB } from "@/app/lib/format/fromat-helper";
+import { getType, getTypeTMDB } from "@/app/lib/format/format-helper";
 import { RankBadge } from "./rank-badge";
 
 export function RecommendationElement({

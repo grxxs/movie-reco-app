@@ -4,9 +4,9 @@ import { URLParamsSchema, AddTitleFormState } from "../definitions";
 import { getCurrentUser } from "../database/get-current-user";
 import { redirect } from "next/navigation";
 import { fetchTitleDetails } from "../tmdb";
-import { getTypeDB } from "../format/fromat-helper";
+import { getTypeDB } from "../format/format-helper";
 import { revalidatePath } from "next/cache";
-import { getListItem } from "../database/check-production";
+import { getListItem } from "../database/get-list-item";
 import { addProductionToList } from "../database/add-production-to-list";
 import { Prisma } from "@/generated/prisma/client";
 

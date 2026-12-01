@@ -7,8 +7,6 @@ export async function getCurrentUser(): Promise<User | null> {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
 
-  let user: User;
-
   const auth = {
     id: data?.claims.sub,
     username: data?.claims.user_metadata?.username,
@@ -19,7 +17,7 @@ export async function getCurrentUser(): Promise<User | null> {
   }
 
   try {
-    const createUser = await prisma.user.upsert({
+    return await prisma.user.upsert({
       where: {
         id: auth.id,
       },
@@ -29,31 +27,22 @@ export async function getCurrentUser(): Promise<User | null> {
         username: auth.username,
       },
     });
-    user = createUser;
-    return user;
   } catch (e) {
-    if (e instanceof Prisma.PrismaClientKnownRequestError) {
-      if (e.code === "P2002") {
-        const result = await prisma.user.findUnique({
-          where: {
-            id: auth.id,
-          },
-        });
+    if (
+      e instanceof Prisma.PrismaClientKnownRequestError &&
+      e.code === "P2002"
+    ) {
+      const existingUser = await prisma.user.findUnique({
+        where: {
+          id: auth.id,
+        },
+      });
 
-        if (!result) {
-          console.error(e);
-          return null;
-        } else {
-          user = result;
-          return user;
-        }
-      } else {
+      if (!existingUser) {
         console.error(e);
-        return null;
       }
-    } else {
-      console.error(e);
-      return null;
+      return existingUser;
     }
+    throw e;
   }
 }

@@ -9,6 +9,7 @@ export default function Footer() {
           width={300}
           height={39}
           alt="The movie database logo"
+          loading="eager"
           className="h-2 w-auto"
         />
         <div className="text-xs italic font-semibold">

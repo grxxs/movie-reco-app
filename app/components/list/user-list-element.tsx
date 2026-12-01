@@ -1,7 +1,7 @@
 import { UserListElementType } from "@/app/lib/definitions";
 import Link from "next/link";
 import Image from "next/image";
-import { getTypeTMDB } from "@/app/lib/format/fromat-helper";
+import { getTypeTMDB } from "@/app/lib/format/format-helper";
 
 export function UserListElement({ title }: { title: UserListElementType }) {
   const typeTMDB = getTypeTMDB(title.production.mediaType);

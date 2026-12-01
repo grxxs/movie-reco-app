@@ -6,7 +6,7 @@ export async function changeStatus(
   userId: string,
   status: WatchStatus,
 ): Promise<number> {
-  const changeStatus = await prisma.listItem.updateMany({
+  const updated = await prisma.listItem.updateMany({
     where: {
       userId: userId,
       id: id,
@@ -16,5 +16,5 @@ export async function changeStatus(
     },
   });
 
-  return changeStatus.count;
+  return updated.count;
 }

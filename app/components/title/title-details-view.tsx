@@ -1,11 +1,11 @@
 import { TitleDetails, ListItem } from "../../lib/definitions";
-import { getType, getYear } from "../../lib/format/fromat-helper";
+import { getType, getYear } from "../../lib/format/format-helper";
 import Rating from "./rating";
 import Image from "next/image";
 import AddToList from "./add-to-list";
 import RatingNotLogged from "./rating-not-logged";
 
-export function SearchResultDetails({
+export function TitleDetailsView({
   details,
   isLoggedIn,
   listItem,
@@ -23,6 +23,8 @@ export function SearchResultDetails({
   } else {
     status = "guest";
   }
+
+  const loginHref = `/login?next=/title/${details.mediaType}/${details.id}`;
 
   return (
     <div>
@@ -43,7 +45,7 @@ export function SearchResultDetails({
         </div>
       )}
 
-      <div className="flex flex-row px-5 w-full max-w-[950px] mx-auto gap-6">
+      <div className="flex flex-col md:flex-row px-5 w-full max-w-[950px] mx-auto gap-6">
         <Image
           src={
             details.posterPath
@@ -53,9 +55,9 @@ export function SearchResultDetails({
           alt={details.title || "Plakat"}
           width={220}
           height={330}
-          className="z-10 shrink-0 self-start w-[220px] h-[330px] -mt-25 object-cover rounded-sm shadow-xl/25"
+          className="z-10 shrink-0 self-center md:self-start w-[220px] h-[330px] -mt-25 object-cover rounded-sm shadow-xl/25"
         />
-        <div className="my-4 flex flex-col gap-1 min-w-[350px] flex-1">
+        <div className="md:my-4 flex flex-col gap-1 min-w-0 flex-1">
           <p className="text-2xl self-start font-semibold">{details.title}</p>
           <p className="text-sm">
             {getType(details.mediaType)}
@@ -88,7 +90,7 @@ export function SearchResultDetails({
           </div>
         </div>
 
-        <div className="self-start min-h-44 flex flex-col px-2 py-3 z-10 -mt-5 bg-white shadow-lg/10 rounded">
+        <div className="w-full md:w-auto md:self-start min-h-44 flex flex-col px-2 py-3 z-10 mb-6 md:mb-0 md:-mt-5 bg-white shadow-lg/10 rounded">
           {isLoggedIn ? (
             <Rating
               id={details.id}
@@ -96,9 +98,9 @@ export function SearchResultDetails({
               rating={listItem?.rating ?? 0}
             />
           ) : (
-            <RatingNotLogged />
+            <RatingNotLogged loginHref={loginHref} />
           )}
-          <AddToList status={status} details={details} />
+          <AddToList status={status} details={details} loginHref={loginHref} />
         </div>
       </div>
     </div>

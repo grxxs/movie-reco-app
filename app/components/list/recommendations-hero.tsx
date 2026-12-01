@@ -4,7 +4,7 @@ export function RecommendationsHero({
   children?: React.ReactNode;
 }) {
   return (
-    <section className="w-1/2 mb-6 px-4 py-6 rounded bg-white shadow-lg/15">
+    <section className="w-full max-w-3xl mb-6 px-4 py-6 rounded bg-white shadow-lg/15">
       <h2 className="font-bold text-xl mb-1">Rekomendacje dla Ciebie</h2>
       <p className="text-sm text-gray-600 mb-4">
         Propozycje na podstawie gatunków i słów kluczowych ocenionych przez

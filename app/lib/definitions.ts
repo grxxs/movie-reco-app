@@ -73,6 +73,10 @@ export const ListURLParamsSchema = z.object({
   category: z.enum(["planned", "watching", "watched", "recent", "rated"]),
 });
 
+export const ListPageSchema = z.coerce.number().int().min(1).default(1);
+
+export const LIST_PAGE_SIZE = 2;
+
 export const LogInFormSchema = z.object({
   email: z
     .string()
@@ -80,6 +84,10 @@ export const LogInFormSchema = z.object({
     .pipe(z.email({ error: "Wprowadź prawidłowy adres email" })),
   password: z.string().min(1, { error: "Wprowadź hasło." }),
 });
+
+export const LoginRedirectSchema = z
+  .string()
+  .regex(/^\/title\/(movie|tv)\/[1-9][0-9]*$/);
 
 export type LogInFormState = {
   errors?: {
@@ -142,7 +150,7 @@ export type AddRatingFormState = {
 };
 
 export const AddRatingFormSchema = URLParamsSchema.extend({
-  rating: z.coerce.number().int().positive().min(1).max(5),
+  rating: z.coerce.number().int().min(1).max(5),
 });
 
 export type ListItem = { status: WatchStatus; rating: number | null } | null;
@@ -160,18 +168,7 @@ export type UserListType = {
   };
 }[];
 
-export type UserListElementType = {
-  id: string;
-  rating: number | null;
-  status: WatchStatus;
-  production: {
-    tmdbId: number;
-    mediaType: MediaType;
-    title: string;
-    posterPath: string | null;
-    releaseDate: Date | null;
-  };
-};
+export type UserListElementType = UserListType[number];
 
 export const listStatusString = {
   recent: "Ostatnio dodane",

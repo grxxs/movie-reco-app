@@ -3,6 +3,7 @@ import Button from "../ui/button";
 import { getCurrentUser } from "../../lib/database/get-current-user";
 import Link from "next/link";
 import LinkButton from "../ui/linkbutton";
+import NavLink from "./nav-link";
 
 export default async function Header() {
   const user = await getCurrentUser();
@@ -15,12 +16,13 @@ export default async function Header() {
         <div className="flex flex-row items-center  gap-4">
           <p className="text-white">
             Witaj,{" "}
-            <Link
+            <NavLink
               href="/list"
               className="font-bold hover:opacity-75 transition-all ease-in-out duration-100"
+              activeClassName="underline underline-offset-4"
             >
               {user.username}
-            </Link>
+            </NavLink>
           </p>
           <form action={logout}>
             <Button type="submit" className="cursor-pointer">

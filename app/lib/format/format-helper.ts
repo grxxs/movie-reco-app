@@ -1,5 +1,17 @@
 import { MediaType } from "@/generated/prisma/enums";
-import { MediaTypeEnum } from "../definitions";
+import { MediaTypeEnum, UserListType } from "../definitions";
+
+export function splitUserList(list: UserListType) {
+  return {
+    recent: list,
+    planned: list.filter((title) => title.status === "PLANNED"),
+    watching: list.filter((title) => title.status === "WATCHING"),
+    watched: list.filter((title) => title.status === "WATCHED"),
+    rated: list
+      .filter((title) => title.rating !== null)
+      .toSorted((a, b) => (b.rating ?? 0) - (a.rating ?? 0)),
+  };
+}
 
 export function getType(name: "movie" | "tv" | "person") {
   switch (name) {

@@ -1,7 +1,7 @@
 import { GoStarFill } from "react-icons/go";
 import LinkButton from "@/app/components/ui/linkbutton";
 
-export default function RatingNotLogged() {
+export default function RatingNotLogged({ loginHref }: { loginHref: string }) {
   return (
     <div className="flex flex-col items-center gap-3 mt-4">
       <div className="flex flex-row">
@@ -13,8 +13,8 @@ export default function RatingNotLogged() {
       </div>
 
       <LinkButton
-        href="/login"
-        className="w-full bg-yellow-300 border-transparent text-center hover:bg-yellow-400 transition-colors"
+        href={loginHref}
+        className="w-full border-transparent text-center bg-blue-500 hover:bg-blue-700 text-white"
       >
         Zaloguj się aby zacząć oceniać
       </LinkButton>

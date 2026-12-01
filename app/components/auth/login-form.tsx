@@ -6,7 +6,7 @@ import { LogInFormState } from "@/app/lib/definitions";
 import Button from "@/app/components/ui/button";
 import Link from "next/link";
 
-export default function LoginForm() {
+export default function LoginForm({ next }: { next: string }) {
   const initialState: LogInFormState = { message: null, errors: {} };
   const [state, action, pending] = useActionState(login, initialState);
   return (
@@ -15,6 +15,7 @@ export default function LoginForm() {
         action={action}
         className="flex flex-col gap-2 w-96 py-8 px-4 rounded-2xl shadow-xl/20 items-center justify-center"
       >
+        <input type="hidden" name="next" value={next} />
         <div className="flex flex-col gap-2 w-full">
           <label htmlFor="email" className="text-sm">
             Email

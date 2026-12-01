@@ -4,7 +4,7 @@ import { AddRatingFormState, AddRatingFormSchema } from "../definitions";
 import { getCurrentUser } from "../database/get-current-user";
 import { redirect } from "next/navigation";
 import { addProductionRating } from "../database/rate-production";
-import { getTypeDB } from "../format/fromat-helper";
+import { getTypeDB } from "../format/format-helper";
 import { revalidatePath } from "next/cache";
 import { fetchTitleDetails } from "../tmdb";
 import { addProductionToList } from "../database/add-production-to-list";

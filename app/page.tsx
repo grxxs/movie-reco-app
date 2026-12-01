@@ -13,6 +13,7 @@ export default function Home() {
           type="text"
           id="titleInput"
           name="search"
+          required
           className="border border-gray-300 py-1 px-2 rounded text-sm"
         />
         <Button type="submit" className="w-1/4">

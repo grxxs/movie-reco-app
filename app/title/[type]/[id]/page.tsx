@@ -1,10 +1,10 @@
 import { fetchTitleDetails } from "@/app/lib/tmdb";
 import { URLParamsSchema, ListItem } from "@/app/lib/definitions";
 import { notFound } from "next/navigation";
-import { SearchResultDetails } from "@/app/components/title/search-results-details";
+import { TitleDetailsView } from "@/app/components/title/title-details-view";
 import { getCurrentUser } from "@/app/lib/database/get-current-user";
-import { getListItem } from "@/app/lib/database/check-production";
-import { getTypeDB } from "@/app/lib/format/fromat-helper";
+import { getListItem } from "@/app/lib/database/get-list-item";
+import { getTypeDB } from "@/app/lib/format/format-helper";
 
 export default async function Title({
   params,
@@ -31,18 +31,16 @@ export default async function Title({
 
   const user = await getCurrentUser();
   let listItem: ListItem = null;
-  let isUser: boolean = false;
 
   if (user) {
     const typeDB = getTypeDB(validatedFields.data.type);
     listItem = await getListItem(user.id, validatedFields.data.id, typeDB);
-    isUser = true;
   }
 
   return (
-    <SearchResultDetails
+    <TitleDetailsView
       details={details}
-      isLoggedIn={isUser}
+      isLoggedIn={user !== null}
       listItem={listItem}
     />
   );
