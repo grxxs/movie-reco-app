@@ -75,7 +75,7 @@ export const ListURLParamsSchema = z.object({
 
 export const ListPageSchema = z.coerce.number().int().min(1).default(1);
 
-export const LIST_PAGE_SIZE = 2;
+export const LIST_PAGE_SIZE = 20;
 
 export const LogInFormSchema = z.object({
   email: z

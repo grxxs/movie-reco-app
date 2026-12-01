@@ -9,15 +9,26 @@ const hovers = {
   nohover: "text-gray-500",
 };
 
+const ratingLabels = [
+  "Oceń",
+  "Nieporozumienie",
+  "Słaby",
+  "Średni",
+  "Dobry",
+  "Uwielbiam",
+];
+
 const sizes = {
   normal: {
     form: "gap-2 mt-4",
+    label: "text-sm font-semibold",
     star: "text-3xl mx-1.5",
     submit: "text-sm py-1.5",
     message: "text-sm text-gray-600 empty:hidden",
   },
   small: {
     form: "gap-2",
+    label: "hidden",
     star: "text-lg mx-0.5",
     submit: "text-xs py-0.5",
     message: "text-xs text-gray-600 empty:hidden",
@@ -59,6 +70,7 @@ export default function Rating({
       action={action}
       className={`flex flex-col items-center ${styles.form}`}
     >
+      <p className={styles.label}>{ratingLabels[hovered || selected]}</p>
       <div className="flex flex-row" onMouseLeave={() => handleMouseLeave()}>
         {[1, 2, 3, 4, 5].map((n) => (
           <button

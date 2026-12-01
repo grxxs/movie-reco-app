@@ -90,7 +90,7 @@ export function TitleDetailsView({
           </div>
         </div>
 
-        <div className="w-full md:w-auto md:self-start min-h-44 flex flex-col px-2 py-3 z-10 mb-6 md:mb-0 md:-mt-5 bg-white shadow-lg/10 rounded">
+        <div className={`w-full md:w-auto md:self-start ${isLoggedIn ? "min-h-44" : ""} flex flex-col px-2 py-3 z-10 mb-6 md:mb-0 md:-mt-5 bg-white shadow-lg/10 rounded`}>
           {isLoggedIn ? (
             <Rating
               id={details.id}
@@ -100,7 +100,7 @@ export function TitleDetailsView({
           ) : (
             <RatingNotLogged loginHref={loginHref} />
           )}
-          <AddToList status={status} details={details} loginHref={loginHref} />
+          <AddToList status={status} details={details} />
         </div>
       </div>
     </div>

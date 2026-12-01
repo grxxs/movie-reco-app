@@ -5,11 +5,9 @@ import { TitleDetails } from "../../lib/definitions";
 export default function AddToList({
   status,
   details,
-  loginHref,
 }: {
   status: "logged" | "added" | "guest";
   details: TitleDetails;
-  loginHref: string;
 }) {
   switch (status) {
     case "logged":
@@ -24,13 +22,6 @@ export default function AddToList({
         </LinkButton>
       );
     default:
-      return (
-        <LinkButton
-          href={loginHref}
-          className="w-full text-center border-transparent bg-blue-500 hover:bg-blue-700 text-white mt-3"
-        >
-          Zacznij tworzyć swoją listę
-        </LinkButton>
-      );
+      return null;
   }
 }
