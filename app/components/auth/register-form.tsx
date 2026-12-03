@@ -5,6 +5,7 @@ import { useActionState } from "react";
 import { RegisterFormState } from "@/app/lib/definitions";
 import Button from "../ui/button";
 import Link from "next/link";
+import PasswordInput from "../ui/password-input";
 
 export default function RegisterForm() {
   const initialState: RegisterFormState = { message: null, errors: {} };
@@ -59,11 +60,9 @@ export default function RegisterForm() {
           <label htmlFor="password" className="text-sm">
             Hasło
           </label>
-          <input
-            type="password"
+          <PasswordInput
             id="password"
             name="password"
-            className="border border-gray-300 py-1 px-2 rounded text-sm"
             placeholder="Hasło"
             autoComplete="new-password"
           />
@@ -75,6 +74,23 @@ export default function RegisterForm() {
                 </li>
               ))}
           </ul>
+        </div>
+
+        <div className="flex flex-col gap-2 w-full">
+          <label htmlFor="confirmPassword" className="text-sm">
+            Powtórz hasło
+          </label>
+          <PasswordInput
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Powtórz hasło"
+            autoComplete="new-password"
+          />
+          {state?.errors?.confirmPassword && (
+            <p className="text-xs text-red-500 self-start">
+              {state.errors.confirmPassword}
+            </p>
+          )}
           {state?.message && (
             <p className="text-xs text-red-500 self-start">{state.message}</p>
           )}

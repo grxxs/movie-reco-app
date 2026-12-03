@@ -98,37 +98,95 @@ export type LogInFormState = {
   message?: string | null;
 };
 
-export const RegisterFormSchema = z.object({
-  email: z
-    .string()
-    .trim()
-    .pipe(z.email({ error: "Wprowadź prawidłowy adres email" })),
-  username: z
-    .string()
-    .trim()
-    .min(3, { error: "Nazwa użytkownika musi mieć od 3 do 20 znaków" })
-    .max(20, { error: "Nazwa użytkownika musi mieć od 3 do 20 znaków" })
-    .regex(/^[a-zA-Z0-9_]+$/, {
-      error: "Nazwa użytkownika może zawierać tylko litery, cyfry i znak _",
-    }),
-  password: z
-    .string()
-    .min(8, { error: "Hasło musi mieć co najmniej 8 znaków" })
-    .regex(/[a-zA-Z]/, { error: "Hasło musi zawierać literę" })
-    .regex(/[0-9]/, { error: "Hasło musi zawierać cyfrę" })
-    .regex(/[^a-zA-Z0-9]/, {
-      error: "Hasło musi zawierać znak specjalny",
-    }),
-});
+const UsernameSchema = z
+  .string()
+  .trim()
+  .min(3, { error: "Nazwa użytkownika musi mieć od 3 do 20 znaków" })
+  .max(20, { error: "Nazwa użytkownika musi mieć od 3 do 20 znaków" })
+  .regex(/^[a-zA-Z0-9_]+$/, {
+    error: "Nazwa użytkownika może zawierać tylko litery, cyfry i znak _",
+  });
+
+const PasswordSchema = z
+  .string()
+  .min(8, { error: "Hasło musi mieć co najmniej 8 znaków" })
+  .regex(/[a-zA-Z]/, { error: "Hasło musi zawierać literę" })
+  .regex(/[0-9]/, { error: "Hasło musi zawierać cyfrę" })
+  .regex(/[^a-zA-Z0-9]/, {
+    error: "Hasło musi zawierać znak specjalny",
+  });
+
+export const RegisterFormSchema = z
+  .object({
+    email: z
+      .string()
+      .trim()
+      .pipe(z.email({ error: "Wprowadź prawidłowy adres email" })),
+    username: UsernameSchema,
+    password: PasswordSchema,
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    error: "Hasła nie są takie same",
+    path: ["confirmPassword"],
+  });
 
 export type RegisterFormState = {
   errors?: {
     email?: string[];
     username?: string[];
     password?: string[];
+    confirmPassword?: string[];
   };
   email?: string;
   username?: string;
+  message?: string | null;
+};
+
+export const ChangeUsernameFormSchema = z.object({
+  username: UsernameSchema,
+});
+
+export type ChangeUsernameFormState = {
+  errors?: {
+    username?: string[];
+  };
+  username?: string;
+  message?: string | null;
+};
+
+export const ChangePasswordFormSchema = z
+  .object({
+    currentPassword: z.string().min(1, { error: "Wprowadź obecne hasło" }),
+    newPassword: PasswordSchema,
+    confirmPassword: z.string(),
+  })
+  .refine((data) => data.newPassword === data.confirmPassword, {
+    error: "Hasła nie są takie same",
+    path: ["confirmPassword"],
+  })
+  .refine((data) => data.newPassword !== data.currentPassword, {
+    error: "Nowe hasło musi się różnić od obecnego",
+    path: ["newPassword"],
+  });
+
+export type ChangePasswordFormState = {
+  errors?: {
+    currentPassword?: string[];
+    newPassword?: string[];
+    confirmPassword?: string[];
+  };
+  message?: string | null;
+};
+
+export const DeleteAccountFormSchema = z.object({
+  password: z.string().min(1, { error: "Wprowadź hasło" }),
+});
+
+export type DeleteAccountFormState = {
+  errors?: {
+    password?: string[];
+  };
   message?: string | null;
 };
 

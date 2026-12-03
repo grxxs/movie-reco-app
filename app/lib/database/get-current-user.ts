@@ -16,13 +16,34 @@ export async function getCurrentUser(): Promise<User | null> {
     return null;
   }
 
+  const existingUser = await prisma.user.findUnique({
+    where: {
+      id: auth.id,
+    },
+  });
+
+  if (existingUser) {
+    return existingUser;
+  }
+
+  // Rzadka ścieżka: pierwsze żądanie nowego konta. getClaims() sprawdza tylko
+  // podpis tokena, więc przed utworzeniem wiersza pytamy serwer Auth, czy konto
+  // nadal istnieje (token usuniętego konta jest ważny do wygaśnięcia).
+  const { data: authUser, error } = await supabase.auth.getUser();
+
+  if (error) {
+    if (error.status && error.status < 500) {
+      return null;
+    }
+    throw error;
+  }
+  if (authUser.user.id !== auth.id) {
+    return null;
+  }
+
   try {
-    return await prisma.user.upsert({
-      where: {
-        id: auth.id,
-      },
-      update: {},
-      create: {
+    return await prisma.user.create({
+      data: {
         id: auth.id,
         username: auth.username,
       },
@@ -32,16 +53,16 @@ export async function getCurrentUser(): Promise<User | null> {
       e instanceof Prisma.PrismaClientKnownRequestError &&
       e.code === "P2002"
     ) {
-      const existingUser = await prisma.user.findUnique({
+      const user = await prisma.user.findUnique({
         where: {
           id: auth.id,
         },
       });
 
-      if (!existingUser) {
+      if (!user) {
         console.error(e);
       }
-      return existingUser;
+      return user;
     }
     throw e;
   }

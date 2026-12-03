@@ -13,4 +13,8 @@ export const env = {
   ),
   RECO_SERVICE_URL: checkEnv(process.env.RECO_SERVICE_URL, "RECO_SERVICE_URL"),
   RECO_API_KEY: checkEnv(process.env.RECO_API_KEY, "RECO_API_KEY"),
+  SUPABASE_SECRET_KEY: checkEnv(
+    process.env.SUPABASE_SECRET_KEY,
+    "SUPABASE_SECRET_KEY",
+  ),
 };

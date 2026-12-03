@@ -13,10 +13,12 @@ export async function register(
   const email = formData.get("email")?.toString() ?? "";
   const username = formData.get("username")?.toString() ?? "";
   const password = formData.get("password")?.toString() ?? "";
+  const confirmPassword = formData.get("confirmPassword")?.toString() ?? "";
   const validatedFields = RegisterFormSchema.safeParse({
     email: email,
     username: username,
     password: password,
+    confirmPassword: confirmPassword,
   });
 
   if (!validatedFields.success) {
