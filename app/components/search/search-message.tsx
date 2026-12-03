@@ -8,7 +8,7 @@ export default function SearchMessage({ message }: { message: string }) {
         href="/"
         className="border-transparent bg-blue-500 hover:bg-blue-700 text-white"
       >
-        Wróć do wyszukiwania
+        Wróć na stronę główną
       </LinkButton>
     </div>
   );
