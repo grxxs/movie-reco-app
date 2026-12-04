@@ -50,9 +50,9 @@ function TitleStatsElement({
           {getYear(title.releaseDate?.toISOString())}
         </p>
       </div>
-      <p className="w-14 shrink-0 text-center">{title.listCount}</p>
-      <p className="w-14 shrink-0 text-center">{title.ratingCount}</p>
-      <p className="w-14 shrink-0 text-center">
+      <p className="w-10 sm:w-14 shrink-0 text-center">{title.listCount}</p>
+      <p className="w-10 sm:w-14 shrink-0 text-center">{title.ratingCount}</p>
+      <p className="w-10 sm:w-14 shrink-0 text-center">
         {formatAverage(title.averageRating)}
       </p>
     </div>
@@ -76,9 +76,9 @@ export function TitleStats({
         <div className="flex flex-col divide-y divide-gray-300 divide-solid">
           <div className="flex flex-row items-center gap-2 pb-2 text-xs text-gray-500">
             <p className="flex-1">TYTUŁ</p>
-            <p className="w-14 shrink-0 text-center">LISTY</p>
-            <p className="w-14 shrink-0 text-center">OCENY</p>
-            <p className="w-14 shrink-0 text-center">ŚREDNIA</p>
+            <p className="w-10 sm:w-14 shrink-0 text-center">LISTY</p>
+            <p className="w-10 sm:w-14 shrink-0 text-center">OCENY</p>
+            <p className="w-10 sm:w-14 shrink-0 text-center">ŚREDNIA</p>
           </div>
           {titles.map((t, index) => (
             <TitleStatsElement
