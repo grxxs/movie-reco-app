@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FaEye, FaEyeSlash } from "react-icons/fa6";
 
 export default function PasswordInput({
@@ -15,10 +15,24 @@ export default function PasswordInput({
   autoComplete: string;
 }) {
   const [visible, setVisible] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    const form = inputRef.current?.form;
+    if (!form) return;
+
+    function hidePassword() {
+      setVisible(false);
+    }
+
+    form.addEventListener("submit", hidePassword);
+    return () => form.removeEventListener("submit", hidePassword);
+  }, []);
 
   return (
     <div className="relative">
       <input
+        ref={inputRef}
         type={visible ? "text" : "password"}
         id={id}
         name={name}
