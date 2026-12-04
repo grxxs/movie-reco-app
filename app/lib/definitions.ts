@@ -283,3 +283,36 @@ export type RecommendationsResult =
   | { status: "error" };
 
 export type RecommendationsFormState = RecommendationsResult | null;
+
+export const ADMIN_LIST_SIZE = 10;
+export const ADMIN_MIN_RATINGS = 3;
+export const STALE_DATA_MONTHS = 5;
+
+export type AdminCounts = {
+  users: number;
+  productions: number;
+  ratings: number;
+  staleProductions: number;
+};
+
+export type AdminTitleStat = {
+  tmdbId: number;
+  mediaType: MediaType;
+  title: string;
+  posterPath: string | null;
+  releaseDate: Date | null;
+  listCount: number;
+  ratingCount: number;
+  averageRating: number | null;
+};
+
+export type AdminGenreStat = {
+  id: number;
+  name: string;
+  listCount: number;
+};
+
+export type ServiceStatus = {
+  service: boolean;
+  database: boolean;
+};

@@ -1,6 +1,7 @@
 import {
   RecommendationsResponseSchema,
   RecommendationsResult,
+  ServiceStatus,
 } from "./definitions";
 import { env } from "./env";
 
@@ -54,4 +55,9 @@ export async function fetchRecommendations(
     console.error("Serwis rekomendacji niedostępny", e);
     return { status: "error" };
   }
+}
+
+// Etap 1 panelu admina: zaślepka. W etapie 4 zapytania do /health i /health/db.
+export async function fetchServiceStatus(): Promise<ServiceStatus> {
+  return { service: true, database: false };
 }

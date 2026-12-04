@@ -45,3 +45,13 @@ export function getTypeTMDB(name: "MOVIE" | "TV"): MediaTypeEnum {
 export function getYear(date?: string, air?: string) {
   return (date || air || "").slice(0, 4);
 }
+
+export function formatAverage(average: number | null) {
+  if (average === null) {
+    return "–";
+  }
+  return average.toLocaleString("pl-PL", {
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+}
