@@ -57,7 +57,26 @@ export async function fetchRecommendations(
   }
 }
 
-// Etap 1 panelu admina: zaślepka. W etapie 4 zapytania do /health i /health/db.
+// true, gdy endpoint odpowie kodem 2xx w ciągu 3 s. Każdy inny wynik
+// (kod błędu, brak połączenia, przekroczony czas) to false.
+async function checkEndpoint(path: string): Promise<boolean> {
+  try {
+    const response = await fetch(`${env.RECO_SERVICE_URL}${path}`, {
+      method: "GET",
+      cache: "no-store",
+      signal: AbortSignal.timeout(3000),
+    });
+    return response.ok;
+  } catch (e) {
+    console.error(`Serwis rekomendacji: ${path} niedostępny`, e);
+    return false;
+  }
+}
+
 export async function fetchServiceStatus(): Promise<ServiceStatus> {
-  return { service: true, database: false };
+  const [service, database] = await Promise.all([
+    checkEndpoint("/health"),
+    checkEndpoint("/health/db"),
+  ]);
+  return { service, database };
 }
