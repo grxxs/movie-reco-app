@@ -1,4 +1,5 @@
 import { prisma } from "@/app/lib/prisma";
+import { MediaType } from "@/generated/prisma/enums";
 import {
   ADMIN_LIST_SIZE,
   ADMIN_MIN_RATINGS,
@@ -68,9 +69,14 @@ async function addProductions(groups: TitleGroup[]): Promise<AdminTitleStat[]> {
   return result;
 }
 
-export async function getPopularTitles(): Promise<AdminTitleStat[]> {
+// mediaType === undefined oznacza "Wszystkie": Prisma pomija pole z wartością
+// undefined, więc filtr po typie znika z zapytania.
+export async function getPopularTitles(
+  mediaType?: MediaType,
+): Promise<AdminTitleStat[]> {
   const groups = await prisma.listItem.groupBy({
     by: ["productionId"],
+    where: { production: { mediaType } },
     _count: { productionId: true, rating: true },
     _avg: { rating: true },
     orderBy: [
@@ -84,9 +90,12 @@ export async function getPopularTitles(): Promise<AdminTitleStat[]> {
   return addProductions(groups);
 }
 
-export async function getTopRatedTitles(): Promise<AdminTitleStat[]> {
+export async function getTopRatedTitles(
+  mediaType?: MediaType,
+): Promise<AdminTitleStat[]> {
   const groups = await prisma.listItem.groupBy({
     by: ["productionId"],
+    where: { production: { mediaType } },
     _count: { productionId: true, rating: true },
     _avg: { rating: true },
     having: {
@@ -103,17 +112,24 @@ export async function getTopRatedTitles(): Promise<AdminTitleStat[]> {
   return addProductions(groups);
 }
 
-export async function getPopularGenres(): Promise<AdminGenreStat[]> {
+export async function getPopularGenres(
+  mediaType?: MediaType,
+): Promise<AdminGenreStat[]> {
   // groupBy nie łączy tabel, więc tu zwykły SQL. Wartości w ${} Prisma
   // przekazuje jako parametry zapytania, a nie wkleja do tekstu SQL.
   // COUNT(*) w PostgreSQL to bigint (w JS BigInt), dlatego rzutowanie na int.
+  // Typ jako parametr: null oznacza "Wszystkie" (warunek IS NULL jest prawdziwy),
+  // a rzutowanie ::"MediaType" zamienia tekst na enum z bazy.
+  const type = mediaType ?? null;
   const rows = await prisma.$queryRaw<
     { id: number; name: string; list_count: number }[]
   >`
     SELECT g.id, g.name, COUNT(*)::int AS list_count
     FROM list_items li
+    JOIN productions p ON p.id = li.production_id
     JOIN production_genres pg ON pg.production_id = li.production_id
     JOIN genres g ON g.id = pg.genre_id
+    WHERE ${type}::"MediaType" IS NULL OR p.media_type = ${type}::"MediaType"
     GROUP BY g.id, g.name
     ORDER BY list_count DESC, g.name ASC
     LIMIT ${ADMIN_LIST_SIZE}

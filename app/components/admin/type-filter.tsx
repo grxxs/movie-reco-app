@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { MediaTypeEnum } from "@/app/lib/definitions";
 
-// Etap 1: filtr tylko wyświetlany. Obsługę ?type= w stronie dodaje etap 3.
 export function TypeFilter({ type }: { type?: MediaTypeEnum }) {
   return (
     <div className="flex flex-row justify-center divide-x divide-gray-300 divide-solid">

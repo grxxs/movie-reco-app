@@ -9,14 +9,19 @@ import {
   getTopRatedTitles,
 } from "../lib/database/get-admin-stats";
 import { fetchServiceStatus } from "../lib/reco";
-import { ADMIN_MIN_RATINGS } from "../lib/definitions";
+import { ADMIN_MIN_RATINGS, AdminTypeSchema } from "../lib/definitions";
+import { getTypeDB } from "../lib/format/format-helper";
 import { AdminCountsBar } from "../components/admin/admin-counts-bar";
 import { ServiceStatusPanel } from "../components/admin/service-status-panel";
 import { TypeFilter } from "../components/admin/type-filter";
 import { TitleStats } from "../components/admin/title-stats";
 import { GenreStats } from "../components/admin/genre-stats";
 
-export default async function Admin() {
+export default async function Admin({
+  searchParams,
+}: {
+  searchParams?: Promise<{ type?: string }>;
+}) {
   const user = await getCurrentUser();
   if (!user) {
     redirect("/login");
@@ -26,12 +31,18 @@ export default async function Admin() {
     notFound();
   }
 
+  // Brak albo zła wartość ?type= oznacza "Wszystkie".
+  const resolvedSearchParams = await searchParams;
+  const validatedType = AdminTypeSchema.safeParse(resolvedSearchParams?.type);
+  const type = validatedType.success ? validatedType.data : undefined;
+  const mediaType = type ? getTypeDB(type) : undefined;
+
   const [counts, popularTitles, topRatedTitles, popularGenres, status] =
     await Promise.all([
       getAdminCounts(),
-      getPopularTitles(),
-      getTopRatedTitles(),
-      getPopularGenres(),
+      getPopularTitles(mediaType),
+      getTopRatedTitles(mediaType),
+      getPopularGenres(mediaType),
       fetchServiceStatus(),
     ]);
 
@@ -52,7 +63,7 @@ export default async function Admin() {
           status={status}
           staleProductions={counts.staleProductions}
         />
-        <TypeFilter />
+        <TypeFilter type={type} />
         <TitleStats
           title="Najpopularniejsze tytuły"
           description="Według liczby list, na których jest tytuł."
