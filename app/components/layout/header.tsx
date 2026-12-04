@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { getCurrentUser } from "../../lib/database/get-current-user";
 import Link from "next/link";
+import { Role } from "@/generated/prisma/enums";
 import LinkButton from "../ui/linkbutton";
 import UserMenu from "./user-menu";
 import SearchBar from "./search-bar";
@@ -23,7 +24,10 @@ export default async function Header() {
       </div>
       {user ? (
         <div className="justify-self-end">
-          <UserMenu username={user.username} />
+          <UserMenu
+            username={user.username}
+            isAdmin={user.role === Role.ADMIN}
+          />
         </div>
       ) : (
         <div className="flex flex-row items-center gap-4 justify-self-end">

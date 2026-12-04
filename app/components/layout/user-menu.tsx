@@ -6,9 +6,16 @@ import { useEffect, useRef, useState } from "react";
 import { FaCircleUser } from "react-icons/fa6";
 import { logout } from "@/app/lib/actions/logout";
 
-const userPaths = ["/list", "/account"];
+const userPaths = ["/list", "/account", "/admin"];
 
-export default function UserMenu({ username }: { username: string }) {
+// isAdmin tylko pokazuje link. Dostępu do /admin pilnuje sama strona.
+export default function UserMenu({
+  username,
+  isAdmin,
+}: {
+  username: string;
+  isAdmin: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
@@ -68,6 +75,15 @@ export default function UserMenu({ username }: { username: string }) {
           >
             Konto
           </Link>
+          {isAdmin && (
+            <Link
+              href="/admin"
+              onClick={() => setOpen(false)}
+              className="px-4 py-2 text-sm hover:bg-gray-100"
+            >
+              Panel admina
+            </Link>
+          )}
           <hr className="my-1 border-gray-200" />
           <form action={logout}>
             <button
