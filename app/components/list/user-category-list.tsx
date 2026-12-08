@@ -26,48 +26,48 @@ export default async function UserCategoryList({
   }
   return (
     <div className="flex flex-col gap-1 w-full max-w-3xl">
-      <div className="flex flex-col sm:flex-row gap-3 justify-between items-center w-full py-7 px-4 mb-3 rounded-lg shadow-lg/15">
+      <div className="flex flex-col sm:flex-row gap-3 justify-between items-center w-full py-7 px-4 mb-3 rounded bg-card">
         <div className="flex flex-row items-center gap-2">
           <FaCircleUser className="text-4xl" />
           <Link href="/list" className="font-bold text-lg hover:opacity-75">
             {user.username}
           </Link>
         </div>
-        <div className="flex flex-row flex-wrap justify-center gap-y-1 divide-x divide-gray-300 divide-solid">
+        <div className="flex flex-row flex-wrap justify-center gap-y-1 divide-x divide-secondary divide-solid">
           <Link
             href="/list/recent"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.recent ? "text-blue-600" : "text-black hover:text-blue-500 transition-colors ease-in-out duration-300"}`}
+            className={`px-2 text-sm font-semibold ${title === listStatusString.recent ? "text-accent" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
           >
             {listStatusString.recent}
           </Link>
           <Link
             href="/list/planned"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.planned ? "text-blue-600" : "text-black hover:text-blue-500 transition-colors ease-in-out duration-300"}`}
+            className={`px-2 text-sm font-semibold ${title === listStatusString.planned ? "text-accent" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
           >
             {listStatusString.planned}
           </Link>
           <Link
             href="/list/watching"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.watching ? "text-blue-600" : "text-black hover:text-blue-500 transition-colors ease-in-out duration-300"}`}
+            className={`px-2 text-sm font-semibold ${title === listStatusString.watching ? "text-accent" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
           >
             {listStatusString.watching}
           </Link>
           <Link
             href="/list/watched"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.watched ? "text-blue-600" : "text-black hover:text-blue-500 transition-colors ease-in-out duration-300"}`}
+            className={`px-2 text-sm font-semibold ${title === listStatusString.watched ? "text-accent" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
           >
             {listStatusString.watched}
           </Link>
           <Link
             href="/list/rated"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.rated ? "text-blue-600" : "text-black hover:text-blue-500 transition-colors ease-in-out duration-300"}`}
+            className={`px-2 text-sm font-semibold ${title === listStatusString.rated ? "text-accent" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
           >
             {listStatusString.rated}
           </Link>
         </div>
       </div>
       {list.length > 0 ? (
-        <div className="flex flex-col flex-wrap gap-4 divide-y divide-gray-300 divide-solid">
+        <div className="flex flex-col flex-wrap gap-4 divide-y divide-secondary divide-solid">
           {list.map((title) => (
             <UserCategoryListElement title={title} key={title.id} />
           ))}

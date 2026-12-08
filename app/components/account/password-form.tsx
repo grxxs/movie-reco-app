@@ -22,7 +22,7 @@ export default function PasswordForm() {
         autoComplete="current-password"
       />
       {state?.errors?.currentPassword && (
-        <p className="text-xs text-red-500">{state.errors.currentPassword}</p>
+        <p className="text-xs text-danger">{state.errors.currentPassword}</p>
       )}
       <label htmlFor="newPassword" className="text-sm">
         Nowe hasło
@@ -35,7 +35,7 @@ export default function PasswordForm() {
       <ul className="list-disc px-2.5">
         {state?.errors?.newPassword &&
           state.errors.newPassword.map((error) => (
-            <li className="text-xs text-red-500" key={error}>
+            <li className="text-xs text-danger" key={error}>
               {error}
             </li>
           ))}
@@ -49,10 +49,10 @@ export default function PasswordForm() {
         autoComplete="new-password"
       />
       {state?.errors?.confirmPassword && (
-        <p className="text-xs text-red-500">{state.errors.confirmPassword}</p>
+        <p className="text-xs text-danger">{state.errors.confirmPassword}</p>
       )}
       {state?.message && (
-        <p className="text-xs text-gray-600">{state.message}</p>
+        <p className="text-xs text-muted">{state.message}</p>
       )}
       <Button
         type="submit"

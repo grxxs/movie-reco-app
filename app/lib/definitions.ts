@@ -20,6 +20,7 @@ export interface TMDBResponseElement {
   vote_average: number;
   vote_count: number;
   poster_path: string | null;
+  backdrop_path: string | null;
 }
 
 export interface TMDBresponse {
@@ -63,6 +64,17 @@ export interface TitleDetails {
   backdropPath: string | null;
   keywords: GenreOrKeyword[];
 }
+
+export type TrendingTitle = {
+  tmdbId: number;
+  mediaType: MediaTypeEnum;
+  title: string;
+  posterPath: string | null;
+  backdropPath: string | null;
+  releaseDate?: string;
+};
+
+export const HOME_ROW_SIZE = 10;
 
 export const URLParamsSchema = z.object({
   id: z.coerce.number().int().positive(),

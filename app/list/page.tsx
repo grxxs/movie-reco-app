@@ -26,12 +26,12 @@ export default async function List() {
 
   return (
     <div className="flex flex-col items-center my-8 px-4">
-      <div className="flex flex-col sm:flex-row gap-3 justify-between items-center w-full max-w-3xl py-6 px-4 mb-3 rounded-lg shadow-lg/5">
+      <div className="flex flex-col sm:flex-row gap-3 justify-between items-center w-full max-w-3xl py-6 px-4 mb-3 rounded bg-card">
         <div className="flex flex-row items-center gap-2">
           <FaCircleUser className="text-4xl" />
           <p className="font-bold text-lg">{user.username}</p>
         </div>
-        <div className="flex flex-row divide-x divide-gray-300 divide-solid">
+        <div className="flex flex-row divide-x divide-secondary divide-solid">
           <div className="flex flex-col items-center px-2 ">
             <AscendingNumber number={list.length} />
             <p className="text-xs">NA LIŚCIE</p>
@@ -66,7 +66,6 @@ export default async function List() {
             </p>
             <LinkButton
               href="/"
-              className="text-lg py-1.5 px-9 border-transparent bg-blue-500 hover:bg-blue-700 text-white"
             >
               Przeglądaj
             </LinkButton>

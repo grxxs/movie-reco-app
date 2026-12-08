@@ -16,7 +16,7 @@ export default function AddToList({
       return (
         <LinkButton
           href="/list/recent"
-          className="w-full text-center border-transparent bg-blue-500 hover:bg-blue-700 text-white transition-colors mt-3"
+          className="w-full mt-3"
         >
           Zarządzaj listą
         </LinkButton>

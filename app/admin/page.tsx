@@ -49,12 +49,12 @@ export default async function Admin({
   return (
     <div className="flex flex-col items-center my-8 px-4">
       <div className="flex flex-col gap-3 w-full max-w-3xl">
-        <div className="flex flex-col sm:flex-row gap-3 justify-between items-center py-6 px-4 rounded-lg shadow-lg/5">
+        <div className="flex flex-col sm:flex-row gap-3 justify-between items-center py-6 px-4 rounded bg-card">
           <div className="flex flex-row items-center gap-2">
             <MdAdminPanelSettings className="text-4xl" />
             <div className="flex flex-col">
               <p className="font-bold text-lg">Panel administratora</p>
-              <p className="text-sm text-gray-600">Statystyki aplikacji</p>
+              <p className="text-sm text-muted">Statystyki aplikacji</p>
             </div>
           </div>
           <AdminCountsBar counts={counts} />

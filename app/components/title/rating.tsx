@@ -5,8 +5,8 @@ import { MediaTypeEnum, AddRatingFormState } from "@/app/lib/definitions";
 import { rateTitle } from "../../lib/actions/rate-title";
 
 const hovers = {
-  hover: "text-yellow-500",
-  nohover: "text-gray-500",
+  hover: "text-star",
+  nohover: "text-star-empty",
 };
 
 const ratingLabels = [
@@ -24,14 +24,14 @@ const sizes = {
     label: "text-sm font-semibold",
     star: "text-3xl mx-1.5",
     submit: "text-sm py-1.5",
-    message: "text-sm text-gray-600 empty:hidden",
+    message: "text-sm text-muted empty:hidden",
   },
   small: {
     form: "gap-2",
     label: "hidden",
     star: "text-lg mx-0.5",
     submit: "text-xs py-0.5",
-    message: "text-xs text-gray-600 empty:hidden",
+    message: "text-xs text-muted empty:hidden",
   },
 };
 
@@ -87,7 +87,7 @@ export default function Rating({
       </div>
       <button
         type="submit"
-        className={`${styles.submit} w-full rounded font-bold bg-blue-500 hover:bg-blue-700 text-white transition-colors duration-200 ease-in-out cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-blue-500`}
+        className={`${styles.submit} w-full rounded font-bold bg-accent hover:bg-accent-hover text-dark transition-colors duration-200 ease-in-out cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-accent`}
         disabled={selected === 0 || pending}
       >
         {pending ? "Zapisywanie..." : "Oceń"}

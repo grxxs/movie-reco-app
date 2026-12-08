@@ -18,7 +18,7 @@ function TitleStatsElement({
   const href = `/title/${getTypeTMDB(title.mediaType)}/${title.tmdbId}`;
   return (
     <div className="flex flex-row items-center gap-2 py-2">
-      <p className="w-6 shrink-0 text-center font-bold text-gray-500">
+      <p className="w-6 shrink-0 text-center font-bold text-muted">
         {position}
       </p>
       <Link
@@ -40,11 +40,11 @@ function TitleStatsElement({
       <div className="flex-1 min-w-0">
         <Link
           href={href}
-          className="font-semibold line-clamp-2 hover:text-blue-600 transition-colors duration-200"
+          className="font-semibold line-clamp-2 hover:text-accent transition-colors duration-200"
         >
           {title.title}
         </Link>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted">
           {getType(getTypeTMDB(title.mediaType))}
           {" · "}
           {getYear(title.releaseDate?.toISOString())}
@@ -69,12 +69,12 @@ export function TitleStats({
   titles: AdminTitleStat[];
 }) {
   return (
-    <div className="flex flex-col py-6 px-4 rounded-lg shadow-lg/5">
+    <div className="flex flex-col py-6 px-4 rounded bg-card">
       <p className="font-bold text-lg">{title}</p>
-      <p className="text-sm text-gray-600 mb-3">{description}</p>
+      <p className="text-sm text-muted mb-3">{description}</p>
       {titles.length > 0 ? (
-        <div className="flex flex-col divide-y divide-gray-300 divide-solid">
-          <div className="flex flex-row items-center gap-2 pb-2 text-xs text-gray-500">
+        <div className="flex flex-col divide-y divide-secondary divide-solid">
+          <div className="flex flex-row items-center gap-2 pb-2 text-xs text-muted">
             <p className="flex-1">TYTUŁ</p>
             <p className="w-10 sm:w-14 shrink-0 text-center">LISTY</p>
             <p className="w-10 sm:w-14 shrink-0 text-center">OCENY</p>

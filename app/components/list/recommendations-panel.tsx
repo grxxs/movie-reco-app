@@ -17,7 +17,7 @@ export function RecommendationsPanel() {
   return (
     <div>
       <form action={action} className="mb-4">
-        <Button disabled={pending} className="border-transparent">
+        <Button disabled={pending}>
           {pending
             ? "Generowanie..."
             : state === null
@@ -30,26 +30,26 @@ export function RecommendationsPanel() {
         {pending ? (
           <RecommendationsLoading />
         ) : state === null ? (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             Kliknij przycisk, aby wygenerować rekomendacje.
           </p>
         ) : state.status === "no_ratings" ? (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             Oceń co najmniej jeden tytuł, który Ci się podobał (na 3 lub
             więcej), aby otrzymać rekomendacje.
           </p>
         ) : state.status === "error" ? (
-          <p className="text-sm text-red-600">
+          <p className="text-sm text-danger">
             Nie udało się wygenerować rekomendacji. Spróbuj ponownie później.
           </p>
         ) : state.recommendations.length === 0 ? (
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             Brak tytułów podobnych do ocenionych przez Ciebie.
           </p>
         ) : (
           <div>
             {state.lowData && (
-              <p className="text-sm text-amber-700 mb-3">
+              <p className="text-sm text-amber-300 mb-3">
                 Masz mało ocen, rekomendacje mogą być niedokładne. Oceń więcej
                 tytułów, aby je poprawić.
               </p>

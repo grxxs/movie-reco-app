@@ -20,24 +20,24 @@ export function Pagination({
       {page > 1 ? (
         <Link
           href={`${href}?page=${page - 1}`}
-          className="px-3 py-1 rounded hover:bg-gray-100 transition-colors duration-200"
+          className="px-3 py-1 rounded hover:bg-secondary transition-colors duration-200"
         >
           Poprzednia
         </Link>
       ) : (
-        <span className="px-3 py-1 text-gray-300">Poprzednia</span>
+        <span className="px-3 py-1 text-star-empty">Poprzednia</span>
       )}
 
       {pages.map((n) =>
         n === page ? (
-          <span key={n} className="px-3 py-1 rounded bg-blue-500 text-white">
+          <span key={n} className="px-3 py-1 rounded bg-accent text-dark">
             {n}
           </span>
         ) : (
           <Link
             key={n}
             href={`${href}?page=${n}`}
-            className="px-3 py-1 rounded hover:bg-gray-100 transition-colors duration-200"
+            className="px-3 py-1 rounded hover:bg-secondary transition-colors duration-200"
           >
             {n}
           </Link>
@@ -47,12 +47,12 @@ export function Pagination({
       {page < totalPages ? (
         <Link
           href={`${href}?page=${page + 1}`}
-          className="px-3 py-1 rounded hover:bg-gray-100 transition-colors duration-200"
+          className="px-3 py-1 rounded hover:bg-secondary transition-colors duration-200"
         >
           Następna
         </Link>
       ) : (
-        <span className="px-3 py-1 text-gray-300">Następna</span>
+        <span className="px-3 py-1 text-star-empty">Następna</span>
       )}
     </nav>
   );

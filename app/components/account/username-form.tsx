@@ -4,6 +4,7 @@ import { useActionState } from "react";
 import { changeUsername } from "@/app/lib/actions/change-username";
 import { ChangeUsernameFormState } from "@/app/lib/definitions";
 import Button from "../ui/button";
+import Input from "../ui/input";
 
 export default function UsernameForm({ username }: { username: string }) {
   const initialState: ChangeUsernameFormState = { errors: {}, message: null };
@@ -15,19 +16,18 @@ export default function UsernameForm({ username }: { username: string }) {
       <label htmlFor="username" className="text-sm">
         Nowa nazwa użytkownika
       </label>
-      <input
+      <Input
         type="text"
         id="username"
         name="username"
         defaultValue={state?.username ?? username}
-        className="border border-gray-300 py-1 px-2 rounded text-sm"
         autoComplete="username"
       />
       {state?.errors?.username && (
-        <p className="text-xs text-red-500">{state.errors.username}</p>
+        <p className="text-xs text-danger">{state.errors.username}</p>
       )}
       {state?.message && (
-        <p className="text-xs text-gray-600">{state.message}</p>
+        <p className="text-xs text-muted">{state.message}</p>
       )}
       <Button
         type="submit"

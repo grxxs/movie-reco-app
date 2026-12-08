@@ -4,6 +4,7 @@ import {
   MovieDetails,
   TvDetails,
   TitleDetails,
+  TrendingTitle,
 } from "./definitions";
 import { env } from "./env";
 
@@ -37,6 +38,43 @@ export async function fetchSearchResults(props: { search: string }) {
     .slice(0, 10);
 
   return ordered;
+}
+
+export async function fetchTrending(
+  type: MediaTypeEnum,
+): Promise<TrendingTitle[]> {
+  try {
+    const response = await fetch(
+      `https://api.themoviedb.org/3/trending/${type}/week?language=pl-PL`,
+      {
+        headers: {
+          accept: "application/json",
+          Authorization: `Bearer ${env.TMDB_BEARER}`,
+        },
+        next: {
+          revalidate: 86400,
+        },
+        signal: AbortSignal.timeout(3000),
+      },
+    );
+    if (!response.ok) {
+      console.error(`TMDB trending: ${response.status}`);
+      return [];
+    }
+    const data: TMDBresponse = await response.json();
+
+    return data.results.map((el) => ({
+      tmdbId: el.id,
+      mediaType: type,
+      title: el.title || el.name || "",
+      posterPath: el.poster_path,
+      backdropPath: el.backdrop_path,
+      releaseDate: el.release_date || el.first_air_date,
+    }));
+  } catch (e) {
+    console.error(e);
+    return [];
+  }
 }
 
 export async function fetchTitleDetails({

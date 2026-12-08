@@ -31,10 +31,10 @@ export function RecommendationElement({
         />
         <RankBadge rank={rank} />
       </div>
-      <p className="text-wrap text-xs line-clamp-2 min-h-8 text-center transition-colors duration-200 group-hover:text-blue-600">
+      <p className="text-wrap text-xs line-clamp-2 min-h-8 text-center transition-colors duration-200 group-hover:text-accent">
         {title.title}
       </p>
-      <p className="text-xs text-gray-500">
+      <p className="text-xs text-muted">
         {getType(typeTMDB)}
         {title.releaseDate && ` · ${title.releaseDate.getFullYear()}`}
       </p>

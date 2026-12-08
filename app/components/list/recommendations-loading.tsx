@@ -4,7 +4,7 @@ export function RecommendationsLoading() {
       {[1, 2, 3, 4, 5].map((n) => (
         <div
           key={n}
-          className="w-[124px] h-[185px] rounded bg-gray-200 animate-pulse"
+          className="w-[124px] h-[185px] rounded bg-secondary animate-pulse"
         />
       ))}
     </div>

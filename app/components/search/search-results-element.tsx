@@ -8,7 +8,7 @@ export default function SearchResult({ item }: { item: TMDBResponseElement }) {
   return (
     <Link
       href={`/title/${item.media_type}/${item.id}`}
-      className="flex gap-2 py-2 self-center w-1/3 hover:opacity-90 hover:bg-gray-200"
+      className="flex gap-2 py-2 self-center w-1/3 hover:opacity-90 hover:bg-secondary"
     >
       <Image
         src={

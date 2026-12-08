@@ -35,7 +35,7 @@ export default function SelectStatus({
     <form action={action}>
       <select
         name="status"
-        className="w-full rounded-2xl border border-gray-300 px-2 py-0.5 text-xs font-semibold cursor-pointer"
+        className="w-full rounded-2xl border border-secondary px-2 py-0.5 text-xs font-semibold cursor-pointer"
         value={status}
         onChange={(e) =>
           handleChange(e.target.value as WatchStatus, e.currentTarget.form)

@@ -46,6 +46,11 @@ export function getYear(date?: string, air?: string) {
   return (date || air || "").slice(0, 4);
 }
 
+export function formatTypeAndYear(type: MediaTypeEnum, date?: string) {
+  const year = getYear(date);
+  return year ? `${getType(type)} · ${year}` : getType(type);
+}
+
 export function formatAverage(average: number | null) {
   if (average === null) {
     return "–";

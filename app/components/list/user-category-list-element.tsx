@@ -32,7 +32,7 @@ export function UserCategoryListElement({
       </Link>
       <div className="flex-1 min-w-0">
         <p className="font-semibold line-clamp-2">{title.production.title}</p>
-        <p className="text-sm text-gray-500">
+        <p className="text-sm text-muted">
           {getType(getTypeTMDB(title.production.mediaType))}
           {" · "}
           {getYear(title.production.releaseDate?.toISOString()) ?? ""}
@@ -54,7 +54,7 @@ export function UserCategoryListElement({
           <input type="hidden" name="id" value={title.id} />
           <button
             type="submit"
-            className="text-xs font-semibold text-red-600 hover:text-red-400 transition-colors duration-200 ease-in-out cursor-pointer"
+            className="text-xs font-semibold text-danger hover:text-danger-hover transition-colors duration-200 ease-in-out cursor-pointer"
           >
             Usuń z listy
           </button>

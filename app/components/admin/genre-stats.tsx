@@ -5,9 +5,9 @@ export function GenreStats({ genres }: { genres: AdminGenreStat[] }) {
   const maxCount = genres.length > 0 ? genres[0].listCount : 0;
 
   return (
-    <div className="flex flex-col py-6 px-4 rounded-lg shadow-lg/5">
+    <div className="flex flex-col py-6 px-4 rounded bg-card">
       <p className="font-bold text-lg">Najpopularniejsze gatunki</p>
-      <p className="text-sm text-gray-600 mb-3">
+      <p className="text-sm text-muted mb-3">
         Według liczby wpisów na listach z tytułami danego gatunku.
       </p>
       {genres.length > 0 ? (
@@ -18,9 +18,9 @@ export function GenreStats({ genres }: { genres: AdminGenreStat[] }) {
               className="flex flex-row items-center gap-3 text-sm"
             >
               <p className="w-28 shrink-0 truncate">{genre.name}</p>
-              <div className="flex-1 h-3 rounded bg-gray-100">
+              <div className="flex-1 h-3 rounded bg-secondary">
                 <div
-                  className="h-3 rounded bg-blue-500"
+                  className="h-3 rounded bg-accent"
                   style={{ width: `${(genre.listCount / maxCount) * 100}%` }}
                 />
               </div>

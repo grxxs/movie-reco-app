@@ -4,6 +4,7 @@ import { register } from "@/app/lib/actions/register";
 import { useActionState } from "react";
 import { RegisterFormState } from "@/app/lib/definitions";
 import Button from "../ui/button";
+import Input from "../ui/input";
 import Link from "next/link";
 import PasswordInput from "../ui/password-input";
 
@@ -14,23 +15,22 @@ export default function RegisterForm() {
     <div className="p-2.5 flex justify-center items-center h-full">
       <form
         action={action}
-        className="flex flex-col gap-2 w-96 py-8 px-4 rounded-2xl shadow-xl/20 items-center justify-center"
+        className="flex flex-col gap-2 w-96 py-8 px-4 rounded bg-card items-center justify-center"
       >
         <div className="flex flex-col gap-2 w-full">
           <label htmlFor="email" className="text-sm">
             Email
           </label>
-          <input
+          <Input
             type="text"
             id="email"
             name="email"
             placeholder="Email"
-            className="border border-gray-300 py-1 px-2 rounded text-sm"
             defaultValue={state?.email}
             autoComplete="email"
           />
           {state?.errors?.email && (
-            <p className="text-xs text-red-500 self-start">
+            <p className="text-xs text-danger self-start">
               {state.errors.email}
             </p>
           )}
@@ -40,17 +40,16 @@ export default function RegisterForm() {
           <label htmlFor="username" className="text-sm">
             Nazwa użytkownika
           </label>
-          <input
+          <Input
             type="text"
             id="username"
             name="username"
             placeholder="Nazwa użytkownika"
-            className="border border-gray-300 py-1 px-2 rounded text-sm"
             defaultValue={state?.username}
             autoComplete="username"
           />
           {state?.errors?.username && (
-            <p className="text-xs text-red-500 self-start">
+            <p className="text-xs text-danger self-start">
               {state.errors.username}
             </p>
           )}
@@ -69,7 +68,7 @@ export default function RegisterForm() {
           <ul className="list-disc self-start px-2.5">
             {state?.errors?.password &&
               state?.errors?.password.map((error) => (
-                <li className="text-xs text-red-500" key={error}>
+                <li className="text-xs text-danger" key={error}>
                   {error}
                 </li>
               ))}
@@ -87,12 +86,12 @@ export default function RegisterForm() {
             autoComplete="new-password"
           />
           {state?.errors?.confirmPassword && (
-            <p className="text-xs text-red-500 self-start">
+            <p className="text-xs text-danger self-start">
               {state.errors.confirmPassword}
             </p>
           )}
           {state?.message && (
-            <p className="text-xs text-red-500 self-start">{state.message}</p>
+            <p className="text-xs text-danger self-start">{state.message}</p>
           )}
         </div>
 
@@ -101,7 +100,7 @@ export default function RegisterForm() {
         </Button>
         <p className="text-xs">
           Masz już konto?{" "}
-          <Link href="/login" className="text-blue-500">
+          <Link href="/login" className="text-accent">
             Zaloguj się
           </Link>
         </p>

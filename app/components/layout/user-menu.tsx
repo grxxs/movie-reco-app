@@ -53,25 +53,25 @@ export default function UserMenu({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className={`flex flex-row items-center gap-2 text-white font-bold cursor-pointer hover:opacity-75 transition-opacity duration-100 ${isActive ? "underline underline-offset-4" : ""}`}
+        className={`flex flex-row items-center gap-2 font-bold cursor-pointer hover:opacity-75 transition-opacity duration-100 ${isActive ? "underline underline-offset-4" : ""}`}
       >
         <FaCircleUser className="text-2xl" />
         {username}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-40 flex flex-col py-1 bg-white rounded shadow-lg z-50">
+        <div className="absolute right-0 top-full mt-2 w-40 flex flex-col py-1 bg-card rounded shadow-lg z-50">
           <Link
             href="/list"
             onClick={() => setOpen(false)}
-            className="px-4 py-2 text-sm hover:bg-gray-100"
+            className="px-4 py-2 text-sm hover:bg-secondary"
           >
             Lista
           </Link>
           <Link
             href="/account"
             onClick={() => setOpen(false)}
-            className="px-4 py-2 text-sm hover:bg-gray-100"
+            className="px-4 py-2 text-sm hover:bg-secondary"
           >
             Konto
           </Link>
@@ -79,16 +79,16 @@ export default function UserMenu({
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="px-4 py-2 text-sm hover:bg-gray-100"
+              className="px-4 py-2 text-sm hover:bg-secondary"
             >
               Panel admina
             </Link>
           )}
-          <hr className="my-1 border-gray-200" />
+          <hr className="my-1 border-secondary" />
           <form action={logout}>
             <button
               type="submit"
-              className="w-full text-left px-4 py-2 text-sm cursor-pointer hover:bg-gray-100"
+              className="w-full text-left px-4 py-2 text-sm cursor-pointer hover:bg-secondary"
             >
               Wyloguj
             </button>

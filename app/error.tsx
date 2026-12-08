@@ -13,10 +13,7 @@ export default function Error() {
         </div>
         <p className="font-medium text-4xl">Nastąpił nieoczekiwany błąd</p>
       </div>
-      <LinkButton
-        href="/"
-        className="border-transparent bg-blue-500 hover:bg-blue-700 text-white"
-      >
+      <LinkButton href="/">
         Wróć do wyszukiwania
       </LinkButton>
     </div>

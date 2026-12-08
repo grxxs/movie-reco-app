@@ -3,6 +3,7 @@
 import { useActionState } from "react";
 import { deleteAccount } from "@/app/lib/actions/delete-account";
 import { DeleteAccountFormState } from "@/app/lib/definitions";
+import Button from "../ui/button";
 import PasswordInput from "../ui/password-input";
 
 export default function DeleteAccountForm() {
@@ -11,8 +12,8 @@ export default function DeleteAccountForm() {
 
   return (
     <form action={action} className="flex flex-col gap-2">
-      <h2 className="font-bold text-red-600">Usuń konto</h2>
-      <p className="text-sm text-gray-600">
+      <h2 className="font-bold text-danger">Usuń konto</h2>
+      <p className="text-sm text-muted">
         Usunięcie konta jest nieodwracalne. Razem z kontem znikną Twoja lista i
         oceny.
       </p>
@@ -25,18 +26,20 @@ export default function DeleteAccountForm() {
         autoComplete="current-password"
       />
       {state?.errors?.password && (
-        <p className="text-xs text-red-500">{state.errors.password}</p>
+        <p className="text-xs text-danger">{state.errors.password}</p>
       )}
       {state?.message && (
-        <p className="text-xs text-red-500">{state.message}</p>
+        <p className="text-xs text-danger">{state.message}</p>
       )}
-      <button
+      <Button
         type="submit"
+        variant="danger"
+        size="sm"
         disabled={pending}
-        className="self-start mt-1 py-1 px-3 text-xs font-bold rounded text-white bg-red-600 hover:bg-red-700 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-200 ease-in-out"
+        className="self-start mt-1"
       >
         {pending ? "Usuwanie..." : "Usuń konto"}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -20,7 +20,7 @@ export default function AddToListForm({
       <input type="hidden" name="id" value={id} />
       <Button
         disabled={pending}
-        className="w-full text-center border-transparent "
+        className="w-full"
       >
         {pending ? "Dodawanie..." : "Dodaj do listy"}
       </Button>

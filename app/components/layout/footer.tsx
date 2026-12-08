@@ -2,8 +2,8 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="bg-blue-950 text-white">
-      <div className="flex flex-col items-center justify-center gap-1 p-4">
+    <footer className="border-t border-secondary text-muted">
+      <div className="flex flex-col items-center justify-center gap-1 p-4 text-center">
         <Image
           src="/tmdb.svg"
           width={300}
