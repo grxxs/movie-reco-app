@@ -21,7 +21,9 @@ const steps = [
 export default function HowItWorks({ posters }: { posters: TrendingTitle[] }) {
   const hasPosters = posters.length > 0;
   return (
-    <section className="relative mt-8 overflow-hidden bg-accent text-dark">
+    <section
+      className={`relative overflow-hidden bg-accent text-dark ${hasPosters ? "mt-8" : ""}`}
+    >
       {hasPosters && <PosterWall list={posters} />}
       <Container
         className={`relative grid py-12 lg:py-20 ${hasPosters ? "lg:grid-cols-[5fr_6fr] lg:gap-16" : ""}`}

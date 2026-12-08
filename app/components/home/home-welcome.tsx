@@ -3,8 +3,8 @@ import LinkButton from "../ui/linkbutton";
 
 export default function HomeWelcome({ username }: { username: string }) {
   return (
-    <section className="bg-dark">
-      <Container className="pt-10 pb-6">
+    <section data-hero>
+      <Container className="pt-10 pb-6 lg:pt-28">
         <h1 className="text-3xl sm:text-5xl font-bold wrap-break-word">
           Cześć, {username}!
         </h1>

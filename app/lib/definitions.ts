@@ -74,7 +74,18 @@ export type TrendingTitle = {
   releaseDate?: string;
 };
 
+export type HeroTitle = {
+  tmdbId: number;
+  mediaType: MediaTypeEnum;
+  title: string;
+  backdropPath: string;
+  releaseDate?: string;
+  overview?: string;
+};
+
 export const HOME_ROW_SIZE = 10;
+export const HOME_ROW_MIN = 5;
+export const HERO_MAX_TRIES = 3;
 
 export const URLParamsSchema = z.object({
   id: z.coerce.number().int().positive(),
