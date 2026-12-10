@@ -1,5 +1,14 @@
+import AuthLayout from "../components/auth/auth-layout";
 import RegisterForm from "../components/auth/register-form";
+import { fetchTrending } from "../lib/tmdb";
 
-export default function Register() {
-  return <RegisterForm />;
+export default async function Register() {
+  const movies = await fetchTrending("movie");
+  const title = movies.find((movie) => movie.backdropPath);
+
+  return (
+    <AuthLayout title={title}>
+      <RegisterForm />
+    </AuthLayout>
+  );
 }

@@ -12,99 +12,95 @@ export default function RegisterForm() {
   const initialState: RegisterFormState = { message: null, errors: {} };
   const [state, action, pending] = useActionState(register, initialState);
   return (
-    <div className="p-2.5 flex justify-center items-center h-full">
-      <form
-        action={action}
-        className="flex flex-col gap-2 w-96 py-8 px-4 rounded bg-card items-center justify-center"
-      >
-        <div className="flex flex-col gap-2 w-full">
-          <label htmlFor="email" className="text-sm">
-            Email
-          </label>
-          <Input
-            type="text"
-            id="email"
-            name="email"
-            placeholder="Email"
-            defaultValue={state?.email}
-            autoComplete="email"
-          />
-          {state?.errors?.email && (
-            <p className="text-xs text-danger self-start">
-              {state.errors.email}
-            </p>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-2 w-full">
-          <label htmlFor="username" className="text-sm">
-            Nazwa użytkownika
-          </label>
-          <Input
-            type="text"
-            id="username"
-            name="username"
-            placeholder="Nazwa użytkownika"
-            defaultValue={state?.username}
-            autoComplete="username"
-          />
-          {state?.errors?.username && (
-            <p className="text-xs text-danger self-start">
-              {state.errors.username}
-            </p>
-          )}
-        </div>
-
-        <div className="flex flex-col gap-2 w-full">
-          <label htmlFor="password" className="text-sm">
-            Hasło
-          </label>
-          <PasswordInput
-            id="password"
-            name="password"
-            placeholder="Hasło"
-            autoComplete="new-password"
-          />
-          <ul className="list-disc self-start px-2.5">
-            {state?.errors?.password &&
-              state?.errors?.password.map((error) => (
-                <li className="text-xs text-danger" key={error}>
-                  {error}
-                </li>
-              ))}
-          </ul>
-        </div>
-
-        <div className="flex flex-col gap-2 w-full">
-          <label htmlFor="confirmPassword" className="text-sm">
-            Powtórz hasło
-          </label>
-          <PasswordInput
-            id="confirmPassword"
-            name="confirmPassword"
-            placeholder="Powtórz hasło"
-            autoComplete="new-password"
-          />
-          {state?.errors?.confirmPassword && (
-            <p className="text-xs text-danger self-start">
-              {state.errors.confirmPassword}
-            </p>
-          )}
-          {state?.message && (
-            <p className="text-xs text-danger self-start">{state.message}</p>
-          )}
-        </div>
-
-        <Button type="submit" className="w-1/2" disabled={pending}>
-          {pending ? "Rejestracja..." : "Zarejestruj"}
-        </Button>
-        <p className="text-xs">
-          Masz już konto?{" "}
-          <Link href="/login" className="text-accent">
-            Zaloguj się
-          </Link>
+    <form action={action} className="flex flex-col gap-5 w-full max-w-sm">
+      <div>
+        <h1 className="text-3xl sm:text-4xl font-bold">Załóż konto</h1>
+        <p className="mt-2 text-muted">
+          Zbieraj filmy i seriale w jednym miejscu, oceniaj je i dostawaj
+          rekomendacje.
         </p>
-      </form>
-    </div>
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="email" className="text-sm text-muted">
+          Email
+        </label>
+        <Input
+          type="text"
+          id="email"
+          name="email"
+          defaultValue={state?.email}
+          autoComplete="email"
+        />
+        {state?.errors?.email && (
+          <p className="text-sm text-danger">{state.errors.email}</p>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="username" className="text-sm text-muted">
+          Nazwa użytkownika
+        </label>
+        <Input
+          type="text"
+          id="username"
+          name="username"
+          defaultValue={state?.username}
+          autoComplete="username"
+        />
+        {state?.errors?.username && (
+          <p className="text-sm text-danger">{state.errors.username}</p>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="password" className="text-sm text-muted">
+          Hasło
+        </label>
+        <PasswordInput
+          id="password"
+          name="password"
+          autoComplete="new-password"
+        />
+        {state?.errors?.password && (
+          <ul className="list-disc pl-5">
+            {state.errors.password.map((error) => (
+              <li className="text-sm text-danger" key={error}>
+                {error}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+
+      <div className="flex flex-col gap-1.5">
+        <label htmlFor="confirmPassword" className="text-sm text-muted">
+          Powtórz hasło
+        </label>
+        <PasswordInput
+          id="confirmPassword"
+          name="confirmPassword"
+          autoComplete="new-password"
+        />
+        {state?.errors?.confirmPassword && (
+          <p className="text-sm text-danger">{state.errors.confirmPassword}</p>
+        )}
+      </div>
+
+      {state?.message && <p className="text-sm text-danger">{state.message}</p>}
+
+      <Button type="submit" className="w-full" disabled={pending}>
+        {pending ? "Rejestracja..." : "Zarejestruj"}
+      </Button>
+      <p className="text-sm text-muted">
+        Masz już konto?{" "}
+        <Link
+          href="/login"
+          className="text-accent hover:text-accent-hover transition-colors duration-200"
+        >
+          Zaloguj się
+        </Link>
+      </p>
+    </form>
   );
 }
