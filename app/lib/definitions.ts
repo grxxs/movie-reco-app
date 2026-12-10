@@ -309,6 +309,8 @@ export type RecommendationsFormState = RecommendationsResult | null;
 
 export const AdminTypeSchema = z.enum(["movie", "tv"]);
 
+export const SearchTypeSchema = z.enum(["movie", "tv"]);
+
 export const ADMIN_LIST_SIZE = 10;
 export const ADMIN_MIN_RATINGS = 3;
 export const STALE_DATA_MONTHS = 5;

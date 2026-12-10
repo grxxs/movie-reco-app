@@ -5,10 +5,12 @@ import Link from "next/link";
 
 export default function SearchResult({ item }: { item: TMDBResponseElement }) {
   const year = getYear(item.release_date, item.first_air_date);
+  const details = [getType(item.media_type), year].filter(Boolean).join(" · ");
+
   return (
     <Link
       href={`/title/${item.media_type}/${item.id}`}
-      className="flex gap-2 py-2 self-center w-1/3 hover:opacity-90 hover:bg-secondary"
+      className="group flex gap-4 sm:gap-5 py-4"
     >
       <Image
         src={
@@ -17,17 +19,21 @@ export default function SearchResult({ item }: { item: TMDBResponseElement }) {
             : "/poster-placeholder.jpg"
         }
         alt={item.title || item.name || "Plakat"}
-        width={124}
-        height={185}
-        className="shrink-0 self-start w-[124px] h-[185px] object-cover"
+        width={92}
+        height={138}
+        className="shrink-0 self-start w-[92px] h-[138px] object-cover rounded transition duration-200 group-hover:brightness-75"
       />
 
       <div className="min-w-0">
-        <p className="font-bold text-xl">{item.title || item.name}</p>
-        <p className="text-lg">
-          {getType(item.media_type)}
-          {year && ` · ${year}`}
+        <p className="text-lg font-bold transition-colors duration-200 group-hover:text-accent">
+          {item.title || item.name}
         </p>
+        <p className="mt-1 text-sm text-muted">{details}</p>
+        {item.overview && (
+          <p className="mt-2 text-sm sm:text-base text-muted line-clamp-3">
+            {item.overview}
+          </p>
+        )}
       </div>
     </Link>
   );
