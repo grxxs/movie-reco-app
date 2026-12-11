@@ -58,7 +58,7 @@ export default function WatchProviders({
           <ProviderGroup label="Wypożycz / kup" list={rentOrBuy} />
         )}
       </div>
-      <p className="mt-2 text-sm text-muted">Źródło: JustWatch</p>
+      <p className="mt-3 text-xs text-muted">Źródło: JustWatch</p>
     </div>
   );
 }

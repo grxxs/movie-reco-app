@@ -12,11 +12,13 @@ export default function StatusButtons({
   type,
   listItemId,
   status,
+  released,
 }: {
   id: number;
   type: MediaTypeEnum;
   listItemId: string | null;
   status: WatchStatus | null;
+  released: boolean;
 }) {
   const [state, action, pending] = useActionState(
     listItemId ? selectStatus : addTitleToList,
@@ -26,18 +28,21 @@ export default function StatusButtons({
   return (
     <form action={action} className="flex flex-col gap-2 w-full sm:w-auto">
       <div className={statusGroup}>
-        {statusOptions.map((option) => (
-          <button
-            key={option.value}
-            type="submit"
-            name="status"
-            value={option.value}
-            disabled={pending}
-            className={`${statusButton} cursor-pointer disabled:cursor-wait ${option.value === status ? "bg-accent-fill text-white" : "hover:text-accent"}`}
-          >
-            {option.label}
-          </button>
-        ))}
+        {statusOptions.map((option) => {
+          const locked = !released && option.value !== "PLANNED";
+          return (
+            <button
+              key={option.value}
+              type="submit"
+              name="status"
+              value={option.value}
+              disabled={pending || locked}
+              className={`${statusButton} ${locked ? "opacity-40 cursor-not-allowed" : "cursor-pointer disabled:cursor-wait"} ${option.value === status ? "bg-accent-fill text-white" : locked ? "" : "hover:text-accent"}`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
       </div>
       {listItemId ? (
         <input type="hidden" name="id" value={listItemId} />

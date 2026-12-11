@@ -107,3 +107,10 @@ export function getTvStatus(status: string) {
 export function isTvFinished(status: string | null) {
   return status === "Ended" || status === "Canceled";
 }
+
+export function isReleased(date: string | null | undefined) {
+  if (!date) {
+    return false;
+  }
+  return date <= new Date().toISOString().slice(0, 10);
+}

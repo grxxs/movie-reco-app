@@ -4,7 +4,7 @@ import { AddRatingFormState, AddRatingFormSchema } from "../definitions";
 import { getCurrentUser } from "../database/get-current-user";
 import { redirect } from "next/navigation";
 import { addProductionRating } from "../database/rate-production";
-import { getTypeDB } from "../format/format-helper";
+import { getTypeDB, isReleased } from "../format/format-helper";
 import { revalidatePath } from "next/cache";
 import { fetchTitleDetails } from "../tmdb";
 import { addProductionToList } from "../database/add-production-to-list";
@@ -53,6 +53,12 @@ export async function rateTitle(
     if (!details) {
       return {
         message: "Nie znaleziono tytułu",
+      };
+    }
+
+    if (!isReleased(details.releaseDate)) {
+      return {
+        message: "Ocenić możesz dopiero po premierze",
       };
     }
 

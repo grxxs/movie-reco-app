@@ -10,6 +10,8 @@ export async function changeStatus(
     where: {
       userId: userId,
       id: id,
+      production:
+        status === "PLANNED" ? {} : { releaseDate: { lte: new Date() } },
     },
     data: {
       status: status,

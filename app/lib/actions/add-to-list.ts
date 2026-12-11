@@ -4,7 +4,7 @@ import { AddTitleFormSchema, AddTitleFormState } from "../definitions";
 import { getCurrentUser } from "../database/get-current-user";
 import { redirect } from "next/navigation";
 import { fetchTitleDetails } from "../tmdb";
-import { getTypeDB } from "../format/format-helper";
+import { getTypeDB, isReleased } from "../format/format-helper";
 import { revalidatePath } from "next/cache";
 import { getListItem } from "../database/get-list-item";
 import { addProductionToList } from "../database/add-production-to-list";
@@ -47,6 +47,15 @@ export async function addTitleToList(
   if (!details) {
     return {
       message: "Nie znaleziono tytułu",
+    };
+  }
+
+  if (
+    validatedFields.data.status !== "PLANNED" &&
+    !isReleased(details.releaseDate)
+  ) {
+    return {
+      message: "Przed premierą możesz dodać tytuł tylko do obejrzenia",
     };
   }
 

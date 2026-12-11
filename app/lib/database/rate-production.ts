@@ -13,6 +13,7 @@ export async function addProductionRating(
       production: {
         tmdbId: tmdbId,
         mediaType: type,
+        releaseDate: { lte: new Date() },
       },
     },
     data: {

@@ -6,6 +6,7 @@ import {
   formatRuntime,
   isTvFinished,
   plural,
+  isReleased,
 } from "../../lib/format/format-helper";
 import { deleteTitle } from "@/app/lib/actions/delete-title";
 import Rating from "./rating";
@@ -13,6 +14,7 @@ import StatusButtons from "./status-buttons";
 import GuestActions from "./guest-actions";
 import WatchProviders from "./watch-providers";
 import TitleFacts from "./title-facts";
+import LockedRating from "./locked-rating";
 
 const wrap = "w-full max-w-6xl mx-auto px-5 sm:px-8";
 
@@ -45,6 +47,7 @@ export function TitleDetailsView({
 }) {
   const loginHref = `/login?next=/title/${details.mediaType}/${details.id}`;
   const hasBackdrop = details.backdropPath !== null;
+  const released = isReleased(details.releaseDate);
 
   return (
     <div className="pb-12">
@@ -103,18 +106,23 @@ export function TitleDetailsView({
             <div className="flex flex-col items-start gap-2.5 mt-3 w-full">
               {isLoggedIn ? (
                 <>
-                  <Rating
-                    key={`${listItem?.id}-${listItem?.rating}`}
-                    id={details.id}
-                    type={details.mediaType}
-                    rating={listItem?.rating ?? 0}
-                  />
+                  {released ? (
+                    <Rating
+                      key={`${listItem?.id}-${listItem?.rating}`}
+                      id={details.id}
+                      type={details.mediaType}
+                      rating={listItem?.rating ?? 0}
+                    />
+                  ) : (
+                    <LockedRating />
+                  )}
                   <StatusButtons
                     key={listItem?.id ?? "new"}
                     id={details.id}
                     type={details.mediaType}
                     listItemId={listItem?.id ?? null}
                     status={listItem?.status ?? null}
+                    released={released}
                   />
                   {listItem ? (
                     <form action={deleteTitle}>
@@ -127,13 +135,15 @@ export function TitleDetailsView({
                       </button>
                     </form>
                   ) : (
-                    <p className="text-sm text-muted">
-                      Oceń albo wybierz status, tytuł trafi na Twoją listę.
-                    </p>
+                    released && (
+                      <p className="text-sm text-muted">
+                        Oceń albo wybierz status, tytuł trafi na Twoją listę.
+                      </p>
+                    )
                   )}
                 </>
               ) : (
-                <GuestActions loginHref={loginHref} />
+                <GuestActions loginHref={loginHref} released={released} />
               )}
             </div>
           </div>
@@ -160,7 +170,7 @@ export function TitleDetailsView({
 
       {details.cast.length > 0 && (
         <div className={wrap}>
-          <section className="mt-10 pt-7 border-t border-line/30">
+          <section className="mt-7 pt-7 border-t border-line/30">
             <h2 className="mb-3 text-xl font-bold">Obsada</h2>
             <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-3">
               {details.cast.map((person) => (

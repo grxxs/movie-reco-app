@@ -37,7 +37,8 @@ export async function selectStatus(
 
   if (statusChangeCount === 0) {
     return {
-      message: "Nie znaleziono tytułu",
+      message:
+        "Nie udało się zmienić statusu, tytuł mógł nie mieć jeszcze premiery",
     };
   }
 
