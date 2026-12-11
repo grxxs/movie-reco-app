@@ -27,42 +27,127 @@ export interface TMDBresponse {
   results: TMDBResponseElement[];
 }
 
+export interface TMDBProvider {
+  provider_id: number;
+  provider_name: string;
+  logo_path: string;
+  display_priority: number;
+}
+
+export interface TMDBWatchProviders {
+  results: Record<
+    string,
+    {
+      flatrate?: TMDBProvider[];
+      rent?: TMDBProvider[];
+      buy?: TMDBProvider[];
+    }
+  >;
+}
+
+interface TMDBCountry {
+  iso_3166_1: string;
+}
+
 export interface MovieDetails {
   id: number;
   title: string;
+  original_title: string;
+  original_language: string;
   release_date: string;
   overview: string;
+  tagline: string;
+  runtime: number | null;
   poster_path: string | null;
   genres: GenreOrKeyword[];
   backdrop_path: string | null;
+  production_countries: TMDBCountry[];
+  belongs_to_collection: { name: string } | null;
   keywords: {
     keywords: GenreOrKeyword[];
   };
+  credits: {
+    cast: { name: string; character: string }[];
+    crew: { name: string; job: string }[];
+  };
+  release_dates: {
+    results: {
+      iso_3166_1: string;
+      release_dates: { certification: string }[];
+    }[];
+  };
+  "watch/providers": TMDBWatchProviders;
 }
 
 export interface TvDetails {
   id: number;
   name: string;
+  original_name: string;
+  original_language: string;
   first_air_date: string;
+  last_air_date: string | null;
+  status: string;
+  number_of_seasons: number;
+  number_of_episodes: number;
   overview: string;
+  tagline: string;
   poster_path: string | null;
   genres: GenreOrKeyword[];
   backdrop_path: string | null;
+  origin_country: string[];
+  created_by: { name: string }[];
+  networks: { name: string }[];
   keywords: {
     results: GenreOrKeyword[];
   };
+  aggregate_credits: {
+    cast: { name: string; roles: { character: string }[] }[];
+  };
+  content_ratings: {
+    results: { iso_3166_1: string; rating: string }[];
+  };
+  "watch/providers": TMDBWatchProviders;
 }
+
+export type Provider = {
+  id: number;
+  name: string;
+  logoPath: string;
+};
+
+export type CastMember = {
+  name: string;
+  character: string;
+};
 
 export interface TitleDetails {
   id: number;
   title: string;
+  originalTitle: string;
   mediaType: MediaTypeEnum;
   releaseDate: string;
   overview: string;
+  tagline: string;
   posterPath: string | null;
   genres: GenreOrKeyword[];
   backdropPath: string | null;
   keywords: GenreOrKeyword[];
+  runtime: number | null;
+  ageRating: string | null;
+  countries: string[];
+  language: string;
+  collection: string | null;
+  crew: string[];
+  cast: CastMember[];
+  providers: {
+    streaming: Provider[];
+    rentOrBuy: Provider[];
+  };
+  seasons: number | null;
+  episodes: number | null;
+  tvStatus: string | null;
+  lastAirDate: string | null;
+  networks: string[];
 }
 
 export type TrendingTitle = {
@@ -217,6 +302,7 @@ export type AddTitleFormState = {
   errors?: {
     id?: string[];
     type?: string[];
+    status?: string[];
   };
   message?: string | null;
 };
@@ -230,11 +316,19 @@ export type AddRatingFormState = {
   message?: string | null;
 };
 
+export const AddTitleFormSchema = URLParamsSchema.extend({
+  status: z.enum(WatchStatus),
+});
+
 export const AddRatingFormSchema = URLParamsSchema.extend({
   rating: z.coerce.number().int().min(1).max(5),
 });
 
-export type ListItem = { status: WatchStatus; rating: number | null } | null;
+export type ListItem = {
+  id: string;
+  status: WatchStatus;
+  rating: number | null;
+} | null;
 
 export type UserListType = {
   id: string;

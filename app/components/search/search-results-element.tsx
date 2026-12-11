@@ -10,7 +10,7 @@ export default function SearchResult({ item }: { item: TMDBResponseElement }) {
   return (
     <Link
       href={`/title/${item.media_type}/${item.id}`}
-      className="group flex gap-4 sm:gap-5 py-4"
+      className="group flex gap-4 sm:gap-5 lg:gap-6 py-4 lg:py-5"
     >
       <Image
         src={
@@ -19,18 +19,18 @@ export default function SearchResult({ item }: { item: TMDBResponseElement }) {
             : "/poster-placeholder.jpg"
         }
         alt={item.title || item.name || "Plakat"}
-        width={92}
-        height={138}
-        className="shrink-0 self-start w-[92px] h-[138px] object-cover rounded transition duration-200 group-hover:brightness-75"
+        width={120}
+        height={180}
+        className="shrink-0 self-start w-[92px] h-[138px] lg:w-[120px] lg:h-[180px] object-cover rounded transition duration-200 group-hover:brightness-75"
       />
 
       <div className="min-w-0">
-        <p className="text-lg font-bold transition-colors duration-200 group-hover:text-accent">
+        <p className="text-lg lg:text-xl font-bold transition-colors duration-200 group-hover:text-accent">
           {item.title || item.name}
         </p>
-        <p className="mt-1 text-sm text-muted">{details}</p>
+        <p className="mt-1 text-sm lg:text-base text-muted">{details}</p>
         {item.overview && (
-          <p className="mt-2 text-sm sm:text-base text-muted line-clamp-3">
+          <p className="mt-2 text-sm sm:text-base text-muted line-clamp-3 lg:line-clamp-4">
             {item.overview}
           </p>
         )}

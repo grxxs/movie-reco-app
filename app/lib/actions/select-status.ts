@@ -42,6 +42,7 @@ export async function selectStatus(
   }
 
   revalidatePath("/list", "layout");
+  revalidatePath("/title/[type]/[id]", "page");
 
   return {
     errors: {},

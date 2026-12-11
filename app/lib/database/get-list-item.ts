@@ -9,6 +9,7 @@ export async function getListItem(
 ): Promise<ListItem> {
   const listItem = await prisma.listItem.findFirst({
     select: {
+      id: true,
       status: true,
       rating: true,
     },

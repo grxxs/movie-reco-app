@@ -1,6 +1,6 @@
 "use server";
 
-import { URLParamsSchema, AddTitleFormState } from "../definitions";
+import { AddTitleFormSchema, AddTitleFormState } from "../definitions";
 import { getCurrentUser } from "../database/get-current-user";
 import { redirect } from "next/navigation";
 import { fetchTitleDetails } from "../tmdb";
@@ -20,9 +20,11 @@ export async function addTitleToList(
   }
   const id = formData.get("id")?.toString() ?? "";
   const type = formData.get("type")?.toString() ?? "";
-  const validatedFields = URLParamsSchema.safeParse({
+  const status = formData.get("status")?.toString() ?? "";
+  const validatedFields = AddTitleFormSchema.safeParse({
     id: id,
     type: type,
+    status: status,
   });
   if (!validatedFields.success) {
     return {
@@ -51,7 +53,13 @@ export async function addTitleToList(
   const dateDB = details.releaseDate ? new Date(details.releaseDate) : null;
 
   try {
-    await addProductionToList({ details, typeDB, dateDB, userId: user.id });
+    await addProductionToList({
+      details,
+      typeDB,
+      dateDB,
+      userId: user.id,
+      status: validatedFields.data.status,
+    });
   } catch (e) {
     if (
       e instanceof Prisma.PrismaClientKnownRequestError &&
@@ -65,6 +73,7 @@ export async function addTitleToList(
   revalidatePath(
     `/title/${validatedFields.data.type}/${validatedFields.data.id}`,
   );
+  revalidatePath("/list", "layout");
 
   return { errors: {}, message: "Dodano do listy" };
 }

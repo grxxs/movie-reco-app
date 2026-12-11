@@ -37,7 +37,7 @@ export default async function SearchResults({
     return <SearchMessage message={`Brak wyników dla "${trimmedQuery}"`} />;
   }
   return (
-    <div className="w-full max-w-3xl mx-auto px-5 sm:px-8 pt-8 pb-12">
+    <div className="w-full max-w-3xl lg:max-w-4xl mx-auto px-5 sm:px-8 pt-8 pb-12">
       <h1 className="text-2xl sm:text-3xl font-bold">
         Wyniki dla „{trimmedQuery}”
       </h1>

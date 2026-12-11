@@ -60,3 +60,50 @@ export function formatAverage(average: number | null) {
     maximumFractionDigits: 1,
   });
 }
+
+export function formatRuntime(minutes: number) {
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (hours === 0) {
+    return `${rest} min`;
+  }
+  return rest === 0 ? `${hours} godz.` : `${hours} godz. ${rest} min`;
+}
+
+export function formatDate(date: string) {
+  return new Date(date).toLocaleDateString("pl-PL", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
+export function plural(count: number, one: string, few: string, many: string) {
+  if (count === 1) {
+    return `${count} ${one}`;
+  }
+  const lastDigit = count % 10;
+  const lastTwo = count % 100;
+  if (lastDigit >= 2 && lastDigit <= 4 && (lastTwo < 12 || lastTwo > 14)) {
+    return `${count} ${few}`;
+  }
+  return `${count} ${many}`;
+}
+
+const tvStatuses: Record<string, string> = {
+  "Returning Series": "Emitowany",
+  Ended: "Zakończony",
+  Canceled: "Anulowany",
+  "In Production": "W produkcji",
+  Planned: "Zapowiedziany",
+  Pilot: "Odcinek pilotażowy",
+};
+
+export function getTvStatus(status: string) {
+  return tvStatuses[status] ?? status;
+}
+
+export function isTvFinished(status: string | null) {
+  return status === "Ended" || status === "Canceled";
+}

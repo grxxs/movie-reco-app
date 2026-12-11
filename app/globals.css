@@ -47,6 +47,19 @@ html {
   }
 }
 
+.title-backdrop {
+  mask-image: linear-gradient(to bottom, #000 50%, transparent);
+}
+
+@media (width >= 64rem) {
+  .title-backdrop {
+    mask-image:
+      linear-gradient(to right, transparent 15%, #000 65%),
+      linear-gradient(to bottom, #000 55%, transparent);
+    mask-composite: intersect;
+  }
+}
+
 @media (width >= 64rem) {
   .hero-image {
     mask-image:

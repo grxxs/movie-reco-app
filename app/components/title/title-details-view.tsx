@@ -1,9 +1,38 @@
-import { TitleDetails, ListItem } from "../../lib/definitions";
-import { getType, getYear } from "../../lib/format/format-helper";
-import Rating from "./rating";
 import Image from "next/image";
-import AddToList from "./add-to-list";
-import RatingNotLogged from "./rating-not-logged";
+import { TitleDetails, ListItem } from "../../lib/definitions";
+import {
+  getType,
+  getYear,
+  formatRuntime,
+  isTvFinished,
+  plural,
+} from "../../lib/format/format-helper";
+import { deleteTitle } from "@/app/lib/actions/delete-title";
+import Rating from "./rating";
+import StatusButtons from "./status-buttons";
+import GuestActions from "./guest-actions";
+import WatchProviders from "./watch-providers";
+import TitleFacts from "./title-facts";
+
+const wrap = "w-full max-w-6xl mx-auto px-5 sm:px-8";
+
+function getMeta(details: TitleDetails) {
+  const year = getYear(details.releaseDate);
+  const lastYear = getYear(details.lastAirDate ?? "");
+  const years =
+    isTvFinished(details.tvStatus) && lastYear && lastYear !== year
+      ? `${year}–${lastYear}`
+      : year;
+  const length = details.runtime
+    ? formatRuntime(details.runtime)
+    : details.seasons
+      ? plural(details.seasons, "sezon", "sezony", "sezonów")
+      : "";
+
+  return [getType(details.mediaType), years, length]
+    .filter(Boolean)
+    .join(" · ");
+}
 
 export function TitleDetailsView({
   details,
@@ -14,96 +43,136 @@ export function TitleDetailsView({
   isLoggedIn: boolean;
   listItem: ListItem;
 }) {
-  let status: "logged" | "added" | "guest" = "guest";
-
-  if (isLoggedIn && listItem === null) {
-    status = "logged";
-  } else if (isLoggedIn && listItem !== null) {
-    status = "added";
-  } else {
-    status = "guest";
-  }
-
   const loginHref = `/login?next=/title/${details.mediaType}/${details.id}`;
+  const hasBackdrop = details.backdropPath !== null;
 
   return (
-    <div>
-      {details.backdropPath !== null ? (
+    <div className="pb-12">
+      <section className="relative bg-dark overflow-hidden">
+        {hasBackdrop && (
+          <div className="relative h-56 sm:h-80 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[72%]">
+            <Image
+              src={`https://image.tmdb.org/t/p/w1280${details.backdropPath}`}
+              alt=""
+              fill
+              priority
+              sizes="(min-width: 64rem) 72vw, 100vw"
+              className="title-backdrop object-cover object-[center_25%]"
+            />
+          </div>
+        )}
         <div
-          style={{
-            backgroundImage: `url("https://image.tmdb.org/t/p/w1280${details.backdropPath}")`,
-          }}
-          className="h-70 w-full bg-no-repeat bg-position-[center_25%] bg-dark relative"
+          className={`${wrap} relative flex flex-col lg:flex-row lg:items-end gap-5 lg:gap-8 pb-8 ${hasBackdrop ? "-mt-24 lg:mt-0 lg:pt-28" : "pt-8 lg:pt-12"}`}
         >
-          <div className="w-full max-w-[1280px] bg-linear-to-r inset-0 mx-auto from-dark from-2% via-transparent via-50% to-dark to-96% absolute " />
-          <div className="absolute inset-0 bg-linear-to-b from-transparent from-60% to-page" />
-        </div>
-      ) : (
-        <div className="h-70 w-full bg-dark relative text-main text-center flex items-center justify-center font-bold text-4xl">
-          {details.title}
-        </div>
-      )}
-
-      <div className="flex flex-col lg:flex-row px-5 w-full max-w-[950px] mx-auto gap-6">
-        <Image
-          src={
-            details.posterPath
-              ? `https://image.tmdb.org/t/p/w500${details.posterPath}`
-              : "/poster-placeholder.jpg"
-          }
-          alt={details.title || "Plakat"}
-          width={220}
-          height={330}
-          className="z-10 shrink-0 self-center lg:self-start w-[220px] h-[330px] -mt-25 object-cover rounded-sm shadow-xl/25"
-        />
-        <div className="lg:my-4 flex flex-col gap-1 min-w-0 flex-1">
-          <p className="text-2xl self-start font-semibold">{details.title}</p>
-          <p className="text-sm text-muted">
-            {getType(details.mediaType)}
-            {getYear(details.releaseDate) &&
-              ` · ${getYear(details.releaseDate)}`}
-          </p>
-          {details.genres.length > 0 && (
-            <div className="flex flex-row gap-2 flex-wrap">
-              {details.genres.map((genre) => {
-                return (
-                  <p
-                    className="border border-line/60 rounded px-1.5 py-0.5 text-xs"
+          <Image
+            src={
+              details.posterPath
+                ? `https://image.tmdb.org/t/p/w342${details.posterPath}`
+                : "/poster-placeholder.jpg"
+            }
+            alt={details.title || "Plakat"}
+            width={200}
+            height={300}
+            priority
+            className="shrink-0 w-32 sm:w-40 lg:w-50 h-auto aspect-2/3 object-cover rounded shadow-xl/40"
+          />
+          <div className="flex flex-col items-start gap-2.5 min-w-0 w-full">
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-balance">
+              {details.title}
+            </h1>
+            <p className="text-muted">
+              {getMeta(details)}
+              {details.ageRating && (
+                <span className="ml-2 px-1.5 rounded border border-line/60 text-xs font-bold text-main align-[1px]">
+                  {details.ageRating}+
+                </span>
+              )}
+            </p>
+            {details.genres.length > 0 && (
+              <div className="flex flex-row flex-wrap gap-1.5">
+                {details.genres.map((genre) => (
+                  <span
                     key={genre.id}
+                    className="px-2 py-0.5 rounded border border-line/60 text-sm"
                   >
                     {genre.name}
-                  </p>
-                );
-              })}
-            </div>
-          )}
-
-          <div className="mt-2">
-            <p className="font-semibold text-lg">Opis</p>
-
-            {details.overview ? (
-              <p className="text-sm">{details.overview}</p>
-            ) : (
-              <p className="text-lg text-muted">Brak opisu do wyświetlenia</p>
+                  </span>
+                ))}
+              </div>
             )}
+            <div className="flex flex-col items-start gap-2.5 mt-3 w-full">
+              {isLoggedIn ? (
+                <>
+                  <Rating
+                    key={`${listItem?.id}-${listItem?.rating}`}
+                    id={details.id}
+                    type={details.mediaType}
+                    rating={listItem?.rating ?? 0}
+                  />
+                  <StatusButtons
+                    key={listItem?.id ?? "new"}
+                    id={details.id}
+                    type={details.mediaType}
+                    listItemId={listItem?.id ?? null}
+                    status={listItem?.status ?? null}
+                  />
+                  {listItem ? (
+                    <form action={deleteTitle}>
+                      <input type="hidden" name="id" value={listItem.id} />
+                      <button
+                        type="submit"
+                        className="text-sm text-danger hover:underline cursor-pointer"
+                      >
+                        Usuń z listy
+                      </button>
+                    </form>
+                  ) : (
+                    <p className="text-sm text-muted">
+                      Oceń albo wybierz status, tytuł trafi na Twoją listę.
+                    </p>
+                  )}
+                </>
+              ) : (
+                <GuestActions loginHref={loginHref} />
+              )}
+            </div>
           </div>
         </div>
+      </section>
 
-        <div
-          className={`w-full lg:w-auto lg:self-start ${isLoggedIn ? "min-h-44" : ""} flex flex-col px-2 py-3 z-10 mb-6 lg:mb-0 lg:-mt-5 bg-card rounded`}
-        >
-          {isLoggedIn ? (
-            <Rating
-              id={details.id}
-              type={details.mediaType}
-              rating={listItem?.rating ?? 0}
-            />
-          ) : (
-            <RatingNotLogged loginHref={loginHref} />
-          )}
-          <AddToList status={status} details={details} />
+      <div
+        className={`${wrap} grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-10 lg:gap-12 pt-9`}
+      >
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-3.5">
+            {details.tagline && <p className="text-muted">{details.tagline}</p>}
+            <h2 className="text-xl font-bold">Opis</h2>
+            {details.overview ? (
+              <p className="max-w-prose text-pretty">{details.overview}</p>
+            ) : (
+              <p className="text-muted">Brak opisu do wyświetlenia</p>
+            )}
+          </div>
+          <WatchProviders providers={details.providers} />
         </div>
+        <TitleFacts details={details} />
       </div>
+
+      {details.cast.length > 0 && (
+        <div className={wrap}>
+          <section className="mt-10 pt-7 border-t border-line/30">
+            <h2 className="mb-3 text-xl font-bold">Obsada</h2>
+            <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-5 gap-y-3">
+              {details.cast.map((person) => (
+                <li key={`${person.name}-${person.character}`}>
+                  <p className="font-semibold">{person.name}</p>
+                  <p className="text-sm text-muted">{person.character}</p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      )}
     </div>
   );
 }

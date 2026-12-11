@@ -25,4 +25,5 @@ export async function deleteTitle(formData: FormData): Promise<void> {
   await deleteFromList(validatedFields.data.id, user.id);
 
   revalidatePath("/list", "layout");
+  revalidatePath("/title/[type]/[id]", "page");
 }
