@@ -2,12 +2,20 @@
 
 import CountUp from "react-countup";
 
-export function AscendingNumber({ number }: { number: number }) {
+export function AscendingNumber({
+  number,
+  className = "text-lg font-bold",
+  duration = 3,
+}: {
+  number: number;
+  className?: string;
+  duration?: number;
+}) {
   return (
     <CountUp
-      className="text-lg font-bold"
+      className={`${className} tabular-nums`}
       end={number}
-      duration={3}
+      duration={duration}
       separator=" "
     />
   );

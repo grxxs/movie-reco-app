@@ -15,26 +15,26 @@ export function RecommendationElement({
   return (
     <Link
       href={`/title/${typeTMDB}/${title.tmdbId}`}
-      className="group w-[124px] flex flex-col items-center gap-1 pb-3"
+      className="group flex flex-col w-34"
     >
       <div className="relative">
         <Image
           src={
             title.posterPath
-              ? `https://image.tmdb.org/t/p/w185${title.posterPath}`
+              ? `https://image.tmdb.org/t/p/w342${title.posterPath}`
               : "/poster-placeholder.jpg"
           }
           alt={title.title || "Plakat"}
-          width={124}
-          height={185}
-          className="shrink-0 self-start w-[124px] h-[185px] object-cover rounded transition duration-200 group-hover:brightness-90 group-hover:shadow-[0_6px_6px_-4px_rgba(0,0,0,0.35)]"
+          width={136}
+          height={204}
+          className="w-34 h-51 object-cover rounded shadow-md/30 transition duration-200 group-hover:brightness-75"
         />
         <RankBadge rank={rank} />
       </div>
-      <p className="text-wrap text-xs line-clamp-2 min-h-8 text-center transition-colors duration-200 group-hover:text-accent">
+      <p className="mt-2 text-sm font-semibold line-clamp-2 wrap-anywhere transition-colors duration-200 group-hover:text-accent">
         {title.title}
       </p>
-      <p className="text-xs text-muted">
+      <p className="text-sm text-muted">
         {getType(typeTMDB)}
         {title.releaseDate && ` · ${title.releaseDate.getFullYear()}`}
       </p>
