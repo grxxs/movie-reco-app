@@ -57,8 +57,6 @@ export async function fetchRecommendations(
   }
 }
 
-// true, gdy endpoint odpowie kodem 2xx w ciągu 3 s. Każdy inny wynik
-// (kod błędu, brak połączenia, przekroczony czas) to false.
 async function checkEndpoint(path: string): Promise<boolean> {
   try {
     const response = await fetch(`${env.RECO_SERVICE_URL}${path}`, {

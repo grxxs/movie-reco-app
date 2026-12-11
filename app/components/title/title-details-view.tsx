@@ -33,19 +33,18 @@ export function TitleDetailsView({
           style={{
             backgroundImage: `url("https://image.tmdb.org/t/p/w1280${details.backdropPath}")`,
           }}
-          className="h-70 w-full bg-no-repeat bg-position-[center_25%] bg-black relative"
+          className="h-70 w-full bg-no-repeat bg-position-[center_25%] bg-dark relative"
         >
-          <div className="w-full max-w-[1280px] bg-linear-to-r inset-0 mx-auto from-black from-2% via-transparent via-50% to-black to-96% absolute ">
-            {" "}
-          </div>
+          <div className="w-full max-w-[1280px] bg-linear-to-r inset-0 mx-auto from-dark from-2% via-transparent via-50% to-dark to-96% absolute " />
+          <div className="absolute inset-0 bg-linear-to-b from-transparent from-60% to-page" />
         </div>
       ) : (
-        <div className="h-70 w-full bg-black relative text-white text-center flex items-center justify-center font-bold text-4xl">
+        <div className="h-70 w-full bg-dark relative text-main text-center flex items-center justify-center font-bold text-4xl">
           {details.title}
         </div>
       )}
 
-      <div className="flex flex-col md:flex-row px-5 w-full max-w-[950px] mx-auto gap-6">
+      <div className="flex flex-col lg:flex-row px-5 w-full max-w-[950px] mx-auto gap-6">
         <Image
           src={
             details.posterPath
@@ -55,11 +54,11 @@ export function TitleDetailsView({
           alt={details.title || "Plakat"}
           width={220}
           height={330}
-          className="z-10 shrink-0 self-center md:self-start w-[220px] h-[330px] -mt-25 object-cover rounded-sm shadow-xl/25"
+          className="z-10 shrink-0 self-center lg:self-start w-[220px] h-[330px] -mt-25 object-cover rounded-sm shadow-xl/25"
         />
-        <div className="md:my-4 flex flex-col gap-1 min-w-0 flex-1">
+        <div className="lg:my-4 flex flex-col gap-1 min-w-0 flex-1">
           <p className="text-2xl self-start font-semibold">{details.title}</p>
-          <p className="text-sm">
+          <p className="text-sm text-muted">
             {getType(details.mediaType)}
             {getYear(details.releaseDate) &&
               ` · ${getYear(details.releaseDate)}`}
@@ -69,7 +68,7 @@ export function TitleDetailsView({
               {details.genres.map((genre) => {
                 return (
                   <p
-                    className="border rounded-full px-1 py-0.5 text-xs"
+                    className="border border-line/60 rounded px-1.5 py-0.5 text-xs"
                     key={genre.id}
                   >
                     {genre.name}
@@ -85,12 +84,14 @@ export function TitleDetailsView({
             {details.overview ? (
               <p className="text-sm">{details.overview}</p>
             ) : (
-              <p className="text-lg opacity-50">Brak opisu do wyświetlenia</p>
+              <p className="text-lg text-muted">Brak opisu do wyświetlenia</p>
             )}
           </div>
         </div>
 
-        <div className={`w-full md:w-auto md:self-start ${isLoggedIn ? "min-h-44" : ""} flex flex-col px-2 py-3 z-10 mb-6 md:mb-0 md:-mt-5 bg-card rounded`}>
+        <div
+          className={`w-full lg:w-auto lg:self-start ${isLoggedIn ? "min-h-44" : ""} flex flex-col px-2 py-3 z-10 mb-6 lg:mb-0 lg:-mt-5 bg-card rounded`}
+        >
           {isLoggedIn ? (
             <Rating
               id={details.id}

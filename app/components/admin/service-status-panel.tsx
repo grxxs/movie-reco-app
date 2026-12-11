@@ -4,7 +4,7 @@ function StatusRow({ label, ok }: { label: string; ok: boolean }) {
   return (
     <div className="flex flex-row justify-between gap-3 text-sm">
       <p>{label}</p>
-      <p className={`font-semibold ${ok ? "text-green-400" : "text-danger"}`}>
+      <p className={`font-semibold ${ok ? "text-success" : "text-danger"}`}>
         {ok ? "Działa" : "Niedostępny"}
       </p>
     </div>
@@ -26,7 +26,7 @@ export function ServiceStatusPanel({
       <div className="flex flex-row justify-between gap-3 text-sm">
         <p>Tytuły z danymi TMDB starszymi niż {STALE_DATA_MONTHS} miesięcy</p>
         <p
-          className={`font-semibold ${staleProductions > 0 ? "text-amber-300" : "text-green-400"}`}
+          className={`font-semibold ${staleProductions > 0 ? "text-warning" : "text-success"}`}
         >
           {staleProductions}
         </p>

@@ -44,8 +44,6 @@ export async function deleteAccount(
     return { message: "Wystąpił nieoczekiwany błąd" };
   }
 
-  // Najpierw dane aplikacji, potem konto Auth. Gdy drugi krok się nie uda,
-  // konto Auth zostaje, użytkownik może się zalogować i ponowić usunięcie.
   await deleteUser(user.id);
 
   const admin = createAdminClient();
@@ -56,7 +54,6 @@ export async function deleteAccount(
     return { message: "Nie udało się usunąć konta, spróbuj ponownie" };
   }
 
-  // Konto już nie istnieje, więc wylogowanie tylko czyści ciasteczka sesji.
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "local" });
 

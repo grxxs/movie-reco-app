@@ -89,7 +89,7 @@ export function TitleStats({
           ))}
         </div>
       ) : (
-        <p className="text-center opacity-50 py-8">
+        <p className="text-center text-muted py-8">
           Brak tytułów do wyświetlenia
         </p>
       )}

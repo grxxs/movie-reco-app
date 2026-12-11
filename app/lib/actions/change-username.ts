@@ -67,8 +67,6 @@ export async function changeUsername(
     throw e;
   }
 
-  // Źródłem prawdy jest tabela users. Kopia w user_metadata służy tylko
-  // do utworzenia wiersza (getCurrentUser), więc jej błąd tylko logujemy.
   const supabase = await createClient();
   const { error } = await supabase.auth.updateUser({
     data: { username: newUsername },

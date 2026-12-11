@@ -1,7 +1,6 @@
 import { AdminGenreStat } from "@/app/lib/definitions";
 
 export function GenreStats({ genres }: { genres: AdminGenreStat[] }) {
-  // Najdłuższy pasek ma 100%, pozostałe proporcjonalnie do niego.
   const maxCount = genres.length > 0 ? genres[0].listCount : 0;
 
   return (
@@ -31,7 +30,7 @@ export function GenreStats({ genres }: { genres: AdminGenreStat[] }) {
           ))}
         </div>
       ) : (
-        <p className="text-center opacity-50 py-8">
+        <p className="text-center text-muted py-8">
           Brak gatunków do wyświetlenia
         </p>
       )}

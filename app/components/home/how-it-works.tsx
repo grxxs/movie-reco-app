@@ -22,7 +22,7 @@ export default function HowItWorks({ posters }: { posters: TrendingTitle[] }) {
   const hasPosters = posters.length > 0;
   return (
     <section
-      className={`relative overflow-hidden bg-accent text-dark ${hasPosters ? "mt-8" : ""}`}
+      className={`relative overflow-hidden bg-accent-deep text-main ${hasPosters ? "mt-8" : ""}`}
     >
       {hasPosters && <PosterWall list={posters} />}
       <Container
@@ -30,21 +30,15 @@ export default function HowItWorks({ posters }: { posters: TrendingTitle[] }) {
       >
         <div className={hasPosters ? "lg:col-start-2" : ""}>
           <h2 className="mb-8 text-3xl sm:text-5xl font-bold">Jak to działa</h2>
-          <ol className="divide-y divide-dark/25">
+          <ol className="divide-y divide-main/15">
             {steps.map(({ title, text }) => (
               <li key={title} className="py-7 first:pt-0">
-                <h3 className="text-xl font-bold">{title}</h3>
+                <h3 className="text-xl font-bold text-accent">{title}</h3>
                 <p className="mt-1 max-w-xl text-lg text-pretty">{text}</p>
               </li>
             ))}
           </ol>
-          <LinkButton
-            href="/register"
-            variant="dark"
-            className="focus-visible:outline-dark"
-          >
-            Zacznij oceniać
-          </LinkButton>
+          <LinkButton href="/register">Zacznij oceniać</LinkButton>
         </div>
       </Container>
     </section>

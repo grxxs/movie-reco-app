@@ -1,18 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  --color-page: #393e46;
-  --color-card: #222831;
-  --color-dark: #222831;
+  --color-page: #16181d;
+  --color-card: #22252e;
+  --color-raised: #2b2f3a;
+  --color-dark: #0e1014;
   --color-main: #eeeeee;
   --color-muted: #b4bac4;
-  --color-line: #9aa1ac;
+  --color-line: #8a92a0;
   --color-accent: #b9a5ff;
   --color-accent-hover: #cdbfff;
-  --color-secondary: #596069;
-  --color-secondary-hover: #6b737e;
+  --color-accent-fill: #6d4aff;
+  --color-accent-fill-hover: #5b38f0;
+  --color-accent-deep: #1e1838;
+  --color-secondary: #343a46;
+  --color-secondary-hover: #3f4653;
   --color-danger: #ff9c9c;
   --color-danger-hover: #ffb8b8;
+  --color-warning: #ffb38a;
+  --color-success: #6ee7b7;
   --color-star: #ffd369;
   --color-star-empty: #7a828e;
 }
@@ -43,7 +49,6 @@ html {
 
 @media (width >= 64rem) {
   .hero-image {
-    filter: brightness(0.85);
     mask-image:
       linear-gradient(to right, transparent, #000 50%, #000 82%, transparent),
       linear-gradient(

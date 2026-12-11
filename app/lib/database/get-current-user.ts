@@ -26,9 +26,6 @@ export async function getCurrentUser(): Promise<User | null> {
     return existingUser;
   }
 
-  // Rzadka ścieżka: pierwsze żądanie nowego konta. getClaims() sprawdza tylko
-  // podpis tokena, więc przed utworzeniem wiersza pytamy serwer Auth, czy konto
-  // nadal istnieje (token usuniętego konta jest ważny do wygaśnięcia).
   const { data: authUser, error } = await supabase.auth.getUser();
 
   if (error) {

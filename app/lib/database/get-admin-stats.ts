@@ -27,15 +27,12 @@ export async function getAdminCounts(): Promise<AdminCounts> {
   return { users, productions, ratings, staleProductions };
 }
 
-// Kształt jednej grupy z groupBy po productionId (wspólny dla obu tabel).
 type TitleGroup = {
   productionId: string;
   _count: { productionId: number; rating: number };
   _avg: { rating: number | null };
 };
 
-// groupBy zwraca tylko productionId i liczby, więc drugim zapytaniem
-// dobieramy dane tytułów i składamy wynik w kolejności grup.
 async function addProductions(groups: TitleGroup[]): Promise<AdminTitleStat[]> {
   const productions = await prisma.production.findMany({
     where: { id: { in: groups.map((group) => group.productionId) } },
@@ -69,8 +66,6 @@ async function addProductions(groups: TitleGroup[]): Promise<AdminTitleStat[]> {
   return result;
 }
 
-// mediaType === undefined oznacza "Wszystkie": Prisma pomija pole z wartością
-// undefined, więc filtr po typie znika z zapytania.
 export async function getPopularTitles(
   mediaType?: MediaType,
 ): Promise<AdminTitleStat[]> {
@@ -115,11 +110,6 @@ export async function getTopRatedTitles(
 export async function getPopularGenres(
   mediaType?: MediaType,
 ): Promise<AdminGenreStat[]> {
-  // groupBy nie łączy tabel, więc tu zwykły SQL. Wartości w ${} Prisma
-  // przekazuje jako parametry zapytania, a nie wkleja do tekstu SQL.
-  // COUNT(*) w PostgreSQL to bigint (w JS BigInt), dlatego rzutowanie na int.
-  // Typ jako parametr: null oznacza "Wszystkie" (warunek IS NULL jest prawdziwy),
-  // a rzutowanie ::"MediaType" zamienia tekst na enum z bazy.
   const type = mediaType ?? null;
   const rows = await prisma.$queryRaw<
     { id: number; name: string; list_count: number }[]

@@ -30,7 +30,7 @@ export default async function Header() {
           </div>
         ) : (
           <div className="flex flex-row items-center gap-2 justify-self-end">
-            <LinkButton href="/login" variant="secondary" size="sm">
+            <LinkButton href="/login" variant="ghost" size="sm">
               Zaloguj
             </LinkButton>
             <LinkButton href="/register" size="sm">

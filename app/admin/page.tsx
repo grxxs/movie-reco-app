@@ -26,12 +26,10 @@ export default async function Admin({
   if (!user) {
     redirect("/login");
   }
-  // Zwykły użytkownik dostaje 404, żeby nie wiedział, że panel istnieje.
   if (user.role !== Role.ADMIN) {
     notFound();
   }
 
-  // Brak albo zła wartość ?type= oznacza "Wszystkie".
   const resolvedSearchParams = await searchParams;
   const validatedType = AdminTypeSchema.safeParse(resolvedSearchParams?.type);
   const type = validatedType.success ? validatedType.data : undefined;

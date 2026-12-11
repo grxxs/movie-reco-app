@@ -87,7 +87,7 @@ export default function Rating({
       </div>
       <button
         type="submit"
-        className={`${styles.submit} w-full rounded font-bold bg-accent hover:bg-accent-hover text-dark transition-colors duration-200 ease-in-out cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-accent`}
+        className={`${styles.submit} w-full rounded font-bold bg-accent-fill hover:bg-accent-fill-hover text-white transition-colors duration-200 ease-in-out cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-accent-fill`}
         disabled={selected === 0 || pending}
       >
         {pending ? "Zapisywanie..." : "Oceń"}

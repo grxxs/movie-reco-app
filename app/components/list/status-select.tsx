@@ -35,15 +35,21 @@ export default function SelectStatus({
     <form action={action}>
       <select
         name="status"
-        className="w-full rounded-2xl border border-secondary px-2 py-0.5 text-xs font-semibold cursor-pointer"
+        className="w-full rounded border border-line/60 px-2 py-0.5 text-xs font-semibold cursor-pointer"
         value={status}
         onChange={(e) =>
           handleChange(e.target.value as WatchStatus, e.currentTarget.form)
         }
       >
-        <option value="PLANNED">{listStatusString.planned}</option>
-        <option value="WATCHED">{listStatusString.watched}</option>
-        <option value="WATCHING">{listStatusString.watching}</option>
+        <option value="PLANNED" className="bg-page text-main">
+          {listStatusString.planned}
+        </option>
+        <option value="WATCHED" className="bg-page text-main">
+          {listStatusString.watched}
+        </option>
+        <option value="WATCHING" className="bg-page text-main">
+          {listStatusString.watching}
+        </option>
       </select>
       <input type="hidden" name="id" value={id} />
       <p className="text-xs text-center mt-1 empty:hidden">{state.message}</p>

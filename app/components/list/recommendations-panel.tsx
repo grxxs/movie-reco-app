@@ -49,7 +49,7 @@ export function RecommendationsPanel() {
         ) : (
           <div>
             {state.lowData && (
-              <p className="text-sm text-amber-300 mb-3">
+              <p className="text-sm text-warning mb-3">
                 Masz mało ocen, rekomendacje mogą być niedokładne. Oceń więcej
                 tytułów, aby je poprawić.
               </p>

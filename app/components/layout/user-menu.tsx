@@ -8,7 +8,6 @@ import { logout } from "@/app/lib/actions/logout";
 
 const userPaths = ["/list", "/account", "/admin"];
 
-// isAdmin tylko pokazuje link. Dostępu do /admin pilnuje sama strona.
 export default function UserMenu({
   username,
   isAdmin,
@@ -60,18 +59,18 @@ export default function UserMenu({
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-40 flex flex-col py-1 bg-card rounded shadow-lg z-50">
+        <div className="absolute right-0 top-full mt-2 w-40 flex flex-col py-1 bg-raised rounded shadow-lg z-50">
           <Link
             href="/list"
             onClick={() => setOpen(false)}
-            className="px-4 py-2 text-sm hover:bg-secondary"
+            className="px-4 py-2 text-sm hover:bg-secondary-hover"
           >
             Lista
           </Link>
           <Link
             href="/account"
             onClick={() => setOpen(false)}
-            className="px-4 py-2 text-sm hover:bg-secondary"
+            className="px-4 py-2 text-sm hover:bg-secondary-hover"
           >
             Konto
           </Link>
@@ -79,7 +78,7 @@ export default function UserMenu({
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="px-4 py-2 text-sm hover:bg-secondary"
+              className="px-4 py-2 text-sm hover:bg-secondary-hover"
             >
               Panel admina
             </Link>
@@ -88,7 +87,7 @@ export default function UserMenu({
           <form action={logout}>
             <button
               type="submit"
-              className="w-full text-left px-4 py-2 text-sm cursor-pointer hover:bg-secondary"
+              className="w-full text-left px-4 py-2 text-sm cursor-pointer hover:bg-secondary-hover"
             >
               Wyloguj
             </button>

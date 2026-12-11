@@ -20,7 +20,7 @@ export default function GlobalError({ retry }: { retry: () => void }) {
         <button
           type="button"
           onClick={() => retry()}
-          className="py-2 px-4 text-sm font-bold rounded bg-accent hover:bg-accent-hover text-dark transition-colors duration-200 ease-in-out cursor-pointer"
+          className="py-2 px-4 text-sm font-bold rounded bg-accent-fill hover:bg-accent-fill-hover text-white transition-colors duration-200 ease-in-out cursor-pointer"
         >
           Spróbuj ponownie
         </button>

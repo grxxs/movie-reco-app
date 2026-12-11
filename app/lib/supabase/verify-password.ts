@@ -2,8 +2,6 @@ import { createClient } from "./server";
 
 export type VerifyPasswordResult = "ok" | "invalid" | "error";
 
-// Sprawdza hasło zalogowanego użytkownika ponownym logowaniem na jego e-mail.
-// Przy poprawnym haśle Supabase wydaje nową sesję tego samego użytkownika.
 export async function verifyPassword(
   password: string,
 ): Promise<VerifyPasswordResult> {
