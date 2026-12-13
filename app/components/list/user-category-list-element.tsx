@@ -1,65 +1,75 @@
 import { UserListElementType } from "@/app/lib/definitions";
 import Link from "next/link";
 import Image from "next/image";
-import { getTypeTMDB, getYear, getType } from "@/app/lib/format/format-helper";
+import {
+  formatTypeAndYear,
+  getTypeTMDB,
+  isReleased,
+} from "@/app/lib/format/format-helper";
 import Rating from "../title/rating";
-import SelectStatus from "./status-select";
-import { deleteTitle } from "@/app/lib/actions/delete-title";
+import LockedRating from "../title/locked-rating";
+import { statusOptions } from "../title/status-styles";
+import ListItemMenu from "./list-item-menu";
 
 export function UserCategoryListElement({
   title,
 }: {
   title: UserListElementType;
 }) {
-  const typeTMDB = getTypeTMDB(title.production.mediaType);
+  const { production } = title;
+  const type = getTypeTMDB(production.mediaType);
+  const href = `/title/${type}/${production.tmdbId}`;
+  const releaseDate = production.releaseDate?.toISOString();
+  const released = isReleased(releaseDate?.slice(0, 10));
+  const statusLabel = statusOptions.find(
+    (option) => option.value === title.status,
+  )?.label;
+
   return (
-    <div className="flex flex-row items-center gap-4 pb-4">
-      <Link
-        href={`/title/${typeTMDB}/${title.production.tmdbId}`}
-        className="shrink-0 hover:opacity-75 transition-opacity duration-200"
-      >
-        <Image
-          src={
-            title.production.posterPath
-              ? `https://image.tmdb.org/t/p/w185${title.production.posterPath}`
-              : "/poster-placeholder.jpg"
-          }
-          alt={title.production.title || "Plakat"}
-          width={92}
-          height={138}
-          className="w-[92px] h-[138px] object-cover rounded"
-        />
-      </Link>
-      <div className="flex-1 min-w-0">
-        <p className="font-semibold line-clamp-2">{title.production.title}</p>
-        <p className="text-sm text-muted">
-          {getType(getTypeTMDB(title.production.mediaType))}
-          {" · "}
-          {getYear(title.production.releaseDate?.toISOString()) ?? ""}
-        </p>
+    <div className="flex flex-col min-w-0">
+      <div className="relative mb-2">
+        <Link href={href} className="group block">
+          <Image
+            src={
+              production.posterPath
+                ? `https://image.tmdb.org/t/p/w342${production.posterPath}`
+                : "/poster-placeholder.jpg"
+            }
+            alt={production.title}
+            width={171}
+            height={256}
+            className="w-full aspect-2/3 object-cover rounded shadow-md/30 transition duration-200 group-hover:brightness-75"
+          />
+        </Link>
+        <span
+          className={`absolute left-1.5 bottom-1.5 px-2 py-0.5 rounded bg-dark/85 text-xs font-semibold pointer-events-none ${title.status === "WATCHED" ? "text-main" : "text-accent"}`}
+        >
+          {statusLabel}
+        </span>
+        <ListItemMenu id={title.id} status={title.status} released={released} />
       </div>
-      <div className="flex flex-col gap-2 w-32 shrink-0">
+      {released ? (
         <Rating
-          id={title.production.tmdbId}
-          type={getTypeTMDB(title.production.mediaType)}
+          id={production.tmdbId}
+          type={type}
           rating={title.rating ?? 0}
           size="small"
         />
-        <SelectStatus
-          id={title.id}
-          titleStatus={title.status}
-          key={title.status}
-        />
-        <form action={deleteTitle} className="text-center">
-          <input type="hidden" name="id" value={title.id} />
-          <button
-            type="submit"
-            className="text-xs font-semibold text-danger hover:text-danger-hover transition-colors duration-200 ease-in-out cursor-pointer"
-          >
-            Usuń z listy
-          </button>
-        </form>
-      </div>
+      ) : (
+        <div className="flex flex-col items-start gap-0.5">
+          <LockedRating size="small" />
+          <p className="text-xs font-semibold">Oceń po premierze</p>
+        </div>
+      )}
+      <Link
+        href={href}
+        className="mt-1 text-sm font-semibold line-clamp-2 wrap-anywhere transition-colors duration-200 hover:text-accent"
+      >
+        {production.title}
+      </Link>
+      <p className="text-sm text-muted">
+        {formatTypeAndYear(type, releaseDate)}
+      </p>
     </div>
   );
 }

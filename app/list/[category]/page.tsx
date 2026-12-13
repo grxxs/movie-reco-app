@@ -36,7 +36,10 @@ export default async function ListCategory({
   const list = await getUserList(user.id);
   const categoryList = splitUserList(list)[validatedFields.data.category];
 
-  const totalPages = Math.max(1, Math.ceil(categoryList.length / LIST_PAGE_SIZE));
+  const totalPages = Math.max(
+    1,
+    Math.ceil(categoryList.length / LIST_PAGE_SIZE),
+  );
   const page = Math.min(validatedPage.data, totalPages);
   const pageList = categoryList.slice(
     (page - 1) * LIST_PAGE_SIZE,
@@ -44,14 +47,12 @@ export default async function ListCategory({
   );
 
   return (
-    <div className="flex flex-col items-center my-8 px-4">
-      <UserCategoryList
-        list={pageList}
-        title={listStatusString[validatedFields.data.category]}
-        category={validatedFields.data.category}
-        page={page}
-        totalPages={totalPages}
-      />
-    </div>
+    <UserCategoryList
+      list={pageList}
+      title={listStatusString[validatedFields.data.category]}
+      category={validatedFields.data.category}
+      page={page}
+      totalPages={totalPages}
+    />
   );
 }

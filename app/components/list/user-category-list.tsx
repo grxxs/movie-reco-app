@@ -1,13 +1,11 @@
-import { UserListType } from "@/app/lib/definitions";
-import { UserCategoryListElement } from "./user-category-list-element";
-import { FaCircleUser } from "react-icons/fa6";
-import { getCurrentUser } from "@/app/lib/database/get-current-user";
-import { redirect } from "next/navigation";
 import Link from "next/link";
-import { listStatusString } from "@/app/lib/definitions";
+import { UserListType, listStatusString } from "@/app/lib/definitions";
+import { UserCategoryListElement } from "./user-category-list-element";
 import { Pagination } from "./pagination";
 
-export default async function UserCategoryList({
+const tabs = ["recent", "planned", "watching", "watched", "rated"] as const;
+
+export default function UserCategoryList({
   list,
   title,
   category,
@@ -20,60 +18,38 @@ export default async function UserCategoryList({
   page: number;
   totalPages: number;
 }) {
-  const user = await getCurrentUser();
-  if (!user) {
-    redirect("/login");
-  }
   return (
-    <div className="flex flex-col gap-1 w-full max-w-3xl">
-      <div className="flex flex-col sm:flex-row gap-3 justify-between items-center w-full py-7 px-4 mb-3 rounded bg-card">
-        <div className="flex flex-row items-center gap-2">
-          <FaCircleUser className="text-4xl" />
-          <Link href="/list" className="font-bold text-lg hover:opacity-75">
-            {user.username}
-          </Link>
-        </div>
-        <div className="flex flex-row flex-wrap justify-center gap-y-1 divide-x divide-line/30 divide-solid">
+    <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-9 pb-14">
+      <Link
+        href="/list"
+        className="text-sm font-semibold text-muted transition-colors duration-200 hover:text-accent"
+      >
+        ← Twoja lista
+      </Link>
+      <h1 className="mt-1 mb-6 text-3xl sm:text-4xl font-bold">{title}</h1>
+      <nav className="flex flex-row gap-6 mb-8 pb-3 overflow-x-auto whitespace-nowrap border-b border-line/30 text-sm font-semibold">
+        {tabs.map((tab) => (
           <Link
-            href="/list/recent"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.recent ? "text-accent underline decoration-2 underline-offset-8" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
+            key={tab}
+            href={`/list/${tab}`}
+            className={
+              tab === category
+                ? "text-accent underline decoration-2 underline-offset-8"
+                : "text-main transition-colors duration-300 ease-in-out hover:text-accent"
+            }
           >
-            {listStatusString.recent}
+            {listStatusString[tab]}
           </Link>
-          <Link
-            href="/list/planned"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.planned ? "text-accent underline decoration-2 underline-offset-8" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
-          >
-            {listStatusString.planned}
-          </Link>
-          <Link
-            href="/list/watching"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.watching ? "text-accent underline decoration-2 underline-offset-8" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
-          >
-            {listStatusString.watching}
-          </Link>
-          <Link
-            href="/list/watched"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.watched ? "text-accent underline decoration-2 underline-offset-8" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
-          >
-            {listStatusString.watched}
-          </Link>
-          <Link
-            href="/list/rated"
-            className={`px-2 text-sm font-semibold ${title === listStatusString.rated ? "text-accent underline decoration-2 underline-offset-8" : "text-main hover:text-accent transition-colors ease-in-out duration-300"}`}
-          >
-            {listStatusString.rated}
-          </Link>
-        </div>
-      </div>
+        ))}
+      </nav>
       {list.length > 0 ? (
-        <div className="flex flex-col flex-wrap gap-4 divide-y divide-line/30 divide-solid">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-x-4 gap-y-8">
           {list.map((title) => (
             <UserCategoryListElement title={title} key={title.id} />
           ))}
         </div>
       ) : (
-        <p className="text-center text-muted py-8">
+        <p className="py-12 text-center text-muted">
           Brak tytułów do wyświetlenia
         </p>
       )}

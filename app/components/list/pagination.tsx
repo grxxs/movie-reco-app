@@ -30,7 +30,7 @@ export function Pagination({
 
       {pages.map((n) =>
         n === page ? (
-          <span key={n} className="px-3 py-1 rounded bg-accent text-dark">
+          <span key={n} className="px-3 py-1 rounded bg-accent-fill text-white">
             {n}
           </span>
         ) : (

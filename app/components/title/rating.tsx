@@ -21,16 +21,18 @@ const ratingLabels = [
 const sizes = {
   normal: {
     form: "items-start gap-1",
-    row: "gap-3",
+    row: "flex-row items-center gap-3",
+    stars: "flex flex-row",
     label: "text-sm font-semibold",
     star: "text-3xl mx-0.5",
     message: "text-sm text-muted empty:hidden",
   },
   small: {
-    form: "items-center gap-1",
-    row: "",
-    label: "hidden",
-    star: "text-lg mx-0.5",
+    form: "items-start gap-0.5",
+    row: "flex-col items-start gap-0.5",
+    stars: "flex flex-row -ml-px",
+    label: "text-xs font-semibold",
+    star: "text-xl mr-1",
     message: "text-xs text-muted empty:hidden",
   },
 };
@@ -67,8 +69,8 @@ export default function Rating({
 
   return (
     <form action={action} className={`flex flex-col ${styles.form}`}>
-      <div className={`flex flex-row items-center ${styles.row}`}>
-        <div className="flex flex-row" onMouseLeave={() => handleMouseLeave()}>
+      <div className={`flex ${styles.row}`}>
+        <div className={styles.stars} onMouseLeave={() => handleMouseLeave()}>
           {[1, 2, 3, 4, 5].map((n) => (
             <button
               type="submit"
