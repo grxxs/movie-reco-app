@@ -47,6 +47,6 @@ export async function selectStatus(
 
   return {
     errors: {},
-    message: "Zmieniono status",
+    message: null,
   };
 }

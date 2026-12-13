@@ -84,5 +84,5 @@ export async function addTitleToList(
   );
   revalidatePath("/list", "layout");
 
-  return { errors: {}, message: "Dodano do listy" };
+  return { errors: {}, message: null };
 }

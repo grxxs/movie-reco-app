@@ -91,6 +91,6 @@ export async function rateTitle(
 
   return {
     errors: {},
-    message: "Zapisano ocenę",
+    message: null,
   };
 }

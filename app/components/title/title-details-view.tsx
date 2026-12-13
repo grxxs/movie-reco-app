@@ -18,22 +18,22 @@ import LockedRating from "./locked-rating";
 
 const wrap = "w-full max-w-6xl mx-auto px-5 sm:px-8";
 
-function getMeta(details: TitleDetails) {
+function getYears(details: TitleDetails) {
   const year = getYear(details.releaseDate);
   const lastYear = getYear(details.lastAirDate ?? "");
-  const years =
-    isTvFinished(details.tvStatus) && lastYear && lastYear !== year
-      ? `${year}–${lastYear}`
-      : year;
+  return isTvFinished(details.tvStatus) && lastYear && lastYear !== year
+    ? `${year}–${lastYear}`
+    : year;
+}
+
+function getMeta(details: TitleDetails) {
   const length = details.runtime
     ? formatRuntime(details.runtime)
     : details.seasons
       ? plural(details.seasons, "sezon", "sezony", "sezonów")
       : "";
 
-  return [getType(details.mediaType), years, length]
-    .filter(Boolean)
-    .join(" · ");
+  return [getYears(details), length].filter(Boolean).join(" · ");
 }
 
 export function TitleDetailsView({
@@ -80,10 +80,15 @@ export function TitleDetailsView({
             className="shrink-0 w-32 sm:w-40 lg:w-50 h-auto aspect-2/3 object-cover rounded shadow-xl/40"
           />
           <div className="flex flex-col items-start gap-2.5 min-w-0 w-full">
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-balance">
-              {details.title}
-            </h1>
-            <p className="text-muted">
+            <div className="flex flex-col gap-1">
+              <p className="text-lg font-semibold text-accent">
+                {getType(details.mediaType)}
+              </p>
+              <h1 className="-ml-[0.05em] text-3xl sm:text-4xl lg:text-5xl font-bold text-balance">
+                {details.title}
+              </h1>
+            </div>
+            <p className="text-muted empty:hidden">
               {getMeta(details)}
               {details.ageRating && (
                 <span className="ml-2 px-1.5 rounded border border-line/60 text-xs font-bold text-main align-[1px]">
@@ -116,30 +121,31 @@ export function TitleDetailsView({
                   ) : (
                     <LockedRating />
                   )}
-                  <StatusButtons
-                    key={listItem?.id ?? "new"}
-                    id={details.id}
-                    type={details.mediaType}
-                    listItemId={listItem?.id ?? null}
-                    status={listItem?.status ?? null}
-                    released={released}
-                  />
-                  {listItem ? (
-                    <form action={deleteTitle}>
-                      <input type="hidden" name="id" value={listItem.id} />
-                      <button
-                        type="submit"
-                        className="text-sm text-danger hover:underline cursor-pointer"
-                      >
-                        Usuń z listy
-                      </button>
-                    </form>
-                  ) : (
-                    released && (
-                      <p className="text-sm text-muted">
-                        Oceń albo wybierz status, tytuł trafi na Twoją listę.
-                      </p>
-                    )
+                  <div className="flex flex-col sm:flex-row sm:items-start gap-x-5 gap-y-1 w-full">
+                    <StatusButtons
+                      key={listItem?.id ?? "new"}
+                      id={details.id}
+                      type={details.mediaType}
+                      listItemId={listItem?.id ?? null}
+                      status={listItem?.status ?? null}
+                      released={released}
+                    />
+                    {listItem && (
+                      <form action={deleteTitle}>
+                        <input type="hidden" name="id" value={listItem.id} />
+                        <button
+                          type="submit"
+                          className="inline-flex items-center h-9 text-sm text-danger hover:underline cursor-pointer"
+                        >
+                          Usuń z listy
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                  {!listItem && released && (
+                    <p className="text-sm text-muted">
+                      Oceń albo wybierz status, tytuł trafi na Twoją listę.
+                    </p>
                   )}
                 </>
               ) : (
