@@ -3,10 +3,17 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { FaCircleUser } from "react-icons/fa6";
+import {
+  GoChevronDown,
+  GoGear,
+  GoListUnordered,
+  GoShieldCheck,
+  GoSignOut,
+} from "react-icons/go";
 import { logout } from "@/app/lib/actions/logout";
 
-const userPaths = ["/list", "/account", "/admin"];
+const item =
+  "flex flex-row items-center gap-3 h-9 px-2.5 rounded text-sm font-semibold transition-colors duration-200";
 
 export default function UserMenu({
   username,
@@ -18,9 +25,18 @@ export default function UserMenu({
   const [open, setOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
-  const isActive = userPaths.some(
-    (path) => pathname === path || pathname.startsWith(`${path}/`),
-  );
+
+  const links = [
+    { href: "/list", label: "Moja lista", icon: GoListUnordered },
+    { href: "/account", label: "Ustawienia konta", icon: GoGear },
+    ...(isAdmin
+      ? [{ href: "/admin", label: "Panel admina", icon: GoShieldCheck }]
+      : []),
+  ];
+
+  function isCurrent(href: string) {
+    return pathname === href || pathname.startsWith(`${href}/`);
+  }
 
   useEffect(() => {
     if (!open) {
@@ -52,43 +68,41 @@ export default function UserMenu({
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className={`flex flex-row items-center gap-2 font-bold cursor-pointer hover:opacity-75 transition-opacity duration-100 ${isActive ? "underline underline-offset-4" : ""}`}
+        aria-expanded={open}
+        className="flex flex-row items-center gap-2 py-1.5 px-2.5 rounded font-bold cursor-pointer transition-colors duration-200 hover:bg-secondary/60"
       >
-        <FaCircleUser className="text-2xl" />
-        {username}
+        <span className="flex items-center justify-center size-8 rounded-full bg-accent-fill text-white text-sm uppercase">
+          {username.charAt(0)}
+        </span>
+        <span className="hidden sm:inline max-w-40 truncate">{username}</span>
+        <GoChevronDown
+          className={`transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+        />
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-40 flex flex-col py-1 bg-raised rounded shadow-lg z-50">
-          <Link
-            href="/list"
-            onClick={() => setOpen(false)}
-            className="px-4 py-2 text-sm hover:bg-secondary-hover"
-          >
-            Lista
-          </Link>
-          <Link
-            href="/account"
-            onClick={() => setOpen(false)}
-            className="px-4 py-2 text-sm hover:bg-secondary-hover"
-          >
-            Konto
-          </Link>
-          {isAdmin && (
-            <Link
-              href="/admin"
-              onClick={() => setOpen(false)}
-              className="px-4 py-2 text-sm hover:bg-secondary-hover"
-            >
-              Panel admina
-            </Link>
-          )}
-          <hr className="my-1 border-secondary" />
+        <div className="absolute right-0 top-full mt-0.5 w-60 flex flex-col p-1.5 bg-raised rounded shadow-lg z-50">
+          {links.map((link) => {
+            const Icon = link.icon;
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className={`${item} ${isCurrent(link.href) ? "bg-secondary text-accent" : "hover:bg-secondary-hover"}`}
+              >
+                <Icon className="text-base" />
+                {link.label}
+              </Link>
+            );
+          })}
+          <div className="h-px mx-1 my-1.5 bg-line/30" />
           <form action={logout}>
             <button
               type="submit"
-              className="w-full text-left px-4 py-2 text-sm cursor-pointer hover:bg-secondary-hover"
+              className={`${item} w-full cursor-pointer hover:bg-secondary-hover`}
             >
+              <GoSignOut className="text-base" />
               Wyloguj
             </button>
           </form>
