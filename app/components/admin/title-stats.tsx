@@ -3,9 +3,8 @@ import Image from "next/image";
 import { AdminTitleStat } from "@/app/lib/definitions";
 import {
   formatAverage,
-  getType,
+  formatTypeAndYear,
   getTypeTMDB,
-  getYear,
 } from "@/app/lib/format/format-helper";
 
 function TitleStatsElement({
@@ -45,9 +44,10 @@ function TitleStatsElement({
           {title.title}
         </Link>
         <p className="text-sm text-muted">
-          {getType(getTypeTMDB(title.mediaType))}
-          {" · "}
-          {getYear(title.releaseDate?.toISOString())}
+          {formatTypeAndYear(
+            getTypeTMDB(title.mediaType),
+            title.releaseDate?.toISOString(),
+          )}
         </p>
       </div>
       <p className="w-10 sm:w-14 shrink-0 text-center">{title.listCount}</p>
@@ -69,16 +69,16 @@ export function TitleStats({
   titles: AdminTitleStat[];
 }) {
   return (
-    <div className="flex flex-col py-6 px-4 rounded bg-card">
-      <p className="font-bold text-lg">{title}</p>
+    <div className="flex flex-col p-5 rounded bg-card">
+      <h3 className="text-lg font-bold">{title}</h3>
       <p className="text-sm text-muted mb-3">{description}</p>
       {titles.length > 0 ? (
-        <div className="flex flex-col divide-y divide-secondary divide-solid">
+        <div className="flex flex-col divide-y divide-line/30 divide-solid">
           <div className="flex flex-row items-center gap-2 pb-2 text-xs text-muted">
-            <p className="flex-1">TYTUŁ</p>
-            <p className="w-10 sm:w-14 shrink-0 text-center">LISTY</p>
-            <p className="w-10 sm:w-14 shrink-0 text-center">OCENY</p>
-            <p className="w-10 sm:w-14 shrink-0 text-center">ŚREDNIA</p>
+            <p className="flex-1">Tytuł</p>
+            <p className="w-10 sm:w-14 shrink-0 text-center">Listy</p>
+            <p className="w-10 sm:w-14 shrink-0 text-center">Oceny</p>
+            <p className="w-10 sm:w-14 shrink-0 text-center">Średnia</p>
           </div>
           {titles.map((t, index) => (
             <TitleStatsElement
@@ -89,7 +89,7 @@ export function TitleStats({
           ))}
         </div>
       ) : (
-        <p className="text-center text-muted py-8">
+        <p className="py-8 text-center text-muted">
           Brak tytułów do wyświetlenia
         </p>
       )}

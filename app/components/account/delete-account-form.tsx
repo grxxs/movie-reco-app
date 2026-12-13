@@ -11,32 +11,32 @@ export default function DeleteAccountForm() {
   const [state, action, pending] = useActionState(deleteAccount, initialState);
 
   return (
-    <form action={action} className="flex flex-col gap-2">
-      <h2 className="font-bold text-danger">Usuń konto</h2>
-      <p className="text-sm text-muted">
-        Usunięcie konta jest nieodwracalne. Razem z kontem znikną Twoja lista i
-        oceny.
-      </p>
-      <label htmlFor="deletePassword" className="text-sm">
-        Hasło
-      </label>
-      <PasswordInput
-        id="deletePassword"
-        name="password"
-        autoComplete="current-password"
-      />
-      {state?.errors?.password && (
-        <p className="text-xs text-danger">{state.errors.password}</p>
-      )}
-      {state?.message && (
-        <p className="text-xs text-danger">{state.message}</p>
-      )}
+    <form action={action} className="flex flex-col gap-4 max-w-md">
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="deletePassword"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
+          Hasło
+        </label>
+        <PasswordInput
+          id="deletePassword"
+          name="password"
+          autoComplete="current-password"
+        />
+        <p className="text-sm text-muted">
+          Wpisz hasło, aby potwierdzić usunięcie konta
+        </p>
+        {state?.errors?.password && (
+          <p className="text-sm text-danger">{state.errors.password}</p>
+        )}
+      </div>
+      {state?.message && <p className="text-sm text-danger">{state.message}</p>}
       <Button
         type="submit"
         variant="danger"
-        size="sm"
         disabled={pending}
-        className="self-start mt-1"
+        className="self-start"
       >
         {pending ? "Usuwanie..." : "Usuń konto"}
       </Button>

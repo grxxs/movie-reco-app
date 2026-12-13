@@ -11,56 +11,67 @@ export default function PasswordForm() {
   const [state, action, pending] = useActionState(changePassword, initialState);
 
   return (
-    <form action={action} className="flex flex-col gap-2">
-      <h2 className="font-bold">Hasło</h2>
-      <label htmlFor="currentPassword" className="text-sm">
-        Obecne hasło
-      </label>
-      <PasswordInput
-        id="currentPassword"
-        name="currentPassword"
-        autoComplete="current-password"
-      />
-      {state?.errors?.currentPassword && (
-        <p className="text-xs text-danger">{state.errors.currentPassword}</p>
-      )}
-      <label htmlFor="newPassword" className="text-sm">
-        Nowe hasło
-      </label>
-      <PasswordInput
-        id="newPassword"
-        name="newPassword"
-        autoComplete="new-password"
-      />
-      <ul className="list-disc px-2.5">
-        {state?.errors?.newPassword &&
-          state.errors.newPassword.map((error) => (
-            <li className="text-xs text-danger" key={error}>
-              {error}
-            </li>
-          ))}
-      </ul>
-      <label htmlFor="confirmPassword" className="text-sm">
-        Powtórz nowe hasło
-      </label>
-      <PasswordInput
-        id="confirmPassword"
-        name="confirmPassword"
-        autoComplete="new-password"
-      />
-      {state?.errors?.confirmPassword && (
-        <p className="text-xs text-danger">{state.errors.confirmPassword}</p>
-      )}
-      {state?.message && (
-        <p className="text-xs text-muted">{state.message}</p>
-      )}
-      <Button
-        type="submit"
-        size="sm"
-        className="self-start mt-1"
-        disabled={pending}
-      >
-        {pending ? "Zapisywanie..." : "Zmień hasło"}
+    <form action={action} className="flex flex-col gap-4 max-w-md">
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="currentPassword"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
+          Obecne hasło
+        </label>
+        <PasswordInput
+          id="currentPassword"
+          name="currentPassword"
+          autoComplete="current-password"
+        />
+        {state?.errors?.currentPassword && (
+          <p className="text-sm text-danger">{state.errors.currentPassword}</p>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="newPassword"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
+          Nowe hasło
+        </label>
+        <PasswordInput
+          id="newPassword"
+          name="newPassword"
+          autoComplete="new-password"
+        />
+        <p className="text-sm text-muted">
+          Minimum 8 znaków, w tym litera, cyfra i znak specjalny
+        </p>
+        {state?.errors?.newPassword && (
+          <ul className="list-disc pl-5">
+            {state.errors.newPassword.map((error) => (
+              <li className="text-sm text-danger" key={error}>
+                {error}
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="confirmPassword"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
+          Powtórz nowe hasło
+        </label>
+        <PasswordInput
+          id="confirmPassword"
+          name="confirmPassword"
+          autoComplete="new-password"
+        />
+        {state?.errors?.confirmPassword && (
+          <p className="text-sm text-danger">{state.errors.confirmPassword}</p>
+        )}
+      </div>
+      {state?.message && <p className="text-sm text-muted">{state.message}</p>}
+      <Button type="submit" className="self-start" disabled={pending}>
+        {pending ? "Zapisywanie..." : "Zapisz hasło"}
       </Button>
     </form>
   );

@@ -1,5 +1,4 @@
 import { notFound, redirect } from "next/navigation";
-import { MdAdminPanelSettings } from "react-icons/md";
 import { Role } from "@/generated/prisma/enums";
 import { getCurrentUser } from "../lib/database/get-current-user";
 import {
@@ -11,8 +10,7 @@ import {
 import { fetchServiceStatus } from "../lib/reco";
 import { ADMIN_MIN_RATINGS, AdminTypeSchema } from "../lib/definitions";
 import { getTypeDB } from "../lib/format/format-helper";
-import { AdminCountsBar } from "../components/admin/admin-counts-bar";
-import { ServiceStatusPanel } from "../components/admin/service-status-panel";
+import { AdminOverview } from "../components/admin/admin-overview";
 import { TypeFilter } from "../components/admin/type-filter";
 import { TitleStats } from "../components/admin/title-stats";
 import { GenreStats } from "../components/admin/genre-stats";
@@ -45,33 +43,29 @@ export default async function Admin({
     ]);
 
   return (
-    <div className="flex flex-col items-center my-8 px-4">
-      <div className="flex flex-col gap-3 w-full max-w-3xl">
-        <div className="flex flex-col sm:flex-row gap-3 justify-between items-center py-6 px-4 rounded bg-card">
-          <div className="flex flex-row items-center gap-2">
-            <MdAdminPanelSettings className="text-4xl" />
-            <div className="flex flex-col">
-              <p className="font-bold text-lg">Panel administratora</p>
-              <p className="text-sm text-muted">Statystyki aplikacji</p>
-            </div>
-          </div>
-          <AdminCountsBar counts={counts} />
+    <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 pt-9 pb-14">
+      <div className="pb-7 border-b border-line/30">
+        <p className="text-muted">Panel administratora</p>
+        <h1 className="text-3xl sm:text-4xl font-bold">Statystyki</h1>
+      </div>
+      <div className="flex flex-col gap-6 pt-8">
+        <AdminOverview counts={counts} status={status} />
+        <div className="flex flex-col items-start gap-3 pt-4">
+          <h2 className="text-xl font-bold">Tytuły i gatunki</h2>
+          <TypeFilter type={type} />
         </div>
-        <ServiceStatusPanel
-          status={status}
-          staleProductions={counts.staleProductions}
-        />
-        <TypeFilter type={type} />
-        <TitleStats
-          title="Najpopularniejsze tytuły"
-          description="Według liczby list, na których jest tytuł."
-          titles={popularTitles}
-        />
-        <TitleStats
-          title="Najwyżej oceniane"
-          description={`Według średniej oceny, tylko tytuły z co najmniej ${ADMIN_MIN_RATINGS} ocenami.`}
-          titles={topRatedTitles}
-        />
+        <div className="grid lg:grid-cols-2 gap-6">
+          <TitleStats
+            title="Najpopularniejsze tytuły"
+            description="Według liczby list, na których jest tytuł."
+            titles={popularTitles}
+          />
+          <TitleStats
+            title="Najwyżej oceniane"
+            description={`Według średniej oceny, tylko tytuły z co najmniej ${ADMIN_MIN_RATINGS} ocenami.`}
+            titles={topRatedTitles}
+          />
+        </div>
         <GenreStats genres={popularGenres} />
       </div>
     </div>

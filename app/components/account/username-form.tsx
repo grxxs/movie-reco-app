@@ -11,31 +11,29 @@ export default function UsernameForm({ username }: { username: string }) {
   const [state, action, pending] = useActionState(changeUsername, initialState);
 
   return (
-    <form action={action} className="flex flex-col gap-2">
-      <h2 className="font-bold">Nazwa użytkownika</h2>
-      <label htmlFor="username" className="text-sm">
-        Nowa nazwa użytkownika
-      </label>
-      <Input
-        type="text"
-        id="username"
-        name="username"
-        defaultValue={state?.username ?? username}
-        autoComplete="username"
-      />
-      {state?.errors?.username && (
-        <p className="text-xs text-danger">{state.errors.username}</p>
-      )}
-      {state?.message && (
-        <p className="text-xs text-muted">{state.message}</p>
-      )}
-      <Button
-        type="submit"
-        size="sm"
-        className="self-start mt-1"
-        disabled={pending}
-      >
-        {pending ? "Zapisywanie..." : "Zmień nazwę"}
+    <form action={action} className="flex flex-col gap-4 max-w-md">
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="username"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
+          Nowa nazwa użytkownika
+        </label>
+        <Input
+          type="text"
+          id="username"
+          name="username"
+          defaultValue={state?.username ?? username}
+          autoComplete="username"
+        />
+        <p className="text-sm text-muted">Od 3 do 20 znaków</p>
+        {state?.errors?.username && (
+          <p className="text-sm text-danger">{state.errors.username}</p>
+        )}
+      </div>
+      {state?.message && <p className="text-sm text-muted">{state.message}</p>}
+      <Button type="submit" className="self-start" disabled={pending}>
+        {pending ? "Zapisywanie..." : "Zapisz nazwę"}
       </Button>
     </form>
   );
