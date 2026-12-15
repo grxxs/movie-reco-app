@@ -1,21 +1,25 @@
 "use client";
 
-import { MdError } from "react-icons/md";
+import PageMessage from "@/app/components/ui/page-message";
+import Button from "@/app/components/ui/button";
 import LinkButton from "@/app/components/ui/linkbutton";
 
-export default function Error() {
+export default function Error({ retry }: { retry: () => void }) {
   return (
-    <div className="w-full mx-auto flex gap-4 flex-1 flex-col items-center justify-center -mt-30">
-      <div className="flex flex-col items-center justify-center">
-        <div className="flex flex-row align-center items-center gap-2 font-bold text-4xl">
-          <p className="">ERROR</p>
-          <MdError />
-        </div>
-        <p className="font-medium text-4xl">Nastąpił nieoczekiwany błąd</p>
+    <PageMessage
+      kicker="Coś poszło nie tak"
+      warning
+      title="Nie udało się wczytać strony"
+      text="Wystąpił nieoczekiwany błąd. Spróbuj ponownie, a jeśli problem się powtórzy, wróć za chwilę"
+    >
+      <div className="flex flex-row flex-wrap gap-2 mt-5">
+        <Button type="button" onClick={() => retry()}>
+          Spróbuj ponownie
+        </Button>
+        <LinkButton href="/" variant="secondary">
+          Strona główna
+        </LinkButton>
       </div>
-      <LinkButton href="/">
-        Wróć do wyszukiwania
-      </LinkButton>
-    </div>
+    </PageMessage>
   );
 }

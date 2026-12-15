@@ -1,7 +1,9 @@
 import { fetchSearchResults } from "../../lib/tmdb";
 import { MediaTypeEnum, TMDBResponseElement } from "../../lib/definitions";
 import SearchResult from "./search-results-element";
-import SearchMessage from "./search-message";
+import PageMessage from "../ui/page-message";
+import LinkButton from "../ui/linkbutton";
+import PopularRow from "./popular-row";
 import SearchTypeFilter from "./search-type-filter";
 
 export default async function SearchResults({
@@ -14,7 +16,14 @@ export default async function SearchResults({
   let results: TMDBResponseElement[];
   const trimmedQuery = query.trim();
   if (trimmedQuery === "") {
-    return <SearchMessage message="Wpisz tytuł, żeby wyszukać" />;
+    return (
+      <PageMessage
+        title="Czego szukasz?"
+        text="Wpisz tytuł filmu albo serialu w polu wyszukiwania u góry strony"
+      >
+        <PopularRow />
+      </PageMessage>
+    );
   }
   try {
     results = await fetchSearchResults({
@@ -23,7 +32,24 @@ export default async function SearchResults({
   } catch (error) {
     console.error(`Błąd wyszukiwania`, { search: trimmedQuery }, error);
     return (
-      <SearchMessage message="Wystąpił nieoczekiwany błąd podczas pobierania danych" />
+      <PageMessage
+        title={`Nie udało się wyszukać „${trimmedQuery}”`}
+        text="Nie mogliśmy pobrać wyników. Spróbuj ponownie za chwilę"
+      >
+        <div className="flex flex-row flex-wrap gap-2 mt-5">
+          <LinkButton
+            href={{
+              pathname: "/search",
+              query: type
+                ? { search: trimmedQuery, type: type }
+                : { search: trimmedQuery },
+            }}
+            variant="secondary"
+          >
+            Spróbuj ponownie
+          </LinkButton>
+        </div>
+      </PageMessage>
     );
   }
 
@@ -34,7 +60,14 @@ export default async function SearchResults({
     : results;
 
   if (visible.length === 0) {
-    return <SearchMessage message={`Brak wyników dla "${trimmedQuery}"`} />;
+    return (
+      <PageMessage
+        title={`Brak wyników dla „${trimmedQuery}”`}
+        text="Nie znaleźliśmy filmu ani serialu o takim tytule. Sprawdź pisownię albo wpisz krótszy fragment tytułu"
+      >
+        <PopularRow />
+      </PageMessage>
+    );
   }
   return (
     <div className="w-full max-w-3xl lg:max-w-4xl mx-auto px-5 sm:px-8 pt-8 pb-12">

@@ -1,29 +1,28 @@
 "use client";
 
 import "./globals.css";
-import { MdError } from "react-icons/md";
+import PageMessage from "@/app/components/ui/page-message";
+import Button from "@/app/components/ui/button";
 
 export default function GlobalError({ retry }: { retry: () => void }) {
   return (
-    <html>
-      <body className="bg-page text-main flex min-h-dvh flex-col items-center justify-center gap-4">
-        <div className="flex flex-col items-center justify-center">
-          <div className="flex flex-row items-center gap-2 font-bold text-4xl">
-            <p>ERROR</p>
-            <MdError />
-          </div>
-          <p className="font-medium text-4xl">Nastąpił nieoczekiwany błąd</p>
-          <p className="text-muted mt-2">
-            Aplikacja chwilowo nie działa. Spróbuj ponownie za chwilę.
-          </p>
+    <html lang="pl">
+      <body className="flex min-h-dvh flex-col justify-center bg-page font-sans text-main">
+        <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
+          <p className="text-2xl font-bold">Watchly</p>
         </div>
-        <button
-          type="button"
-          onClick={() => retry()}
-          className="py-2 px-4 text-sm font-bold rounded bg-accent-fill hover:bg-accent-fill-hover text-white transition-colors duration-200 ease-in-out cursor-pointer"
+        <PageMessage
+          kicker="Coś poszło nie tak"
+          warning
+          title="Aplikacja chwilowo nie działa"
+          text="Spróbuj ponownie za chwilę"
         >
-          Spróbuj ponownie
-        </button>
+          <div className="flex flex-row flex-wrap gap-2 mt-5">
+            <Button type="button" onClick={() => retry()}>
+              Spróbuj ponownie
+            </Button>
+          </div>
+        </PageMessage>
       </body>
     </html>
   );

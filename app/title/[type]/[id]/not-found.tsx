@@ -1,19 +1,19 @@
-import { MdFolderOff } from "react-icons/md";
+import PageMessage from "@/app/components/ui/page-message";
 import LinkButton from "@/app/components/ui/linkbutton";
 
 export default function NotFound() {
   return (
-    <div className="w-full  mx-auto flex gap-4 flex-1 flex-col items-center justify-center -mt-30">
-      <div className="flex flex-col items-center justify-center">
-        <div className="flex flex-row align-center items-center gap-2 font-bold text-4xl">
-          <p className="">404</p>
-          <MdFolderOff />
-        </div>
-        <p className="font-medium text-4xl">Nie znaleziono tytułu</p>
+    <PageMessage
+      kicker="Błąd 404"
+      title="Nie znaleziono tytułu"
+      text="Tego filmu albo serialu nie ma w bazie TMDB albo adres jest niepoprawny"
+    >
+      <div className="flex flex-row flex-wrap gap-2 mt-5">
+        <LinkButton href="/">Strona główna</LinkButton>
+        <LinkButton href="/list" variant="secondary">
+          Moja lista
+        </LinkButton>
       </div>
-      <LinkButton href="/">
-        Wróć do wyszukiwania
-      </LinkButton>
-    </div>
+    </PageMessage>
   );
 }
