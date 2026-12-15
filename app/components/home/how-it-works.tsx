@@ -6,7 +6,7 @@ import PosterWall from "./poster-wall";
 const steps = [
   {
     title: "Zbieraj tytuły w jednym miejscu",
-    text: "Usłyszałeś o ciekawym serialu? Dodaj go do swojej listy w Watchly jednym kliknięciem, żeby nigdy nie umknął Ci przed kolejnym seansem.",
+    text: "Usłyszałeś/aś o ciekawym serialu? Dodaj go do swojej listy w Watchly jednym kliknięciem, żeby nigdy nie umknął Ci przed kolejnym seansem.",
   },
   {
     title: "Daj znać, co Ci się podoba",
