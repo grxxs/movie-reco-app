@@ -29,6 +29,7 @@ export default function SearchTypeFilter({
               ? { search: query, type: tab.value }
               : { search: query },
           }}
+          aria-current={tab.value === type ? "true" : undefined}
           variant={tab.value === type ? "primary" : "secondary"}
           size="sm"
         >

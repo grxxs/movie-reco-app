@@ -74,6 +74,7 @@ export function RecommendationsPanel() {
             </Button>
           </form>
           <p
+            role="status"
             className={`text-sm empty:hidden lg:empty:block lg:min-h-10 ${message?.className ?? ""}`}
           >
             {message?.text}

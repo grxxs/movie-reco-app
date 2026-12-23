@@ -68,6 +68,7 @@ export default function UserMenu({
       <button
         type="button"
         onClick={() => setOpen(!open)}
+        aria-label={`Menu użytkownika ${username}`}
         aria-expanded={open}
         className="flex flex-row items-center gap-2 py-1.5 px-2.5 rounded font-bold cursor-pointer transition-colors duration-200 hover:bg-secondary/60"
       >
@@ -89,6 +90,7 @@ export default function UserMenu({
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
+                aria-current={isCurrent(link.href) ? "page" : undefined}
                 className={`${item} ${isCurrent(link.href) ? "bg-secondary text-accent" : "hover:bg-secondary-hover"}`}
               >
                 <Icon className="text-base" />

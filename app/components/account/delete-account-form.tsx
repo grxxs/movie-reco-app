@@ -28,10 +28,16 @@ export default function DeleteAccountForm() {
           Wpisz hasło, aby potwierdzić usunięcie konta
         </p>
         {state?.errors?.password && (
-          <p className="text-sm text-danger">{state.errors.password}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.password}
+          </p>
         )}
       </div>
-      {state?.message && <p className="text-sm text-danger">{state.message}</p>}
+      {state?.message && (
+        <p role="alert" className="text-sm text-danger">
+          {state.message}
+        </p>
+      )}
       <Button
         type="submit"
         variant="danger"

@@ -34,6 +34,7 @@ export default function ListItemActions({
               name="status"
               value={option.value}
               disabled={pending || locked || active}
+              aria-pressed={active}
               className={`flex flex-row items-center justify-between h-9 px-2.5 rounded text-sm font-semibold text-left transition-colors duration-200 ${locked ? "opacity-40 cursor-not-allowed" : active ? "text-accent cursor-default" : "hover:bg-secondary-hover cursor-pointer disabled:cursor-wait"}`}
             >
               {option.label}
@@ -43,7 +44,7 @@ export default function ListItemActions({
         })}
         <input type="hidden" name="id" value={id} />
       </form>
-      <p className="px-2.5 py-1 text-xs text-muted empty:hidden">
+      <p role="alert" className="px-2.5 py-1 text-xs text-muted empty:hidden">
         {state.message}
       </p>
       <div className="h-px mx-1 my-1.5 bg-line/30" />

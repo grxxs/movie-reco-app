@@ -27,11 +27,15 @@ export default function UserCategoryList({
         ← Twoja lista
       </Link>
       <h1 className="mt-1 mb-6 text-3xl sm:text-4xl font-bold">{title}</h1>
-      <nav className="flex flex-row gap-6 mb-8 pb-3 overflow-x-auto whitespace-nowrap border-b border-line/30 text-sm font-semibold">
+      <nav
+        aria-label="Kategorie listy"
+        className="flex flex-row gap-6 mb-8 pb-3 overflow-x-auto whitespace-nowrap border-b border-line/30 text-sm font-semibold"
+      >
         {tabs.map((tab) => (
           <Link
             key={tab}
             href={`/list/${tab}`}
+            aria-current={tab === category ? "page" : undefined}
             className={
               tab === category
                 ? "text-accent underline decoration-2 underline-offset-8"

@@ -14,6 +14,7 @@ export function TypeFilter({ type }: { type?: MediaTypeEnum }) {
         <LinkButton
           key={filter.label}
           href={filter.href}
+          aria-current={filter.value === type ? "true" : undefined}
           variant={filter.value === type ? "primary" : "secondary"}
           size="sm"
         >

@@ -28,10 +28,16 @@ export default function UsernameForm({ username }: { username: string }) {
         />
         <p className="text-sm text-muted">Od 3 do 20 znaków</p>
         {state?.errors?.username && (
-          <p className="text-sm text-danger">{state.errors.username}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.username}
+          </p>
         )}
       </div>
-      {state?.message && <p className="text-sm text-muted">{state.message}</p>}
+      {state?.message && (
+        <p role="alert" className="text-sm text-muted">
+          {state.message}
+        </p>
+      )}
       <Button type="submit" className="self-start" disabled={pending}>
         {pending ? "Zapisywanie..." : "Zapisz nazwę"}
       </Button>

@@ -87,6 +87,7 @@ export default function Rating({
               onMouseEnter={() => handleHover(n)}
               onClick={() => handleClick(n)}
               aria-label={`Oceń na ${n}`}
+              aria-pressed={n === selected}
             >
               <GoStarFill className={styles.star} />
             </button>
@@ -110,7 +111,9 @@ export default function Rating({
         )}
       </div>
       <p className={styles.label}>{ratingLabels[hovered || selected]}</p>
-      <p className={styles.message}>{state.message}</p>
+      <p role="alert" className={styles.message}>
+        {state.message}
+      </p>
     </div>
   );
 }

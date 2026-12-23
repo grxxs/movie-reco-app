@@ -25,7 +25,9 @@ export default function PasswordForm() {
           autoComplete="current-password"
         />
         {state?.errors?.currentPassword && (
-          <p className="text-sm text-danger">{state.errors.currentPassword}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.currentPassword}
+          </p>
         )}
       </div>
       <div className="flex flex-col gap-1">
@@ -44,13 +46,15 @@ export default function PasswordForm() {
           Minimum 8 znaków, w tym litera, cyfra i znak specjalny
         </p>
         {state?.errors?.newPassword && (
-          <ul className="list-disc pl-5">
-            {state.errors.newPassword.map((error) => (
-              <li className="text-sm text-danger" key={error}>
-                {error}
-              </li>
-            ))}
-          </ul>
+          <div role="alert">
+            <ul className="list-disc pl-5">
+              {state.errors.newPassword.map((error) => (
+                <li className="text-sm text-danger" key={error}>
+                  {error}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
       <div className="flex flex-col gap-1">
@@ -66,10 +70,16 @@ export default function PasswordForm() {
           autoComplete="new-password"
         />
         {state?.errors?.confirmPassword && (
-          <p className="text-sm text-danger">{state.errors.confirmPassword}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.confirmPassword}
+          </p>
         )}
       </div>
-      {state?.message && <p className="text-sm text-muted">{state.message}</p>}
+      {state?.message && (
+        <p role="alert" className="text-sm text-muted">
+          {state.message}
+        </p>
+      )}
       <Button type="submit" className="self-start" disabled={pending}>
         {pending ? "Zapisywanie..." : "Zapisz hasło"}
       </Button>

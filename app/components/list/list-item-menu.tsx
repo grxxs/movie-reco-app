@@ -48,6 +48,7 @@ export default function ListItemMenu({
         type="button"
         onClick={() => setOpen(!open)}
         aria-label="Zarządzaj tytułem"
+        aria-expanded={open}
         className="flex items-center justify-center size-8 rounded bg-dark/85 hover:bg-secondary transition-colors duration-200 cursor-pointer"
       >
         <GoKebabHorizontal className="text-lg" />

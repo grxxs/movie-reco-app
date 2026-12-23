@@ -37,6 +37,7 @@ export default function StatusButtons({
               name="status"
               value={option.value}
               disabled={pending || locked}
+              aria-pressed={option.value === status}
               className={`${statusButton} ${locked ? "opacity-40 cursor-not-allowed" : "cursor-pointer disabled:cursor-wait"} ${option.value === status ? "bg-accent-fill text-white" : locked ? "" : "hover:text-accent"}`}
             >
               {option.label}
@@ -52,7 +53,9 @@ export default function StatusButtons({
           <input type="hidden" name="type" value={type} />
         </>
       )}
-      <p className="text-sm text-muted empty:hidden">{state.message}</p>
+      <p role="alert" className="text-sm text-muted empty:hidden">
+        {state.message}
+      </p>
     </form>
   );
 }

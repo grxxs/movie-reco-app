@@ -33,7 +33,9 @@ export default function RegisterForm() {
           autoComplete="email"
         />
         {state?.errors?.email && (
-          <p className="text-sm text-danger">{state.errors.email}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.email}
+          </p>
         )}
       </div>
 
@@ -49,7 +51,9 @@ export default function RegisterForm() {
           autoComplete="username"
         />
         {state?.errors?.username && (
-          <p className="text-sm text-danger">{state.errors.username}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.username}
+          </p>
         )}
       </div>
 
@@ -63,13 +67,15 @@ export default function RegisterForm() {
           autoComplete="new-password"
         />
         {state?.errors?.password && (
-          <ul className="list-disc pl-5">
-            {state.errors.password.map((error) => (
-              <li className="text-sm text-danger" key={error}>
-                {error}
-              </li>
-            ))}
-          </ul>
+          <div role="alert">
+            <ul className="list-disc pl-5">
+              {state.errors.password.map((error) => (
+                <li className="text-sm text-danger" key={error}>
+                  {error}
+                </li>
+              ))}
+            </ul>
+          </div>
         )}
       </div>
 
@@ -83,11 +89,17 @@ export default function RegisterForm() {
           autoComplete="new-password"
         />
         {state?.errors?.confirmPassword && (
-          <p className="text-sm text-danger">{state.errors.confirmPassword}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.confirmPassword}
+          </p>
         )}
       </div>
 
-      {state?.message && <p className="text-sm text-danger">{state.message}</p>}
+      {state?.message && (
+        <p role="alert" className="text-sm text-danger">
+          {state.message}
+        </p>
+      )}
 
       <Button type="submit" className="w-full" disabled={pending}>
         {pending ? "Rejestracja..." : "Zarejestruj"}

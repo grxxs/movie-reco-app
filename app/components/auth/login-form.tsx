@@ -31,7 +31,9 @@ export default function LoginForm({ next }: { next: string }) {
           autoComplete="email"
         />
         {state?.errors?.email && (
-          <p className="text-sm text-danger">{state.errors.email}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.email}
+          </p>
         )}
       </div>
       <div className="flex flex-col gap-1.5">
@@ -45,10 +47,16 @@ export default function LoginForm({ next }: { next: string }) {
           autoComplete="current-password"
         />
         {state?.errors?.password && (
-          <p className="text-sm text-danger">{state.errors.password}</p>
+          <p role="alert" className="text-sm text-danger">
+            {state.errors.password}
+          </p>
         )}
       </div>
-      {state?.message && <p className="text-sm text-danger">{state.message}</p>}
+      {state?.message && (
+        <p role="alert" className="text-sm text-danger">
+          {state.message}
+        </p>
+      )}
       <Button type="submit" className="w-full" disabled={pending}>
         {pending ? "Logowanie..." : "Zaloguj"}
       </Button>
