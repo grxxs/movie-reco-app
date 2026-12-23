@@ -1,9 +1,14 @@
+import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "../lib/database/get-current-user";
 import UsernameForm from "../components/account/username-form";
 import PasswordForm from "../components/account/password-form";
 import DeleteAccountForm from "../components/account/delete-account-form";
 import AccountSection from "../components/account/account-section";
+
+export const metadata: Metadata = {
+  title: "Ustawienia konta",
+};
 
 export default async function Account() {
   const user = await getCurrentUser();

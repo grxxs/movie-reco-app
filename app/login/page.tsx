@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import AuthLayout from "../components/auth/auth-layout";
 import LoginForm from "../components/auth/login-form";
 import { fetchTrending } from "../lib/tmdb";
+
+export const metadata: Metadata = {
+  title: "Logowanie",
+};
 
 export default async function Login(props: {
   searchParams?: Promise<{ next?: string }>;

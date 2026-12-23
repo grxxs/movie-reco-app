@@ -21,8 +21,11 @@ export default function RegisterForm() {
         </p>
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="email" className="text-sm text-muted">
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="email"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
           Email
         </label>
         <Input
@@ -39,8 +42,11 @@ export default function RegisterForm() {
         )}
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="username" className="text-sm text-muted">
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="username"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
           Nazwa użytkownika
         </label>
         <Input
@@ -57,8 +63,11 @@ export default function RegisterForm() {
         )}
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="password" className="text-sm text-muted">
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="password"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
           Hasło
         </label>
         <PasswordInput
@@ -79,8 +88,11 @@ export default function RegisterForm() {
         )}
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label htmlFor="confirmPassword" className="text-sm text-muted">
+      <div className="flex flex-col gap-1">
+        <label
+          htmlFor="confirmPassword"
+          className="text-xs font-semibold uppercase tracking-wide text-muted"
+        >
           Powtórz hasło
         </label>
         <PasswordInput

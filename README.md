@@ -145,6 +145,7 @@ Zmiana działa od następnego żądania. Zwykły użytkownik dostaje na `/admin`
 | `NEXT_PUBLIC_SUPABASE_URL` | Adres projektu Supabase (Project URL). Zmienna publiczna, trafia do przeglądarki. |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Klucz publishable Supabase. Zmienna publiczna, trafia do przeglądarki. |
 | `SUPABASE_SECRET_KEY` | Klucz secret Supabase, potrzebny do usuwania kont. Daje pełny dostęp do projektu, tylko po stronie serwera. |
+| `CRON_SECRET` | Hasło do codziennego odświeżania danych TMDB, dowolny długi losowy tekst. Jedyna zmienna opcjonalna: bez niej aplikacja działa, ale dane się nie odświeżają. |
 | `RECO_SERVICE_URL` | Adres serwisu rekomendacji bez `/` na końcu, lokalnie `http://127.0.0.1:8000`. Tylko po stronie serwera. |
 | `RECO_API_KEY` | Klucz do serwisu rekomendacji, ta sama wartość co `API_KEY` w `reco-service/.env`. Tylko po stronie serwera. |
 
@@ -172,6 +173,7 @@ Plików `.env*` (poza `.env.example`) nie dodajemy do repozytorium.
 - Odpowiedź 404 z TMDB oznacza stronę "nie znaleziono", a pozostałe błędy (sieć, limit czasu, 5xx) trafiają do strony błędu.
 - **Popularne tytuły** pochodzą z `GET /trending/{movie|tv}/week`. Błąd TMDB daje pustą listę, więc strona główna działa bez nich.
 - Szczegóły tytułu i popularne tytuły są przechowywane w pamięci podręcznej serwera Next.js przez 24 godziny (`revalidate`), co ogranicza liczbę zapytań do TMDB i mieści się w limicie przechowywania danych z warunków użycia API.
+- **Odświeżanie danych:** codziennie Vercel Cron (`vercel.json`) wywołuje `GET /api/cron/refresh`, które pobiera z TMDB na nowo do 20 najstarszych tytułów z bazy, starszych niż 30 dni. Adres wymaga nagłówka `Authorization: Bearer <CRON_SECRET>`.
 - Plakaty i tła ładowane są z `image.tmdb.org` (host dopuszczony w `next.config.ts` w `images.remotePatterns`), w rozmiarach dobranych do wielkości wyświetlania. Gdy tytuł nie ma plakatu, wyświetlany jest obraz zastępczy.
 
 ## Biblioteka użytkownika
@@ -229,6 +231,7 @@ app/
                 funkcje bazodanowe (database/), formatowanie (format/), typy i schematy
                 walidacji (definitions.ts), zmienne środowiskowe (env.ts)
   account/      ustawienia konta
+  api/cron/refresh/   codzienne odświeżanie danych TMDB
   admin/        panel administratora
   list/         biblioteka: podgląd (page.tsx) i pełne widoki ([category]/)
   login/        strona logowania
@@ -256,6 +259,7 @@ public/         pliki statyczne (m.in. obraz zastępczy plakatu)
 next.config.ts  konfiguracja Next.js (dozwolone hosty obrazów, logowanie zapytań)
 prisma7.config.ts   konfiguracja Prisma CLI
 proxy.ts        odświeżanie sesji Supabase
+vercel.json     harmonogram zadań (Vercel Cron)
 ```
 
 ## Atrybucja i warunki użycia TMDB

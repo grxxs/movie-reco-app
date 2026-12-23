@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { getCurrentUser } from "../lib/database/get-current-user";
 import { getUserList } from "../lib/database/get-user-list";
 import { redirect } from "next/navigation";
@@ -7,6 +8,10 @@ import { AscendingNumber } from "../components/list/ascending-number";
 import { listStatusString } from "../lib/definitions";
 import { splitUserList } from "../lib/format/format-helper";
 import { RecommendationsPanel } from "../components/list/recommendations-panel";
+
+export const metadata: Metadata = {
+  title: "Moja lista",
+};
 
 export default async function List() {
   const user = await getCurrentUser();

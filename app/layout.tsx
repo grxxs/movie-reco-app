@@ -5,7 +5,7 @@ import Header from "./components/layout/header";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Watchly",
+  title: { default: "Watchly", template: "%s | Watchly" },
 };
 
 const tiktok = TikTok_Sans({

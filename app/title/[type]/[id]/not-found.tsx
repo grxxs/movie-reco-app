@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import PageMessage from "@/app/components/ui/page-message";
 import LinkButton from "@/app/components/ui/linkbutton";
+
+export const metadata: Metadata = {
+  title: "Nie znaleziono tytułu",
+};
 
 export default function NotFound() {
   return (

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { Role } from "@/generated/prisma/enums";
 import { getCurrentUser } from "../lib/database/get-current-user";
@@ -14,6 +15,10 @@ import { AdminOverview } from "../components/admin/admin-overview";
 import { TypeFilter } from "../components/admin/type-filter";
 import { TitleStats } from "../components/admin/title-stats";
 import { GenreStats } from "../components/admin/genre-stats";
+
+export const metadata: Metadata = {
+  title: "Panel admina",
+};
 
 export default async function Admin({
   searchParams,

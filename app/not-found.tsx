@@ -1,5 +1,10 @@
+import type { Metadata } from "next";
 import PageMessage from "./components/ui/page-message";
 import LinkButton from "./components/ui/linkbutton";
+
+export const metadata: Metadata = {
+  title: "Nie ma takiej strony",
+};
 
 export default function NotFound() {
   return (

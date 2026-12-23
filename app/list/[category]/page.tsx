@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import {
   ListURLParamsSchema,
   ListPageSchema,
@@ -9,6 +10,18 @@ import { getCurrentUser } from "@/app/lib/database/get-current-user";
 import { getUserList } from "@/app/lib/database/get-user-list";
 import { splitUserList } from "@/app/lib/format/format-helper";
 import UserCategoryList from "@/app/components/list/user-category-list";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ category: string }>;
+}): Promise<Metadata> {
+  const validatedFields = ListURLParamsSchema.safeParse(await params);
+  if (!validatedFields.success) {
+    return {};
+  }
+  return { title: listStatusString[validatedFields.data.category] };
+}
 
 export default async function ListCategory({
   params,

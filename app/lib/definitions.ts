@@ -408,6 +408,14 @@ export const SearchTypeSchema = z.enum(["movie", "tv"]);
 export const ADMIN_LIST_SIZE = 10;
 export const ADMIN_MIN_RATINGS = 3;
 export const STALE_DATA_MONTHS = 5;
+export const REFRESH_AFTER_DAYS = 30;
+export const REFRESH_BATCH_SIZE = 20;
+
+export type RefreshResult = {
+  refreshed: number;
+  notFound: number;
+  failed: number;
+};
 
 export type AdminCounts = {
   users: number;
