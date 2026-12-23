@@ -1,8 +1,8 @@
-# movie-reco-app
+# Watchly
 
 Aplikacja webowa do tworzenia osobistej biblioteki obejrzanych filmów i seriali oraz do rekomendacji kolejnych tytułów algorytmem content-based filtering. Projekt realizowany w ramach pracy inżynierskiej (Politechnika Lubelska).
 
-> Status: implementacja w toku. Gotowa jest biblioteka użytkownika, a rekomendacje działają lokalnie (serwis rekomendacji nie jest jeszcze wdrożony). Roboczą nazwą projektu jest `movie-reco-app`.
+> Status: aplikacja działa na produkcji (Next.js na Vercelu, serwis rekomendacji na Railway, baza w Supabase). Nazwa repozytorium, `movie-reco-app`, to robocza nazwa projektu.
 
 ## Cel projektu
 
@@ -12,32 +12,16 @@ Większość serwisów z filmami i serialami nie oferuje przejrzystych, spersona
 - pozwala oceniać tytuły i oznaczać status oglądania (w planach / w trakcie / obejrzane),
 - poleca tytuły na podstawie cech wysoko ocenionych przez użytkownika produkcji.
 
-## Stan realizacji
+## Funkcje
 
-Zrobione:
-
-- wyszukiwanie filmów i seriali po tytule (dane z TMDB, 10 najpopularniejszych wyników z plakatem, typem i rokiem; obsługa pustej frazy, braku wyników i błędu TMDB),
-- strona szczegółów tytułu (`/title/{movie|tv}/{id}`): tło, plakat, tytuł, typ, rok, gatunki i opis, z obsługą braku plakatu, tła i opisu,
-- obsługa błędów: strona "nie znaleziono" dla nieistniejących tytułów i niepoprawnych adresów oraz wspólna strona błędu dla awarii serwisu zewnętrznego,
-- stopka z wymaganą atrybucją TMDB,
-- walidacja zmiennych środowiskowych przy starcie,
-- baza danych (PostgreSQL na Supabase, ORM Prisma): schemat, migracje, włączone RLS,
-- konta użytkowników i autoryzacja (Supabase Auth, e-mail i hasło): rejestracja, logowanie, wylogowanie, odświeżanie sesji,
-- nagłówek zależny od stanu logowania,
-- dodawanie tytułów do listy wraz z zapisem produkcji, gatunków i słów kluczowych w bazie,
-- oceny w skali 1-5 (ocenienie tytułu oznacza go jako obejrzany i w razie potrzeby dodaje do listy),
-- biblioteka użytkownika: podgląd z sekcjami i licznikami (`/list`) oraz pełne widoki (`/list/{recent|planned|watching|watched|rated}`) ze zmianą oceny i statusu oraz usuwaniem tytułów,
-- wdrożenie na Vercelu,
-- serwis rekomendacji w Pythonie (FastAPI, katalog `reco-service/`) z algorytmem content-based w pierwszej wersji, chroniony kluczem API,
-- panel rekomendacji na `/list`: generowanie po kliknięciu, 5 tytułów z oznaczeniem miejsc 1-3, komunikaty przy braku ocen i niedostępności serwisu.
-
-Planowane:
-
-- rozwój algorytmu rekomendacji i testy serwisu,
-- zmiana i usuwanie konta,
-- panel administratora,
-- responsywny interfejs,
-- wdrożenie serwisu rekomendacji (Railway) i konfiguracja produkcyjna.
+- **Strona główna:** popularne filmy i seriale z TMDB, a po zalogowaniu propozycja z listy "Do obejrzenia".
+- **Wyszukiwanie** filmów i seriali po tytule, z filtrem typu (10 najpopularniejszych wyników).
+- **Strona tytułu** (`/title/{movie|tv}/{id}`): opis, gatunki, obsada, szczegóły produkcji i serwisy, w których tytuł jest dostępny w Polsce (dane JustWatch). Z tego miejsca można ocenić tytuł, ustawić status i usunąć go z listy.
+- **Konto:** rejestracja, logowanie, zmiana nazwy i hasła, usunięcie konta (`/account`).
+- **Biblioteka:** podgląd z licznikami (`/list`) i pełne widoki (`/list/{recent|planned|watching|watched|rated}`) ze zmianą oceny i statusu oraz usuwaniem tytułów, po 12 na stronę.
+- **Rekomendacje:** do 5 tytułów na podstawie ocen użytkownika, generowanych po kliknięciu na `/list`.
+- **Panel administratora** (`/admin`): liczniki, stan serwisu rekomendacji i jego połączenia z bazą, najpopularniejsze i najwyżej oceniane tytuły, najpopularniejsze gatunki.
+- **Responsywny interfejs** na telefon i komputer oraz własne strony błędów i "nie znaleziono".
 
 ## Stos technologiczny
 
@@ -48,7 +32,9 @@ Planowane:
 - Prisma ORM 7
 - TMDB API jako źródło danych o filmach i serialach
 - react-icons (ikony)
-- serwis rekomendacji: Python 3.10+, FastAPI, psycopg 3 (z pulą połączeń), Pydantic
+- serwis rekomendacji: Python, FastAPI, psycopg 3 (z pulą połączeń), Pydantic, scikit-learn, numpy
+- pytest (testy serwisu rekomendacji)
+- hosting: Vercel (aplikacja), Railway (serwis rekomendacji)
 
 ## Uruchomienie lokalne
 
@@ -63,7 +49,7 @@ Do pełnego działania potrzebne są dwa procesy: aplikacja Next.js (port 3000) 
    npm install
 ```
 
-Po instalacji automatycznie uruchamia się `prisma generate` (skrypt `postinstall`), który wymaga ustawionych zmiennych `DATABASE_URL` i `DIRECT_URL`.
+Po instalacji automatycznie uruchamia się `prisma generate` (skrypt `postinstall`), który wymaga ustawionej zmiennej `DIRECT_URL`.
 
 3. Zastosuj migracje bazy danych:
 
@@ -87,7 +73,7 @@ W trybie deweloperskim terminal wypisuje każde zapytanie `fetch` wykonane po st
 
 ### Serwis rekomendacji (`reco-service/`)
 
-Wymagany Python 3.10 lub nowszy. Wszystkie polecenia wykonuje się w katalogu `reco-service`.
+Wymagany Python od 3.10 do 3.13 (produkcja działa na 3.13). Dla 3.14 przypięta wersja numpy nie ma gotowej paczki i instalacja może się nie udać. Wszystkie polecenia wykonuje się w katalogu `reco-service`.
 
 1. Utwórz środowisko wirtualne (jednorazowo):
 
@@ -98,7 +84,7 @@ Wymagany Python 3.10 lub nowszy. Wszystkie polecenia wykonuje się w katalogu `r
 2. Aktywuj je (w każdym nowym terminalu):
 
    - Windows (PowerShell): `.\.venv\Scripts\Activate.ps1`
-   - Linux / macOS: `source .venv/bin/activate`
+   - Linux / macOS: `source .venv/bin/activate` (w powłoce fish `source .venv/bin/activate.fish`)
 
    Jeśli PowerShell blokuje skrypt, jednorazowo: `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`.
 
@@ -122,23 +108,45 @@ Sprawdzenie, czy serwis działa: http://127.0.0.1:8000/health (proces) i http://
 
 Na serwerze (np. Railway) serwis uruchamia się poleceniem `uvicorn app.main:app --host 0.0.0.0 --port $PORT` z katalogiem głównym `reco-service`.
 
+### Testy serwisu rekomendacji
+
+W katalogu `reco-service`, z aktywnym środowiskiem wirtualnym:
+
+```bash
+pip install -r requirements-dev.txt
+pytest -v
+```
+
+30 testów sprawdza algorytm (`tests/test_recommender.py`, w tym przykład kontrolny policzony ręcznie) i endpointy (`tests/test_api.py`). Testy nie łączą się z bazą i nie potrzebują pliku `.env`.
+
+### Konto administratora
+
+Rolę nadaje się w bazie, na koncie założonym zwykłą rejestracją (po pierwszym zalogowaniu, bo wtedy powstaje wiersz w tabeli `users`):
+
+```sql
+UPDATE users SET role = 'ADMIN' WHERE username = 'nazwa';
+```
+
+Zmiana działa od następnego żądania. Zwykły użytkownik dostaje na `/admin` stronę "nie znaleziono".
+
 ## Konfiguracja Supabase
 
-1. **Authentication → Sign In / Providers:** logowanie e-mailem i hasłem musi być włączone. Na czas developmentu wyłączone jest "Confirm email": rejestracja od razu tworzy sesję i nie wymaga konfiguracji SMTP. Po włączeniu potwierdzania e-maila rejestracja nie loguje już automatycznie i trzeba dodać obsługę linku potwierdzającego.
-2. **Authentication → URL Configuration:** Site URL ustawiony na `http://localhost:3000`. Adres produkcyjny dodaje się przy wdrożeniu.
-3. **Project Settings → API keys:** Project URL i klucz publishable trafiają do zmiennych środowiskowych poniżej. Klucz secret nie jest używany i nie może trafić do zmiennych z prefiksem `NEXT_PUBLIC_`.
+1. **Authentication → Sign In / Providers:** logowanie e-mailem i hasłem musi być włączone. "Confirm email" musi być wyłączone: rejestracja od razu tworzy sesję i nie wymaga konfiguracji SMTP. Aplikacja nie obsługuje linków potwierdzających.
+2. **Authentication → URL Configuration:** Site URL to adres produkcyjny aplikacji (przy pracy tylko lokalnej `http://localhost:3000`).
+3. **Project Settings → API keys:** Project URL, klucz publishable i klucz secret trafiają do zmiennych środowiskowych poniżej. Klucz secret omija RLS, służy tylko do usuwania kont po stronie serwera i nie może trafić do zmiennych z prefiksem `NEXT_PUBLIC_`.
 
 ## Zmienne środowiskowe
 
-| Zmienna                                | Opis                                                                                                         |
-| -------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `TMDB_BEARER`                          | Token dostępu do API TMDB (API Read Access Token). Używany wyłącznie po stronie serwera.                     |
-| `DATABASE_URL`                         | Connection string do bazy PostgreSQL (Supabase), używany przez aplikację. Tylko po stronie serwera.          |
-| `DIRECT_URL`                           | Connection string do sesyjnego poolera (port 5432), używany wyłącznie przez Prisma CLI (migracje, generate). |
-| `NEXT_PUBLIC_SUPABASE_URL`             | Adres projektu Supabase (Project URL). Zmienna publiczna, trafia do przeglądarki.                            |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Klucz publishable Supabase. Zmienna publiczna, trafia do przeglądarki.                                       |
-| `RECO_SERVICE_URL`                     | Adres serwisu rekomendacji, lokalnie `http://127.0.0.1:8000`. Tylko po stronie serwera.                      |
-| `RECO_API_KEY`                         | Klucz do serwisu rekomendacji, ta sama wartość co `API_KEY` w `reco-service/.env`. Tylko po stronie serwera. |
+| Zmienna | Opis |
+| --- | --- |
+| `TMDB_BEARER` | Token dostępu do API TMDB (API Read Access Token). Tylko po stronie serwera. |
+| `DATABASE_URL` | Connection string do bazy PostgreSQL (Supabase), używany przez aplikację. Tylko po stronie serwera. |
+| `DIRECT_URL` | Connection string do sesyjnego poolera (port 5432), używany wyłącznie przez Prisma CLI (migracje, generate). |
+| `NEXT_PUBLIC_SUPABASE_URL` | Adres projektu Supabase (Project URL). Zmienna publiczna, trafia do przeglądarki. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Klucz publishable Supabase. Zmienna publiczna, trafia do przeglądarki. |
+| `SUPABASE_SECRET_KEY` | Klucz secret Supabase, potrzebny do usuwania kont. Daje pełny dostęp do projektu, tylko po stronie serwera. |
+| `RECO_SERVICE_URL` | Adres serwisu rekomendacji bez `/` na końcu, lokalnie `http://127.0.0.1:8000`. Tylko po stronie serwera. |
+| `RECO_API_KEY` | Klucz do serwisu rekomendacji, ta sama wartość co `API_KEY` w `reco-service/.env`. Tylko po stronie serwera. |
 
 Serwis rekomendacji ma własny plik `reco-service/.env`:
 
@@ -157,39 +165,47 @@ Plików `.env*` (poza `.env.example`) nie dodajemy do repozytorium.
 
 ## Dane z TMDB
 
-- Wszystkie zapytania do API TMDB wykonuje serwer (token nie trafia do przeglądarki), z językiem `pl-PL` i limitem czasu 5 s.
+- Wszystkie zapytania do API TMDB wykonuje serwer (token nie trafia do przeglądarki), z językiem `pl-PL` i limitem czasu (5 s, a dla popularnych tytułów 3 s).
 - **Wyszukiwanie** odpytuje API na żywo (`search/multi`), bez zapamiętywania wyników. Pusta fraza nie wysyła zapytania.
-- **Szczegóły tytułu** pochodzą z `GET /movie/{id}` lub `GET /tv/{id}` razem ze słowami kluczowymi (`append_to_response=keywords`). Odpowiedź jest mapowana na wspólny typ (`TitleDetails`), więc reszta aplikacji nie zależy od różnic między filmem a serialem (`title`/`name`, `release_date`/`first_air_date`).
+- **Szczegóły tytułu** pochodzą z `GET /movie/{id}` lub `GET /tv/{id}` razem ze słowami kluczowymi, obsadą, kategorią wiekową i dostępnością w serwisach (`append_to_response`, jedno zapytanie na tytuł). Odpowiedź jest mapowana na wspólny typ (`TitleDetails`), więc reszta aplikacji nie zależy od różnic między filmem a serialem (`title`/`name`, `release_date`/`first_air_date`).
 - Parametry adresu strony szczegółów są walidowane (Zod): typ to `movie` albo `tv`, identyfikator to dodatnia liczba całkowita. Niepoprawny adres nie wysyła zapytania do TMDB.
 - Odpowiedź 404 z TMDB oznacza stronę "nie znaleziono", a pozostałe błędy (sieć, limit czasu, 5xx) trafiają do strony błędu.
-- Szczegóły tytułu są przechowywane w pamięci podręcznej serwera Next.js przez 24 godziny (`revalidate`), co ogranicza liczbę zapytań do TMDB i mieści się w limicie przechowywania danych z warunków użycia API.
+- **Popularne tytuły** pochodzą z `GET /trending/{movie|tv}/week`. Błąd TMDB daje pustą listę, więc strona główna działa bez nich.
+- Szczegóły tytułu i popularne tytuły są przechowywane w pamięci podręcznej serwera Next.js przez 24 godziny (`revalidate`), co ogranicza liczbę zapytań do TMDB i mieści się w limicie przechowywania danych z warunków użycia API.
 - Plakaty i tła ładowane są z `image.tmdb.org` (host dopuszczony w `next.config.ts` w `images.remotePatterns`), w rozmiarach dobranych do wielkości wyświetlania. Gdy tytuł nie ma plakatu, wyświetlany jest obraz zastępczy.
 
 ## Biblioteka użytkownika
 
-- Tabela `productions` przechowuje tylko tytuły, z którymi ktoś coś zrobił (dodanie do listy, ocena). Wpis użytkownika (`list_items`) zawiera status i opcjonalną ocenę.
-- Statusy: `PLANNED`, `WATCHING`, `WATCHED`. Zwykłe dodanie ustawia `PLANNED`, a ocena zawsze ustawia `WATCHED`. Zmiana statusu nie usuwa oceny.
+- Tabela `productions` bazowo zawiera 100 najlepiej ocenianych filmów i 100 seriali z TMDB, a kolejne produkcje dochodzą wraz z działaniami użytkowników (dodanie do listy, ocena). Wpis użytkownika (`list_items`) zawiera status i opcjonalną ocenę.
+- Statusy: `PLANNED`, `WATCHING`, `WATCHED`. Tytuł dodaje się przyciskiem wybranego statusu, a ocena zawsze ustawia `WATCHED`. Zmiana statusu nie usuwa oceny, a usunięcie oceny nie zmienia statusu.
 - Lista użytkownika jest pobierana jednym zapytaniem i dzielona na widoki po stronie serwera. Niepoprawna kategoria w adresie daje stronę "nie znaleziono".
-- Status zapisuje się automatycznie 400 ms po wyborze, więc szybkie przełączanie daje jeden zapis.
+- Tytuł przed premierą (albo bez daty premiery) może mieć tylko status `PLANNED` i nie można go ocenić. Warunek sprawdza serwer, a nie tylko interfejs.
 - Usunięcie tytułu z listy kasuje wpis użytkownika razem z oceną, a rekord w `productions` zostaje.
 - Każda akcja zmieniająca listę sprawdza sesję, waliduje dane (Zod) i ma identyfikator zalogowanego użytkownika w warunku zapytania, więc nie można zmienić cudzego wpisu.
 
 ## Rekomendacje
 
-- Przepływ: kliknięcie "Generuj rekomendacje" na `/list` → akcja serwerowa ustala użytkownika z sesji → serwer Next.js wywołuje `GET /recommendations/{user_id}` w serwisie z nagłówkiem `X-API-Key` → serwis pobiera dane z bazy, liczy wynik i zwraca do 5 tytułów → Next.js waliduje odpowiedź (Zod) i pokazuje listę.
+- Przepływ: kliknięcie "Pokaż rekomendacje" na `/list` → akcja serwerowa ustala użytkownika z sesji → serwer Next.js wywołuje `GET /recommendations/{user_id}` w serwisie z nagłówkiem `X-API-Key` → serwis pobiera dane z bazy, liczy wynik i zwraca do 5 tytułów → Next.js waliduje odpowiedź (Zod) i pokazuje listę.
 - Przeglądarka nie zna adresu serwisu ani klucza, a akcja nie przyjmuje od klienta identyfikatora użytkownika.
 - Serwis (`reco-service/app/`): `auth.py` sprawdza klucz (`secrets.compare_digest`), `repositories/library.py` wykonuje zapytania SQL (oceny użytkownika, tytuły spoza jego listy, gatunki i słowa kluczowe), `services/recommender.py` zawiera algorytm jako czyste funkcje bez dostępu do bazy, `schemas.py` opisuje kształt odpowiedzi.
-- Algorytm (wersja 1): każda cecha (gatunek, słowo kluczowe) ocenionego tytułu dostaje tyle punktów, ile wynosi jego ocena, wynik kandydata to suma punktów jego cech, tytuły bez wspólnych cech odpadają, zwracanych jest 5 najlepszych. Algorytm jest deterministyczny i nie korzysta z uczenia maszynowego (wymóg warunków użycia TMDB).
-- Kandydatami są tytuły z tabeli `productions`, których użytkownik nie ma na liście.
-- Brak ocen nie jest błędem: serwis zwraca status `no_ratings`. Niedostępność serwisu (limit 10 s) daje komunikat w panelu, a reszta strony działa.
+- Algorytm:
+  1. Każdy tytuł to wektor cech (gatunki i słowa kluczowe), zapisany jako zera i jedynki.
+  2. Cechy są ważone IDF liczonym na wszystkich tytułach w bazie (rzadsza cecha waży więcej), a wektory normalizowane (L2), żeby liczba cech nie dawała przewagi.
+  3. Profil użytkownika powstaje metodą Rocchio: `0.8 × średnia tytułów lubianych − 0.1 × średnia tytułów nielubianych`. Oceny 3, 4 i 5 to tytuły lubiane z wagami 1, 2 i 3, ocena 2 jest pomijana, a ocena 1 oznacza tytuł nielubiany.
+  4. Kandydaci są porównywani z profilem podobieństwem cosinusowym. Tytuły z wynikiem 0 lub niższym odpadają, zwracanych jest 5 najlepszych.
+- Algorytm jest deterministyczny i nie trenuje żadnego modelu (warunki użycia TMDB zabraniają wykorzystania danych do uczenia maszynowego).
+- Kandydatami są tytuły z tabeli `productions`, których użytkownik nie ma na liście. W nowej, pustej bazie rekomendacje pojawią się dopiero, gdy trafią do niej tytuły spoza listy użytkownika.
+- Brak ocen 3-5 nie jest błędem: serwis zwraca status `no_ratings`, a panel prosi o ocenienie tytułu. Gdy takich ocen jest mniej niż 5, przy wynikach pojawia się ostrzeżenie o mniejszej trafności (`low_data`). Niedostępność serwisu (limit 10 s) daje komunikat w panelu, a reszta strony działa.
 
 ## Uwierzytelnianie
 
 - Konta, hasła i sesje obsługuje Supabase Auth. Tokeny sesji są przechowywane w ciasteczkach przez pakiet `@supabase/ssr`, więc serwer Next.js widzi, kto jest zalogowany.
-- `proxy.ts` (w Next.js 16 dawniej `middleware.ts`) przy każdym żądaniu odświeża sesję. Nie decyduje o dostępie do stron.
+- `proxy.ts` (przed Next.js 16 `middleware.ts`) przy każdym żądaniu odświeża sesję. Nie decyduje o dostępie do stron.
 - Tożsamość użytkownika jest weryfikowana po stronie serwera przez `getClaims()` (sprawdzenie podpisu tokena).
 - Funkcja `getCurrentUser()` zwraca wiersz użytkownika z własnej tabeli `users` (klucz: ten sam UUID co konto w Supabase) albo `null`. Wiersz jest tworzony przy pierwszym użyciu po zalogowaniu.
 - Strony i akcje serwerowe, które wymagają zalogowanego użytkownika, same wywołują `getCurrentUser()`. Layout nie służy do ochrony tras.
+- Zmiana hasła i usunięcie konta wymagają podania obecnego hasła. Usunięcie konta kasuje wiersz w `users` razem z listą, a potem konto w Supabase Auth.
+- Rola administratora jest czytana z tabeli `users` przy każdym żądaniu.
 
 ## Skrypty
 
@@ -204,19 +220,22 @@ Plików `.env*` (poza `.env.example`) nie dodajemy do repozytorium.
 
 ```
 app/
-  components/   komponenty podzielone na obszary: auth/ (logowanie, rejestracja),
-                layout/ (nagłówek, stopka), list/ (biblioteka), search/ (wyniki
-                wyszukiwania), title/ (strona tytułu, ocena, dodawanie do listy),
-                ui/ (przyciski)
-  lib/          logika pomocnicza: klient TMDB, klient Prisma, klienci Supabase (supabase/),
-                akcje serwerowe (actions/), funkcje bazodanowe (database/),
-                formatowanie (format/), typy i schematy walidacji, zmienne środowiskowe
+  components/   komponenty podzielone na obszary: account/ (ustawienia konta), admin/ (panel
+                administratora), auth/ (logowanie, rejestracja), home/ (strona główna),
+                layout/ (nagłówek, stopka), list/ (biblioteka, rekomendacje), search/ (wyniki
+                wyszukiwania), title/ (strona tytułu, ocena, status), ui/ (wspólne elementy)
+  lib/          logika pomocnicza: klient TMDB (tmdb.ts), klient serwisu rekomendacji (reco.ts),
+                klient Prisma, klienci Supabase (supabase/), akcje serwerowe (actions/),
+                funkcje bazodanowe (database/), formatowanie (format/), typy i schematy
+                walidacji (definitions.ts), zmienne środowiskowe (env.ts)
+  account/      ustawienia konta
+  admin/        panel administratora
   list/         biblioteka: podgląd (page.tsx) i pełne widoki ([category]/)
   login/        strona logowania
   register/     strona rejestracji
   search/       strona wyszukiwania
-  title/[type]/[id]/   strona szczegółów tytułu i strona "nie znaleziono"
-  error.tsx     wspólna strona błędu
+  title/[type]/[id]/   strona tytułu i strona "nie znaleziono tytułu"
+  error.tsx, global-error.tsx, not-found.tsx   strony błędów
   layout.tsx    wspólny układ strony
   page.tsx      strona główna
 prisma/         schemat bazy i migracje
@@ -230,7 +249,9 @@ reco-service/   serwis rekomendacji (Python, FastAPI)
     routers/          endpointy: health.py, recommendations.py
     repositories/     zapytania SQL (library.py)
     services/         algorytm rekomendacji (recommender.py)
-  requirements.txt    zależności Pythona
+  tests/              testy algorytmu i endpointów
+  requirements.txt    zależności serwisu
+  requirements-dev.txt   zależności do testów
 public/         pliki statyczne (m.in. obraz zastępczy plakatu)
 next.config.ts  konfiguracja Next.js (dozwolone hosty obrazów, logowanie zapytań)
 prisma7.config.ts   konfiguracja Prisma CLI
@@ -243,4 +264,4 @@ This application uses TMDB and the TMDB APIs but is not endorsed, certified, or 
 
 Aplikacja jest projektem niekomercyjnym i działa zgodnie z [warunkami użycia API TMDB](https://www.themoviedb.org/documentation/api/terms-of-use), w tym z limitem przechowywania danych TMDB (maksymalnie 6 miesięcy) i obowiązkiem atrybucji.
 
-Ikony (przez pakiet `react-icons`): [Material Design icons](http://google.github.io/material-design-icons/) (Apache 2.0), [Font Awesome 6](https://fontawesome.com/) (CC BY 4.0), [Ionicons 4](https://ionicons.com/) (MIT), [GitHub Octicons](https://octicons.github.com/) (MIT).
+Ikony (przez pakiet `react-icons`): [Font Awesome 6](https://fontawesome.com/) (CC BY 4.0), [Ionicons 4](https://ionicons.com/) (MIT), [GitHub Octicons](https://octicons.github.com/) (MIT).

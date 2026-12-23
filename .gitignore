@@ -49,3 +49,5 @@ CLAUDE.md
 
 .venv
 .claude/
+
+/scripts/
